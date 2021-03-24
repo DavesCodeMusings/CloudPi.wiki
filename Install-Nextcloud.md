@@ -9,4 +9,6 @@ Nextcloud is a web-based application. Nearly every aspect of interest to a syste
 There is a potential for a large amount of data to end up being stored in Nextcloud. And for this reason, it's important to have plenty of space in /opt/docker/nextcloud. That is why the USB flash drive was mounted on /opt/docker during the installation of Docker Community Edition. If you skipped that step previously, go back and do it now. Otherwise, you risk running out of space.
 
 # Installing Nextcloud
-Getting the container running is as easy as running [the Ansible playbook](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-nextcloud-docker.yml). After that, launch a web browser and go to the IP address of the machine on port 8080. [Offiisk](https://nextcloud.com/support/) can be found on Nextcloud's web site.
+Getting the container running is as easy as running [the Ansible playbook](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-nextcloud-docker.yml). After that, launch a web browser and go to the IP address of the machine on port 8080. [Official instructions](https://nextcloud.com/athome/) can be found on Nextcloud's web site.
+
+Don't forget the Windows OS, Android, and iOS client apps that allow seamless synchronization of data across devices.
