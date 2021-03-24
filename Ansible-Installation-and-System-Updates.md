@@ -6,3 +6,8 @@ With the exception of Ansible itself, I'm using Ansible to install and configure
 
 # Installing Ansible
 Ansible is available as an apt package. But, at the time of writing, the apt package version is 2.7. Version 2.9 is available has some advanced features needed for Docker containers and is available from Python pip. This involves using apt to install pip3 and pip3 to install Ansible.
+
+For this task, I have created a shell script called [install-ansible.sh](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-ansible.sh).
+
+# Testing Ansible with System Updates
+It's good practice to update the Raspberry Pi OS before we get started installing anything else. The update is done with an Ansible playbook called 
