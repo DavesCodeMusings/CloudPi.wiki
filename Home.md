@@ -18,4 +18,4 @@ I'm using Raspberry Pi OS lite for the operating system. It's going to be runnin
 
 ## Getting Started
 
-Other than that, I'm going to assume that this isn't your first Raspberry Pi project and you know enough about Ethernet and TCP/IP to administer a small home network. If all of this sounds like something you'd like to do, head on over to the Hardware Install page get started.
+Other than that, I'm going to assume that this isn't your first Raspberry Pi project and you know enough about Ethernet and TCP/IP to administer a small home network. If all of this sounds like something you'd like to do, head on over to the [hardware and OS install page](Hardware-and-OS-Install) page get started.
