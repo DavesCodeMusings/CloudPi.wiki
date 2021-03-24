@@ -6,7 +6,9 @@ The best part about Docker containers is that there are thousands of pre-built o
 # Before Installing Docker
 Docker containers do not retain data when they are shut down. For this reason, there is a provision to use Docker volumes or bind mounts to hold a persistent copy of important files. All of the Ansible playbooks for Docker containers are configured to use a directory under /opt/docker/ to store their persistent files (for example, /opt/docker/nextcloud/ for the Nextcloud files.) Therefore, it's important that /opt/docker have as much space as possible.
 
-I am using the USB flash drive for this purpose. I create a filesystem and mount it on /opt/docker. I could certainly run everything from the microSD card, but for more space and to accommodate separating OS files from data files, I've chosen to use the USB drive mounted on /opt/docker. 
+I am using the USB flash drive for this purpose. I create a filesystem and mount it on /opt/docker. I could certainly run everything from the microSD card, but for more space and to accommodate separating OS files from data files, I've chosen to use the USB drive mounted on /opt/docker.
+
+There are [several web sites](https://duckduckgo.com/?q=mounting+filesystems+linux) that can assist you with this task if you need help.
 
 # Docker Community Edition
 Installation of Docker is done by running the Ansible playbook called [install-docker.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-docker.yml)
