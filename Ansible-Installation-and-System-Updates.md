@@ -16,4 +16,7 @@ Run it with the command: ansible-playbook upgrade-system.yml
 
 If all goes well, it will do the same as if you had typed apt update, followed by apt upgrade. It's a simple example, but it proves Ansible is properly installed and working.
 
+# Next Steps
 Regular upgrades ensure the system is current and secure. Keep the playbook handy and run it periodically.
+
+With updates done, it's time to start installing.
