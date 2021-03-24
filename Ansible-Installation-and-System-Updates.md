@@ -19,4 +19,4 @@ If all goes well, it will do the same as if you had typed apt update, followed b
 # Next Steps
 Regular upgrades ensure the system is current and secure. Keep the playbook handy and run it periodically.
 
-With updates done, it's time to start installing.
+With updates done, it's time to start the cloud journey by [installing Docker](Installing-Docker).
