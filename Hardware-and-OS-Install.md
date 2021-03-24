@@ -1,13 +1,13 @@
 # Hardware Install
-Other than the lack of keyboard and monitor, the installation of the Raspberry Pi components is just like any other system.
+Other than the lack of keyboard and monitor, the installation of the Raspberry Pi components is just like any other system. Because of that, I won't go into a lot of detail on the installation of Raspberry Pi OS. If you need help, see the [instructions on the raspberrypi.org website](https://www.raspberrypi.org/documentation/installation/installing-images/) or simply use your favorite search engine to find one of many step-by-step instructional videos.
 
 ## Board, Case, and Power
-The Raspberry Pi model I've chosen for this project is a 2G Pi 4. I have also used an older 1G 3B+ with acceptable results, bit the Pi 4 is much more responsive and 2G RAM is now standard at the $35 price point.
+The Raspberry Pi model I've chosen for this project is a 2G Pi 4. I have also used an older 1G 3B+ with acceptable results, but the Pi 4 is much more responsive and 2G RAM is now standard at the $35 price point.
 
 I'm using an official Raspberry Pi case. It's inexpensive and requires no tools. I'm also using an official 5.1V/3A Pi 4 power supply.
 
 ## Storage
-The microSD is a SanDisk 32G high-endurance. The flash drive is a SanDisk 256G USB3 micro form factor. Be sure to plug it into one of the blue colored USB ports for full USB3 speed.
+The microSD is a SanDisk 32G high-endurance. The price is not to much more than a standard class 10 card and I'm hoping the high-endurance label is more than just a marketing ploy. The flash drive is a SanDisk 256G USB3 micro form factor. Since the Pi 4 has both USB2 and USB3 ports, it's important to plug it into one of the blue colored USB ports to get full USB3 speed.
 
 I'm using separate devices for a couple reasons. 1) Separating OS and data makes recovery easier. 2) I believe the SD card and USB subsystem have separate, independent connections to the CPU. (Unfortunately I cannot remember where I read this.) With separate connections, there should be less bus contention when load get high.
 
