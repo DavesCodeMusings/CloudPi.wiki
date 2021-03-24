@@ -10,7 +10,7 @@ Ansible is available as an apt package. But, at the time of writing, the apt pac
 For this task, I have created a shell script called [install-ansible.sh](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-ansible.sh).
 
 # Testing Ansible with System Updates
-It's good practice to update the Raspberry Pi OS before we get started installing anything else. The update is done with an Ansible playbook called [upgrade-system.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/upgrade-system.yml)
+It's good practice to update the Raspberry Pi OS before getting started with installing anything else. The update is done with an Ansible playbook called [upgrade-system.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/upgrade-system.yml)
 
 Run it with the command: ansible-playbook upgrade-system.yml
 
