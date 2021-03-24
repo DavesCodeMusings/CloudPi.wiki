@@ -8,14 +8,12 @@ My primary goal is to provide file hosting and automatic synchronization, simila
 
 Secondary goals include a Home Assistant home automation system. I would like to have this running as a Docker container, rather than as a dedicated stand-alone piece of hardware. Along with Home Assistant, I want a message queuing server (MQTT) to integrate with Internet of Things (IoT) devices that support it. A containerized version of Node Red will be installed as well to enable more complex automation than Home Assistant supports out of the box.
 
-## Hardware
+## Hardware and Software
 
-The hardware used is a single Raspberry Pi 4 2G model. I'm using a 32GB high-endurance microSD for the operating system and a 256GB USB 3 low-profile flash drive for data storage. The reason for using two devices is to ease data recovery in case something goes wrong. Even with a high-endurance microSD and an official Raspberry Pi power supply, Raspberry Pis are notorious for corrupting SD cards. Keeping data on a separate device makes recovery as easy as removing the flash drive and plugging it into another system.
+The system is comprised of a Raspberry Pi model 4 running Raspberry Pi OS Lite on a microSD. There is also a USB flash drive for data storage. The network connections is hardwired. (Wireless operation may be possible, it's just not covered in the documentation.)
 
-## Software
-
-I'm using Raspberry Pi OS lite for the operating system. It's going to be running as a headless server in the basement, so there's no need to use a GUI. For easy and consistent installation, Ansible configuration management is used for all other software packages. Advantages to this approach are: less time typing commands and easier recovery if the system ever needs to be reinstalled.
+All other software is free / libre / open-source and most of it comes from the standard apt repositories.
 
 ## Getting Started
 
-Other than that, I'm going to assume that this isn't your first Raspberry Pi project and you know enough about Ethernet and TCP/IP to administer a small home network. If all of this sounds like something you'd like to do, head on over to the [hardware and OS install page](Hardware-and-OS-Install) page get started.
+I'm going to assume that this isn't your first Raspberry Pi project and you know enough about Ethernet and TCP/IP to administer a small home network. If you've got the skills and this sounds like something you'd like to do, head on over to the [hardware and OS install page](Hardware-and-OS-Install) page get started.
