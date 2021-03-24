@@ -12,3 +12,5 @@ There is a potential for a large amount of data to end up being stored in Nextcl
 Getting the container running is as easy as running [the Ansible playbook](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-nextcloud-docker.yml). After that, launch a web browser and go to the IP address of the machine on port 8080. [Official instructions](https://nextcloud.com/athome/) can be found on Nextcloud's web site.
 
 Don't forget the Windows OS, Android, and iOS client apps that allow seamless synchronization of data across devices.
+
+# Next Steps
