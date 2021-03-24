@@ -9,4 +9,11 @@ Installation of Docker is done by running the Ansible playbook called [install-d
 Not only does the playbook install Docker. It also configures the apt repository to use the official repository for Docker Community Edition. It installs the Docker python module as well as a collection from Ansible Galaxy to allow managing Docker containers with Ansible.
 
 # Portainer Community Edition
-To test Docker and to provide a handy web front end for Docker management, I have created an Ansible playbook called  
+To test Docker and to provide a handy web front end for Docker management, I have created an Ansible playbook called [run-portainer-docker.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-portainer-docker.yml). This playbook takes all the hard work out of setting up and configuring the container.
+
+Run it on the Raspberry Pi, wait a bit, and open a web browser for the IP address of your Raspberry Pi on port 9000. (e.g. http://192.168.0.42:9000) If all goes well, Portainer will load and ask you to set up a password.
+
+# Next Steps
+Explore Portainer on your own or check out [the docs on their web site](https://documentation.portainer.io/). 
+
+When you're comfortable with Docker and Portainer, it's time to [install Nextcloud](Install-Nextcloud)
