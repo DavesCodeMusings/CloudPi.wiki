@@ -1,6 +1,6 @@
 The first step in the project is to flash a microSD card with the latest version of Raspberry Pi OS Lite and boot the Pi. I'm assuming this isn't your first Pi project and you've probably been through this procedure before. What might be new, however, is the idea of headless server operation (no monitor and keyboard.)
 
-Read on for more details, otherwise just flash the OS and set up ssh to start at first boot.
+Read on for more details, otherwise just flash the OS and set up ssh to start at first boot. When startup is complete, find the IP address and make an SSH connection.
 
 # Hardware Install
 Other than the lack of keyboard and monitor, the installation of the Raspberry Pi components is just like any other system. Because of that, I won't go into a lot of detail on the installation of Raspberry Pi OS. If you need help, see the [instructions on the raspberrypi.org website](https://www.raspberrypi.org/documentation/installation/installing-images/) or simply use your favorite search engine to find one of many step-by-step instructional videos.
@@ -27,7 +27,7 @@ The one difference for headless operation is that the boot partition needs to ha
 # Power up
 After everything's configured, insert the SD card into the Pi and power up. Use your internet router's management interface to determine the DHCP address assigned to the Raspberry Pi. If your router does not have that capability, [Angry IP Scanner](https://angryip.org/download/) is a good tool for scanning network devices.
 
-However you choose to search, the hostname will most likely appear as 'raspberrypi'. 
+However you choose to search, the hostname will most likely appear as 'raspberrypi'. Once you find the IP, use an SSH client like [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) to log in.
 
 # Next Steps
 Once the Pi is up and running, it's ready for [Ansible installation and system updates](Ansible-Installation-and-System-Updates).  
