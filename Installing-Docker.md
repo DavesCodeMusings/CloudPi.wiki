@@ -1,3 +1,5 @@
+This step installs Docker and optionally mounts a separate USB flash drive to use for Docker's persistent storage. You should have already completed the [Ansible Installation and System Updates](Ansible-Installation-and-System-Updates) step. But if not, make sure to go back and do that first.
+ 
 # Why Docker?
 A Docker container is a bit like a virtual machine, but it's a virtual machine without its own kernel. It shares the kernel with the underlying operating system. In the case of the Raspberry Pi OS, it's Linux running on ARM-based hardware.
 
