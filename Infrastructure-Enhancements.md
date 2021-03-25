@@ -36,6 +36,8 @@ Adding a DHCP server to the Pi is not strictly necessary unless your internet ro
 
 ISC's DHCP server from an apt package is used, similar to the way BIND9 was installed. There is a newer DHCP product called Kea, which is recommended by ISC for new installs. But, for a small home network, the old DHCP server is so dead simple to administer it's hard to justify the added complexity presented by the myriad options in Kea.
 
-As usual, [an Ansible playbook](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-dhcp.yml) takes care of the details. And like DNS, the Pi should be using a static IP with a stable configuration of all network properties. Before running the playbook, the range of DHCP addresses can be adjusted. This is important to avoid address conflicts when there's more than one DHCP server listening on the network. Either turn off your router's DHCP and let the Pi do it all or set the ranges so they're not overlapping.
+As usual, [an Ansible playbook](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-dhcp.yml) takes care of the details. And like DNS, the Pi should be using a static IP with a stable configuration of all network properties.
+
+Before running the playbook, the range of DHCP addresses can be adjusted using the variables dhcp_range start and stop. This is important to avoid address conflicts when there's more than one DHCP server listening on the network. Either turn off your router's DHCP and let the Pi do it all or set the ranges so they're not overlapping. If you run both, just remember only the Pi assigned addresses will have the internal DNS servers configured.
 
 # Next Steps
