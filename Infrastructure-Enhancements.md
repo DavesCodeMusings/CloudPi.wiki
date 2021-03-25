@@ -14,6 +14,7 @@ DNS and Nginx each solve a specific shortcoming. DNS translates named URLs like 
 There are [hundreds of tutorials](https://duckduckgo.com/?q=raspberry+pi+os+static+IP) that cover setting up a static IP on Raspberry Pi OS. I won't repeat the instructions here. I will refer you to the files /etc/dhcp/dhcpcd.conf and /etc/resolv.conf where the information is stored. Between the comments in the files, man pages, and online tutorials, I'm confident you can figure it out.
 
 # Web site redirection with Nginx
+The Nginx web server is installed using a Docker container. The
 
 # Domain name lookups with DNS
 
