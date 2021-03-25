@@ -1,3 +1,5 @@
+In this stage of the project, Ansible is installed using Python pip3. If you haven't gotten your Raspberry Pi OS installed and the Pi booted up in headless server mode yet, be sure to visit [Hardware and-OS Install](Hardware-and-OS-Install) to do that first.
+
 # Why Ansible?
 With the exception of Ansible itself, I'm using Ansible to install and configure nearly every component the system. I'm doing this for a few reasons.
 1. Using automated installs sure beats typing a bunch of shell commands.
