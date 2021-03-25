@@ -13,10 +13,17 @@ DNS and Nginx each solve a specific shortcoming. DNS translates named URLs like 
 # Static IP
 There are [hundreds of tutorials](https://duckduckgo.com/?q=raspberry+pi+os+static+IP) that cover setting up a static IP on Raspberry Pi OS. I won't repeat the instructions here. I will refer you to the files /etc/dhcp/dhcpcd.conf and /etc/resolv.conf where the information is stored. Between the comments in the files, man pages, and online tutorials, I'm confident you can figure it out.
 
-# Web site redirection with Nginx
-The Nginx web server is installed using a Docker container. The
-
 # Domain name lookups with DNS
+Nginx redirection depends on a unique feature of DNS called a wildcard CNAME, so DNS is configured first. A wildcard is just like it sounds -- a character like * that represents any combination of characters. Just like ls *.txt will list all files ending in .txt, a wilcard CNAME like *.raspberrypi.home will match all domain names ending in .raspberrypi.home and send them to the same IP address. Properly set up, requests for http://portainer.raspberrypi.home and http://nextcloud.raspberrypi.home will both go to raspberrypi.home, as will www.raspberrypi.home or any other name you can come up with.
+
+
+
+# Web site redirection with Nginx
+The Nginx web server is installed using a Docker container. The [Ansible playbook](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-nginx-docker.yml) takes care of all the detail, but Nginx is pretty simple form the start. All that is required to get URLs to redirect to a URL with a port number, is to create a server { } definition in /opt/docker/nginx/default.conf. There's already a commented example for a Portainer redirect included.
+
+Nginx needs to be restarted or reloaded to pick up any changes. That involves either using Portainer to stop and start the container or, also in Portainer, connecting to the Nginx console via /bin/bash to run two commands. The first is `service nginx configtest` to verify the validity of default.conf. The second is `service nginx reload` to read the new configuration.
+
+Details of how to do this within Portainer can be found in the [Portainer documentation](https://documentation.portainer.io/)
 
 # Optional DHCP
 
