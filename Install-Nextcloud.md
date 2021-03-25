@@ -9,11 +9,14 @@ Nextcloud is a web-based application. Nearly every aspect of interest to a syste
 There is a potential for a large amount of data to end up being stored in Nextcloud. And for this reason, it's important to have plenty of space in /opt/docker/nextcloud. That is why the USB flash drive was mounted on /opt/docker during the installation of Docker Community Edition. If you skipped that step previously, go back and do it now. Otherwise, you risk running out of space.
 
 # A Note About SQLite
-The Nextcloud docs recommend against using SQLite for anything but test installs and very small installations. I am considering my home install to fall into the latter category. If performance degrades over time I may reconsider, but for now the simplicity of using SQLite is undeniable. As such, I have included the SQLite3 management tool as part of the Ansible playbook. 
+The Nextcloud docs recommend against using SQLite for anything but "minimal and development instances". For now, I am considering my home install falls into the first category. If performance degrades over time I may reconsider, but for now the simplicity of using SQLite is undeniable. As such, I have included the SQLite3 management tool as part of the Ansible playbook.
 
 # Installing Nextcloud
-Getting the container running is as easy as running [the Ansible playbook](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-nextcloud-docker.yml). After that, launch a web browser and go to the IP address of the machine on port 8080. [Official instructions](https://nextcloud.com/athome/) can be found on Nextcloud's web site.
+Getting the container running is as easy as running [the Ansible playbook](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-nextcloud-docker.yml). The [Nextcloud installation instructions](https://docs.nextcloud.com/server/21/admin_manual/installation/installation_wizard.html) provide the details for getting the system configured.
 
-Don't forget the Windows OS, Android, and iOS client apps that allow seamless synchronization of data across devices.
+One thing to note is the section of the document's discussion of trusted domains. It mentions editing a config.php file. After installing the Docker container with the Ansible playbook, you will find config.php under the directory /opt/docker/nextcloud/html/config/
+
+Don't forget the [Windows OS, Android, and iOS client apps](https://nextcloud.com/install/) that allow seamless synchronization of files across devices.
 
 # Next Steps
+If all you want is a way to sync files between devices on your network, you can stop here and enjoy your Nextcloud. Configure some users, set up the client apps, and you're done. If you want to continue, there's home automation ahead. But first, some [infrastructure enhancements](Infrastructure-Enhancements).
