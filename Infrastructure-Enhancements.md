@@ -15,10 +15,12 @@ DNS and Nginx each solve a specific shortcoming. DNS translates named URLs like 
 # Static IP
 There are [hundreds of tutorials](https://duckduckgo.com/?q=raspberry+pi+os+static+IP) that cover setting up a static IP on Raspberry Pi OS. I won't repeat the instructions here. I will refer you to the files /etc/dhcpcd.conf, where the static network informaion can be specified, and /etc/resolv.conf where your current DNS server information is stored.
 
-Between the comments in the files, man pages, and online tutorials, I'm confident you can figure it out. Just remember to reboot for it to take effect.
+Between the comments in the files, man pages, and online tutorials, I'm confident you can figure it out. Just remember to reboot for it to take effect. And, don't forget to make your SSH connection to the new IP address.
 
 # Domain name lookups with DNS
-Nginx redirection depends on a unique feature of DNS called a wildcard CNAME, so DNS is configured first. A wildcard is just like it sounds -- a character like * that represents any combination of characters. Just like ls *.txt will list all files ending in .txt, a wilcard CNAME like *.raspberrypi.home will match all domain names ending in .raspberrypi.home and send them to the same IP address.
+Nginx redirection depends on a unique feature of DNS called a wildcard CNAME. I doubt this feature is present on many internet routers, so DNS is configured on the Raspberry Pi as a first step.
+
+A wildcard CNAME is just like it sound.s A CNAME is a pointer. A wildcard is a character like * that represents any combination of characters. Just like ls *.txt will list all files ending in .txt, a wilcard CNAME like *.raspberrypi.home will match all domain names ending in .raspberrypi.home and send them to the same IP address.
 
 Properly set up, a wildcard CNAME will result in requests for http://portainer.raspberrypi.home and http://nextcloud.raspberrypi.home both going to raspberrypi.home. The same is true for www.raspberrypi.home or any other name you can come up with. When Home Assistant is installed, http://homeassistant.raspberrypi.home will resolve to the Pi's IP address with no manual configuration needed.
 
