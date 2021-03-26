@@ -1,4 +1,4 @@
-This installation of Nextcloud runs in a Docker container. Before attempting installation, you should have completed the step for [Installing Docker and Portainer](Installing-Docker-and-Portainer)
+The installation of Nextcloud presented here runs in a Docker container. Before attempting installation, you should have completed the step for [Installing Docker and Portainer](Installing-Docker-and-Portainer)
 
 # Why Nextcloud?
 My main reason for building the Raspberry Pi cloud is to have file hosting and synchronization. For many years I had been using [Samba](https://en.wikipedia.org/wiki/Samba_(software)) file sharing on a Raspberry Pi. But poor support by mobile products and the rise of products like Dropbox and One Drive have made me seek out something more robust. Automatic file syncing, apps for Android and iOS, and a Docker containerized version are all important. This along with a Nextcloud's long presence in the market is what made me decide to use it.
@@ -8,17 +8,17 @@ Of course, there's an [Ansible playbook to install Nextcloud](https://github.com
 
 Nextcloud is a web-based application. Nearly every aspect of interest to a system administrator is going to be in the /var/www/html directory. This includes the files users store along with the SQLite database Nextcloud uses. Of course, this directory exists only in the container. To make it available on the Raspberry Pi host, it is bind mounted to /opt/docker/nextcloud/html. this means anything written to /var/www/html by the Nextcloud app ends up residing in /opt/docker/nextcloud/html on the Raspberry Pi.
 
-There is a potential for a large amount of data to end up being stored in Nextcloud. And for this reason, it's important to have plenty of space in /opt/docker/nextcloud. That's why the USB flash drive was mounted on /opt/docker before the installation of Docker Community Edition. If you skipped that step previously, go back and do it now. Otherwise, you risk running out of space.
+There is a potential for a large amount of data to end up being stored in Nextcloud. And for this reason, it's important to have plenty of space in /opt/docker/nextcloud. That's why the USB flash drive was mounted on /opt/docker before the installation of Docker Community Edition. If you skipped [that step](Preparing-a-USB-Flashdrive-for--opt-docker) previously, go back and do it now. Otherwise, you risk running out of space as you sync more and more files to your cloud.
 
 # A Note About SQLite
-The Nextcloud docs recommend against using SQLite for anything but "minimal and development instances". For now, I am considering my home install falls into the first category. If performance degrades over time I may reconsider, but for now the simplicity of using SQLite is undeniable. As such, I have included the SQLite3 management tool as part of the Ansible playbook.
+The Nextcloud docs caution against using SQLite for anything but "minimal and development instances". For now, I am considering that my home install falls into the first category. If performance degrades over time I may reconsider, but for now the simplicity of using SQLite is undeniable. As such, I have included installation of the SQLite3 command-line client as part of the Ansible playbook. It's doubtful that you'll need it for day to day operations, but it is fun to "peek under the hood" and look at the database structure sometimes. 
 
 # Installing Nextcloud
-Getting the container running is as easy as running [the Ansible playbook](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-nextcloud-docker.yml). The [Nextcloud installation instructions](https://docs.nextcloud.com/server/21/admin_manual/installation/installation_wizard.html) provide the details for getting the system configured.
+Getting the container running is as easy as running the [Ansible playbook](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-nextcloud-docker.yml). The [Nextcloud installation instructions](https://docs.nextcloud.com/server/21/admin_manual/installation/installation_wizard.html) provide the details for getting the system configured.
 
-One thing to note is the section of the document's discussion of trusted domains. It mentions editing a config.php file. After installing the Docker container with the Ansible playbook, you will find config.php under the directory /opt/docker/nextcloud/html/config/
+One thing to note is the section of the document's discussion of trusted domains. It mentions editing a config.php file. After installing the Docker container with the Ansible playbook, you will find config.php under the Raspberry Pi's /opt/docker/nextcloud/html/config/ directory.
 
 Don't forget the [Windows OS, Android, and iOS client apps](https://nextcloud.com/install/) that allow seamless synchronization of files across devices.
 
 # Next Steps
-If all you want is a way to sync files between devices on your network, you can stop here and enjoy your Nextcloud. Configure some users, set up the client apps, and you're done. If you want to continue, there's home automation ahead. But first, some [infrastructure enhancements](Infrastructure-Enhancements).
+If all you want is a way to sync files between devices on your network, you can stop here and enjoy Nextcloud. Configure some users, set up the client apps, and you're done. If you want to continue, there's home automation ahead. But first, some [infrastructure enhancements](Infrastructure-Enhancements) will help with a more intuitive user experience.
