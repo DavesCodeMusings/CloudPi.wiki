@@ -82,4 +82,8 @@ The hard part is over. Now all that remains is to create the /opt/docker directo
 Check to make sure everything went as planned by first issuing the command `df -h`. You should see a line similar to the one below. Take note of the size. It should be slightly less than the advertised capacity of the USB flash drive. For example, my 256G drive appears as 229G with 217G available.
 ```
 /dev/sda1       229G   61M  217G   1% /opt/docker
-``` 
+```
+
+# Next Steps
+Now that there's plenty of available space for Nextcloud and the persistent data of any future containers you might want to run, you can move on to the section for [installing Docker and Portainer](Installing-Docker-and-Portainer).
+  
