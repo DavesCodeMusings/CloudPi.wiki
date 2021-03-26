@@ -79,7 +79,7 @@ PARTUUID=1234abcd-01 /opt/docker      ext4    defaults,noatime  0       2
 # Mounting the new Filesystem on /opt/docker
 The hard part is over. Now all that remains is to create the /opt/docker directory with `sudo mkdir /opt/docker` and use the command `sudo mount /opt/docker` to attach the filesystem.
 
-Check to make sure everything went as planned by using the command `df -h`. You should see a line similar to the one below. Take note of the size. It should be slightly less than the advertised capacity of the USB flash drive. For example, my 256G drive appears as 229G with 217G available.
+Check to make sure everything went as planned by first issuing the command `df -h`. You should see a line similar to the one below. Take note of the size. It should be slightly less than the advertised capacity of the USB flash drive. For example, my 256G drive appears as 229G with 217G available.
 ```
 /dev/sda1       229G   61M  217G   1% /opt/docker
 ``` 
