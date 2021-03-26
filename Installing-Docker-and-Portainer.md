@@ -22,7 +22,7 @@ To test Docker and to provide a handy web front end for Docker management, I hav
 
 Run it on the Raspberry Pi, wait a bit, and open a web browser for the IP address of your Raspberry Pi on port 9000. (e.g. http://192.168.0.42:9000) If all goes well, Portainer will load and ask you to set up a password.
 
-# Next Steps
 Explore Portainer on your own or check out [the docs on their web site](https://documentation.portainer.io/). 
 
+# Next Steps
 When you're comfortable with Docker and Portainer, it's time to [install Nextcloud](Install-Nextcloud)
