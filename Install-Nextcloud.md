@@ -1,3 +1,5 @@
+This installation of Nextcloud runs in a Docker container. Before attempting installation, you should have completed the step for [Installing Docker and Portainer](Installing-Docker-and-Portainer)
+
 # Why Nextcloud?
 My main reason for building the Raspberry Pi cloud is to have file hosting and synchronization. For many years I had been using [Samba](https://en.wikipedia.org/wiki/Samba_(software)) file sharing on a Raspberry Pi. But poor support by mobile products and the rise of products like Dropbox and One Drive have made me seek out something more robust. Automatic file syncing, apps for Android and iOS, and a Docker containerized version are all important. This along with a Nextcloud's long presence in the market is what made me decide to use it.
 
