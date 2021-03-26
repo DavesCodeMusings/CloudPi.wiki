@@ -21,4 +21,4 @@ One thing to note is the section of the document's discussion of trusted domains
 Don't forget the [Windows OS, Android, and iOS client apps](https://nextcloud.com/install/) that allow seamless synchronization of files across devices.
 
 # Next Steps
-If all you want is a way to sync files between devices on your network, you can stop here and enjoy Nextcloud. Configure some users, set up the client apps, and you're done. If you want to continue, there's home automation ahead. But first, some [infrastructure enhancements](Infrastructure-Enhancements) will help with a more intuitive user experience.
+If all you want is a way to sync files between devices on your network, you can stop here and start exploring Nextcloud. Configure some users, set up the client apps, and you're done. If you want to continue, there's home automation ahead. But first, some [infrastructure enhancements](Infrastructure-Enhancements) will help with a more enjoyable user experience.
