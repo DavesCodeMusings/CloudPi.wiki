@@ -5,10 +5,6 @@ A Docker container is a bit like a virtual machine, but it's a virtual machine w
 
 The best part about Docker containers is that there are thousands of pre-built ones available at [Docker Hub](https://hub.docker.com). Just pull one down, do a little configuration, and go. And with Ansible, the configuration steps can be automated as well, making bringing up a new application a one command operation.
 
-I am using the USB flash drive for this purpose. I create a filesystem and mount it on /opt/docker. I could certainly run everything from the microSD card, but for more space and to accommodate separating OS files from data files, I've chosen to use the USB drive mounted on /opt/docker.
-
-There are [several web sites](https://duckduckgo.com/?q=mounting+filesystems+linux) that can assist you with this task if you need help.
-
 # Docker Community Edition
 Installation of Docker is done by running the Ansible playbook called [install-docker.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-docker.yml)
 
