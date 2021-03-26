@@ -10,6 +10,9 @@ Installation of Docker is done by running the Ansible playbook called [install-d
 
 Not only does the playbook install Docker. It also configures the apt repository to use the official repository for Docker Community Edition. It installs the Docker python module as well as a collection from Ansible Galaxy to allow managing Docker containers with Ansible.
 
+> ## A note about the docker group
+> Any users running docker commands from command prompt will need to use sudo unless they are in the docker group. The Ansible playbook takes care of adding the pi user to the docker group, though you will need to log out and back in for the changes to take effect. Any other users will need to be added to the group manually or preface all docker commands with sudo.
+ 
 # Portainer Community Edition
 To test Docker and to provide a handy web front end for Docker management, I have created an Ansible playbook called [run-portainer-docker.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-portainer-docker.yml). This playbook takes all the hard work out of setting up and configuring the container.
 
