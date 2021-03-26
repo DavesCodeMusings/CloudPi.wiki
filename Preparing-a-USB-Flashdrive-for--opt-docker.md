@@ -39,6 +39,13 @@ Welcome to GNU Parted! Type 'help' to view a list of commands.
 
 Use the parted command `unit MB` followed by `print free` to show free space statistics for the drive. This provides one more chance to ensure it's the correct drive. The size of partition number 1 should match the capacity of the flashdrive you plugged in. The filesystem should be listed as FAT32 or exFAT. If not, stop and figure out what's wrong before going any further.
 
-If everything checks out, the parted command `rm 1` will delete the partition. It will execute the operation right away. Any data will be lost.
+If everything checks out, the parted command `rm 1` will delete the partition. It will execute the operation right away. Any data will be lost. Use the `print free` command and you should see one big empty flashdrive.
 
 # Creating a Linux Partition and ext4 Filesystem
+While still in parted, use the command `mkpart primary ext4 4MiB -1s` to reserve all of the now empty flashdrive space for a Linux partition. Use `print free` again to verify this. The last few lines should look like the example below.
+```
+Number  Start   End       Size      Type     File system  Flags
+        0.03MB  4.19MB    4.16MB             Free Space
+ 1      4.19MB  250450MB  250446MB  primary  ext4
+```
+
