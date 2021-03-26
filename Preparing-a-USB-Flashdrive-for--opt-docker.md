@@ -52,13 +52,12 @@ Number  Start   End       Size      Type     File system  Flags
 If everything looks good, leave parted with the `quit` command.
 
 > ## A Note About Partition Alignment
-> Search the web for [Linux partition alignment](https://duckduckgo.com/?q=Linux+partition+alignment) and you will find many discussions on the proper starting position for solid-state drives. Some recommend starting on a 1 Megabyte boundary while others suggest a 4 Megabyte boundary.
+> Notice the parted command `mkpart primary ext4 4MiB -1s` and the inclusion of 4MiB. This exists to ensure a 4MB partition alignment. Search the web for [Linux partition alignment](https://duckduckgo.com/?q=Linux+partition+alignment) and you will find many discussions on the proper starting position for solid-state drives. Some recommend starting on a 1 Megabyte boundary while others suggest a 4 Megabyte boundary.
 >
 > It should be noted, the 4MB alignment proponents suggest this as a way to deal with "cheap" flash drives, implying it may not be strictly necessary for all flash drives. In addition, some of these discussions stem from the early days of solid-state storage and are over ten years old.
 >
-> I do not know if the argument for 4MB partition alignment is still valid, but the alternative would be a 1MB alignment. With only 3MB lost by choosing a 4MB alignment, it would seem the choice of 4MB does no real harm and could potentially do good things for drive performance. It's also interesting to note the Raspberry Pi OS microSD card partitions fall on 4MB partition boundaries. So perhaps there is still some need for it, even now.
+> I don't know if the argument for 4MB partition alignment is still valid, but the alternative would be a 1MB alignment. With only 3MB lost by choosing a 4MB alignment, it would seem the choice of 4MB does no real harm and could potentially do good things for drive performance. It's also interesting to note the Raspberry Pi OS microSD card partitions fall on 4MB partition boundaries. So perhaps there is still some need for it, even now.
 >
-> Notice the parted command `mkpart primary ext4 4MiB -1s` and the inclusion of 4MiB. This exists to ensure the 4MB alignment.
 
 # Creating an ext4 Filesystem
 After creating the proper partition scheme, creating a filesystem is simple. I'm using the ext4 filesystem. You may have noticed it is the same one used by the Raspberry Pi OS root partition.
@@ -66,3 +65,21 @@ After creating the proper partition scheme, creating a filesystem is simple. I'm
 The command is simply `sudo mkfs.ext4 /dev/sda1` to create it. Depending on the size of the flash drive it can take a little while to finish.
 
 When it's done, run a filesystem check on it with the command `fsck /dev/sda1` and look for /dev/sda1: clean in the output.
+
+# Editing /etc/fstab
+To ensure the new filesystem gets mounted on the directory /opt/docker every time the system starts up, it needs to be put into /etc/fstab. looking at /etc/fstab on the Raspberry Pi, you;ll notice there is no mention of /dev/sda or /dev/mccblk0. Instead everything is referred to by PARTUUID, or partition universally unique identifier.
+
+Finding the PARTUUID for a device is as easy as running the command `lsblk -dno PARTUUID /dev/sda1` And yes, there was some sarcasm in that statement. I had to search high and low to find that command, eventually discovering it on an ArchLinux discussion forum. So kudos to that project for sharing the knowledge.
+
+Once the PARTUUID is know, creating a new entry is a matter of using the existing entries as a guide and adjusting a few parameters. In the end, the new line in /etc/fstab should look like the one below. Obviously, you'll need to adjust the UUID to match the output given by the `lsblk` command.
+```
+PARTUUID=1234abcd-01 /opt/docker      ext4    defaults,noatime  0       2
+```
+
+# Mounting the new Filesystem on /opt/docker
+The hard part is over. Now all that remains is to create the /opt/docker directory with `sudo mkdir /opt/docker` and use the command `sudo mount /opt/docker` to attach the filesystem.
+
+Check to make sure everything went as planned by using the command `df -h`. You should see a line similar to the one below. Take note of the size. It should be slightly less than the advertised capacity of the USB flash drive. For example, my 256G drive appears as 229G with 217G available.
+```
+/dev/sda1       229G   61M  217G   1% /opt/docker
+``` 
