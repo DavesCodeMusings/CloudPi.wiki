@@ -41,7 +41,7 @@ Use the parted command `unit MB` followed by `print free` to show free space sta
 
 If everything checks out, the parted command `rm 1` will delete the partition. It will execute the operation right away. Any data will be lost. Use the `print free` command and you should see one big empty flash drive.
 
-# Creating a Linux Partition and ext4 Filesystem
+# Creating a Linux Partition
 While still in parted, use the command `mkpart primary ext4 4MiB -1s` to reserve all of the now empty flash drive space for a Linux partition. Use `print free` again to verify this. The last few lines should look like the example below.
 ```
 Number  Start   End       Size      Type     File system  Flags
@@ -60,3 +60,9 @@ If everything looks good, leave parted with the `quit` command.
 >
 > Notice the parted command `mkpart primary ext4 4MiB -1s` and the inclusion of 4MiB. This exists to ensure the 4MB alignment.
 
+# Creating an ext4 Filesystem
+After creating the proper partition scheme, creating a filesystem is simple. I'm using the ext4 filesystem. You may have noticed it is the same one used by the Raspberry Pi OS root partition.
+
+The command is simply `sudo mkfs.ext4 /dev/sda1` to create it. Depending on the size of the flash drive it can take a little while to finish.
+
+When it's done, run a filesystem check on it with the command `fsck /dev/sda1` and look for /dev/sda1: clean in the output.
