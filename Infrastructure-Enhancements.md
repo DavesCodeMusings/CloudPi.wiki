@@ -1,11 +1,13 @@
 Someone once said, "If it's not broken, it doesn't have enough features yet." The same can be said about the Raspberry Pi cloud at this stage. It's not broken, but it is lacking a couple key features.
 
 Consider these scenarios:
-1. The Raspberry Pi is shutdown for a while and when it comes back it has a different IP address. Now you have to reconfigure all your Nextcloud clients.
-1. You've got a shiny new laptop you want to connect and start syncing files, but you can't remember what the Nextcloud port number is.
-1. You're tired of typing an IP address into the browser every time you want to manage your Nextcloud or Portainer apps.
+1. The Raspberry Pi is shutdown for a while and when it comes back it has a different IP address. Now you have to reconfigure all your Nextcloud clients to point to the new IP.
+1. You've got a shiny new laptop you want to connect and start pulling your files from Nextcloud to the local hard drive, but you can't remember what the Nextcloud port number is.
+1. You're tired of typing an IP address into the browser every time you want to manage your Nextcloud or Portainer apps. There must be a better way.
 
-These are legitimate complaints. After all, public cloud services all have easy to remember names, like dropbox.com. There's no need to fret over IP addresses and port numbers. The same can be done with the Raspberry Pi cloud. All it takes is DNS and an Nginx web server. I've included a DHCP server Ansible playbook as well, but it is not strictly necessary.
+These are legitimate complaints. After all, public cloud services all have easy to remember names, like dropbox.com. There's no need to fret over IP addresses and port numbers. The same can be done with the Raspberry Pi cloud. All it takes is [DNS](https://en.wikipedia.org/wiki/Domain_Name_System) and an [Nginx](https://en.wikipedia.org/wiki/Nginx) web server.
+
+I've included a [DHCP server](https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol) [Ansible playbook](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-dhcp.yml) as well, but it is not strictly necessary.
 
 # You had me at static IP, but why Nginx and DNS? 
 DNS and Nginx each solve a specific shortcoming. DNS translates named URLs like http://raspberrypi.home into IP addresses. Nginx can be configured to take URLs like http://nextcloud.raspberrypi.home and forward the request to the appropriate port number. The average home internet router simply forwards any DNS requests to the ISPs DNS servers. It won't know how to deal with locally assigned names, much less do any kind of port redirection. Advanced features require hosting these services on the Raspberry Pi.
