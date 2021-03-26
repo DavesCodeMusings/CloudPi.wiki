@@ -1,7 +1,34 @@
 Before installing Docker Community Edition, there needs to be a place to store what containerized application users refer to as "persistent data". In brief, this is a directory on the Raspberry Pi that stores files that need to remain intact when the container stops, because they'll be used again when the container starts.
 
-Since one of the containerized apps in this project is Nextcloud, a large majority of those persistent files will be documents and pictures and such synchronized from client devices. Even with a handful of clients, the demand for disk space will be high. Because of that, an external USB flash drive will be used for Docker persistent data.
+Since one of the containerized apps in this project is Nextcloud, a large majority of those persistent files will be documents and pictures and such synchronized from client devices. Even with a handful of clients, the potential demand for disk space will be high. Because of that, an external USB flash drive will be used to maximize the space available for Docker persistent data.
 
-You'll want to take care of this task before installing Docker and Portainer. If you haven't installed Ansible yet, that's okay. These steps are all manual. When it comes to destroying existing partitions, I'm not quite brave enough to do it automatically.
+You'll want to take care of this task before installing Docker and Portainer. If you haven't [installed Ansible](Ansible-Installation-and-System-Updates) yet, that's okay. These steps are all manual. When it comes to destroying existing partitions, I'm not quite brave enough to do it automatically.
 
 # Inserting and Identifying the Flashdrive
+The first step is to plug the flashdrive into the Raspberry Pi. Sounds simple enough, but be sure to plug it into one of the blue USB3 ports if you're using a USB3 flashdrive and a Raspberry Pi 4. This will ensure the best performance. To make things easier, don't plug in any other storage devices at thsi time. Only the flashdrive intended for /opt/docker should be plugged in.
+
+The next step is to identify the drive. For that, use the command `sudo parted -l`. You should see output like the following:
+```
+pi@raspberrypi:~ $ sudo parted -l
+Model: SanDisk Ultra Fit (scsi)
+Disk /dev/sda: 250GB
+Sector size (logical/physical): 512B/512B
+Partition Table: msdos
+...
+```
+
+There will be partition information for the microSD card as well, but it has been truncated from the sample output.
+
+The important things to note are the first two lines with Model and Disk. The model name and size should match what you plugged in, otherwise something is wrong. If it's not what you expect, stop and figure out what's wrong before going any further.
+
+If everything is as expected, make not of the device node name on line two. `/dev/sda` This should be /dev/sda, because there are no other USB storage devices plugged into the Pi (the microSD appears as /dev/mmcblk0). If /dev/sda is not shown, stop and figure out what's wrong before going any further.
+
+If everything checks out, the next step is to use `parted` interactively to destroy the DOS/Windows partition and create a Linux partition. Use the command `sudo parted /dev/sda` to get started. You should see a welcome message and a prompt like the one below.
+```
+pi@raspberrypi:~ $ sudo parted /dev/sda
+GNU Parted 3.2
+Using /dev/sda
+Welcome to GNU Parted! Type 'help' to view a list of commands.
+(parted)
+```
+
