@@ -24,6 +24,8 @@ A wildcard CNAME is just like it sound.s A CNAME is a pointer. A wildcard is a c
 
 Properly set up, a wildcard CNAME will result in requests for http://portainer.raspberrypi.home and http://nextcloud.raspberrypi.home both going to raspberrypi.home. The same is true for www.raspberrypi.home or any other name you can come up with. When Home Assistant is installed, http://homeassistant.raspberrypi.home will resolve to the Pi's IP address with no manual configuration needed.
 
+Nginx takes care of getting the connections to the right ports, but that comes a little later.
+
 ISC's BIND9 server was chosen for the DNS infrastructure. It's configuration is all text based, and there are a few files involved, so it's not incredibly friendly at the outset. There's also no official containerized version from ISC, so the apt repository is used instead.
 
 Because of this complexity, the Ansible playbooks for [installing DNS](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-dns.yml) and [configuring local zones](https://github.com/DavesCodeMusings/CloudPi/blob/main/configure-local-dns.yml) are set up to automate as much as possible. But, the system must be properly configured with a static IP address, network mask and gateway ahead of time. The DNS servers should be pointing to the ISP's primary and secondary DNS. And, if you plan to change your Pi's hostname, do it before installing DNS.
