@@ -53,7 +53,10 @@ If everything looks good, leave parted with the `quit` command.
 
 > ## A Note About Partition Alignment
 > Search the web for [Linux partition alignment](https://duckduckgo.com/?q=Linux+partition+alignment) and you will find many discussions on the proper starting position for solid-state drives. Some recommend starting on a 1 Megabyte boundary while others suggest a 4 Megabyte boundary.
+>
 > It should be noted, the 4MB alignment proponents suggest this as a way to deal with "cheap" flash drives, implying it may not be strictly necessary for all flash drives. In addition, some of these discussions stem from the early days of solid-state storage and are over ten years old.
+>
 > I do not know if the argument for 4MB partition alignment is still valid, but the alternative would be a 1MB alignment. With only 3MB lost by choosing a 4MB alignment, it would seem the choice of 4MB does no real harm and could potentially do good things for drive performance. It's also interesting to note the Raspberry Pi OS microSD card partitions fall on 4MB partition boundaries. So perhaps there is still some need for it, even now.
+>
 > Notice the parted command `mkpart primary ext4 4MiB -1s` and the inclusion of 4MiB. This exists to ensure the 4MB alignment.
 
