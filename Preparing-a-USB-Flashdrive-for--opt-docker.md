@@ -4,8 +4,8 @@ Since one of the containerized apps in this project is Nextcloud, a large majori
 
 You'll want to take care of this task before installing Docker and Portainer. If you haven't [installed Ansible](Ansible-Installation-and-System-Updates) yet, that's okay. These steps are all manual. When it comes to destroying existing partitions, I'm not quite brave enough to do it automatically.
 
-# Inserting and Identifying the Flashdrive
-The first step is to plug the flashdrive into the Raspberry Pi. Sounds simple enough, but be sure to plug it into one of the blue USB3 ports if you're using a USB3 flashdrive and a Raspberry Pi 4. This will ensure the best performance. To make things easier, don't plug in any other storage devices at thsi time. Only the flashdrive intended for /opt/docker should be plugged in.
+# Inserting and Identifying the Flash Drive
+The first step is to plug the flash drive into the Raspberry Pi. Sounds simple enough, but be sure to plug it into one of the blue USB3 ports if you're using a USB3 flash drive and a Raspberry Pi 4. This will ensure the best performance. To make things easier, don't plug in any other storage devices at this time. Only the flash drive intended for /opt/docker should be plugged in.
 
 The next step is to identify the drive. For that, use the command `sudo parted -l`. You should see output like the following:
 ```
@@ -24,7 +24,7 @@ The important things to note are the first two lines with Model and Disk. The mo
 If everything is as expected, make note of the device node name on line two. `/dev/sda` This should be /dev/sda, because there are no other USB storage devices plugged into the Pi (the microSD appears as /dev/mmcblk0). If /dev/sda is not shown, stop and figure out what's wrong before going any further.
 
 # Destroying the Existing FAT Partition
-Flashdrives come pre-formatted with a DOS/Windows style FAT32 or exFAT partition and filesystem. A FAT filesystem has no concept of file permissions, so it's not suitable for use as /opt/docker. The drive needs to be re-formatted with a more Linux-friendly setup. 
+USB flash drives come pre-formatted with a DOS/Windows style FAT32 or exFAT partition and filesystem. A FAT filesystem has no concept of file permissions, so it's not suitable for use as /opt/docker. The drive needs to be re-formatted with a more Linux-friendly setup. 
 
 If everything checked out with identifying the drive in the previous step, you can now use `parted` interactively to destroy the DOS/Windows partition. If the word 'destroy' didn't tip you off, this is an irreversible operation. All existing data on the drive will be lost. Be sure you have the correct device inserted.
 
@@ -39,13 +39,21 @@ Welcome to GNU Parted! Type 'help' to view a list of commands.
 
 Use the parted command `unit MB` followed by `print free` to show free space statistics for the drive. This provides one more chance to ensure it's the correct drive. The size of partition number 1 should match the capacity of the flashdrive you plugged in. The filesystem should be listed as FAT32 or exFAT. If not, stop and figure out what's wrong before going any further.
 
-If everything checks out, the parted command `rm 1` will delete the partition. It will execute the operation right away. Any data will be lost. Use the `print free` command and you should see one big empty flashdrive.
+If everything checks out, the parted command `rm 1` will delete the partition. It will execute the operation right away. Any data will be lost. Use the `print free` command and you should see one big empty flash drive.
 
 # Creating a Linux Partition and ext4 Filesystem
-While still in parted, use the command `mkpart primary ext4 4MiB -1s` to reserve all of the now empty flashdrive space for a Linux partition. Use `print free` again to verify this. The last few lines should look like the example below.
+While still in parted, use the command `mkpart primary ext4 4MiB -1s` to reserve all of the now empty flash drive space for a Linux partition. Use `print free` again to verify this. The last few lines should look like the example below.
 ```
 Number  Start   End       Size      Type     File system  Flags
         0.03MB  4.19MB    4.16MB             Free Space
  1      4.19MB  250450MB  250446MB  primary  ext4
 ```
+
+If everything looks good, leave parted with the `quit` command.
+
+> ## A Note About Partition Alignment
+> Search the web for [Linux partition alignment](https://duckduckgo.com/?q=Linux+partition+alignment) and you will find many discussions on the proper starting position for solid-state drives. Some recommend starting on a 1 Megabyte boundary while others suggest a 4 Megabyte boundary.
+> It should be noted, the 4MB alignment proponents suggest this as a way to deal with "cheap" flash drives, implying it may not be strictly necessary for all flash drives. In addition, some of these discussions stem from the early days of solid-state storage and are over ten years old.
+> I do not know if the argument for 4MB partition alignment is still valid, but the alternative would be a 1MB alignment. With only 3MB lost by choosing a 4MB alignment, it would seem the choice of 4MB does no real harm and could potentially do good things for drive performance. It's also interesting to note the Raspberry Pi OS microSD card partitions fall on 4MB partition boundaries. So perhaps there is still some need for it, even now.
+> Notice the parted command `mkpart primary ext4 4MiB -1s` and the inclusion of 4MiB. This exists to ensure the 4MB alignment.
 
