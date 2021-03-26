@@ -23,7 +23,7 @@ The important things to note are the first two lines with Model and Disk. The mo
 
 If everything is as expected, make note of the device node name on line two. `/dev/sda` This should be /dev/sda, because there are no other USB storage devices plugged into the Pi (the microSD appears as /dev/mmcblk0). If /dev/sda is not shown, stop and figure out what's wrong before going any further.
 
-# Destroying the Existing Partition
+# Destroying the Existing FAT Partition
 Flashdrives come pre-formatted with a DOS/Windows style FAT32 or exFAT partition and filesystem. A FAT filesystem has no concept of file permissions, so it's not suitable for use as /opt/docker. The drive needs to be re-formatted with a more Linux-friendly setup. 
 
 If everything checked out with identifying the drive in the previous step, you can now use `parted` interactively to destroy the DOS/Windows partition. If the word 'destroy' didn't tip you off, this is an irreversible operation. All existing data on the drive will be lost. Be sure you have the correct device inserted.
@@ -37,5 +37,8 @@ Welcome to GNU Parted! Type 'help' to view a list of commands.
 (parted)
 ```
 
-Use the parted command `unit MB` followed by `print free` to show free space statistics for the drive. This provides one more chance to ensure it's the correct drive. The size should match the capacity of the flashdrive you plugged in. If not, stop and figure out what's wrong before going any further.
+Use the parted command `unit MB` followed by `print free` to show free space statistics for the drive. This provides one more chance to ensure it's the correct drive. The size of partition number 1 should match the capacity of the flashdrive you plugged in. The filesystem should be listed as FAT32 or exFAT. If not, stop and figure out what's wrong before going any further.
 
+If everything checks out, the parted command `rm 1` will delete the partition. It will execute the operation right away. Any data will be lost.
+
+# Creating a Linux Partition and ext4 Filesystem
