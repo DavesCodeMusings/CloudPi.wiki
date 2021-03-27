@@ -26,7 +26,7 @@ If you decide to use a Static IP address, the procedure is laid out in the step 
 # Serving DNS Requests
 Some home internet routers offer a feature called [Multicast DNS (mDNS)](https://en.wikipedia.org/wiki/Multicast_DNS) that can automatically assign DNS names to compatible clients. If your Pi magically appeared in your router's list of devices as 'raspberrypi.local', chances are good you have this feature on your network. You can certainly continue to use this. There's no setup involved, it simply works. But if you want to use more advanced features of DNS, you'll need to host it on the Pi.
 
-The availablility of DNS wildcards is the main reason to host DNS on the Pi rather than letting the internet router continue to manage it. A wildcard DNS name allows a single character like * to represent any combination of characters. Just like ls *.txt will list all files ending in .txt, a wilcard DNS entry like *.raspberrypi.home will match all domain names ending in .raspberrypi.home and send them to the same IP address.
+The availability of DNS wildcards is the main reason to host DNS on the Pi rather than letting the internet router continue to manage it. A wildcard DNS name allows a single character like * to represent any combination of characters. Just like ls *.txt will list all files ending in .txt, a wilcard DNS entry like *.raspberrypi.home will match all domain names ending in .raspberrypi.home and send them to the same IP address.
 
 The advantage is, names like nextcloud.raspberrypi.home and homeassistant.raspberrypi.home can be configured to resolve to the IP address of the Pi. There's no configuration required beyond the initial wildcard DNS entry. So when you bring up a new application in the Docker environment, you can simply type 'http://newapp.raspberrypi.home:portnumber' into the browser and the DNS server will ensure it goes to the IP address of the Pi.
 
@@ -45,4 +45,23 @@ Of course, the wildcard address that resolves the DNS name of portainer.raspberr
 
 The alternative to this is to simply continue using port numbers. You could set up some favorites in your browser and never have to remember if port 9000 is Portainer or Nextcloud. I've been accessing my internet router's web-based management this way for years. It certainly works.
 
+If you want this feature for your Pi, first make sure you have the pi set up for [serving DNS requests](Serving-DNS-Requests), then have a look at the step for [Redirecting Virtual Hosts](Redirecting-Virtual-Hosts)
+
+# DHCP
+[DHCP](https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol) is the protocol nobody cares about unless it's not working. You'd have a hard time finding a home internet router that doesn't provide DHCP services. You plug in a new device or attach to wireless and you get an IP address, it's as simple as that. If you can convince your internet router to hand out your Raspberry Pi IP address as the primary DNS server for the network, you could skip DHCP altogether.
+
+Reasons to consider using DHCP on the Pi would be for either more control over the [DHCP options](https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol#Options) being handed to clients or to add some redundancy and fault-tolerance by having two DHCP servers on the network. Granted, if your router dies, you won't be surfing the net, but at least you'll have an IP address and access to your Raspberry Pi cloud.
+
+If you want to try DHCP, there's not much maintenance beyond the initial installation and that, of course, is done with an Ansible playbook. See the step for [Serving DHCP Requests](Serving-DHCP-Requests) to install it on the Pi.
+
 # Next Steps
+By now hopefully you've had some time to decide what setup is best for you home network. At a bare minimum, I would suggest changing the hostname of the Pi and either putting a DHCP reservation in your router's configuration or setting a static IP. The rest of the steps will certainly add a level of professionalism to your setup, but none is strictly necessary.
+
+Remember, "If it's not broken, it doesn't have enough features yet." Fewer features means fewer potential problems. The trade off is typing a lot of IP addresses and port numbers.
+
+Depending on what steps you're interested in, see any or all of the following.
+* [Static IP and Custom Hostname](Static-IP-and-Custom-Hostname)
+* [Serving DNS Requests](Serving-DNS-Requests)
+* [Redirecting DNS Names to TCP Ports](Redirecting-DNS-Names-to-TCP-Ports)
+* [Serving DHCP Requests](Serving-DHCP-Requests)
+
