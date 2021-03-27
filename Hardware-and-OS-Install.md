@@ -13,7 +13,7 @@ I'm using an official Raspberry Pi case. It's inexpensive and requires no tools.
 ## Storage
 The microSD is a SanDisk 32G high-endurance. The price is not to much more than a standard class 10 card and I'm hoping the high-endurance label is more than just a marketing ploy. The flash drive is a SanDisk 256G USB3 micro form factor. Since the Pi 4 has both USB2 and USB3 ports, it's important to plug it into one of the blue colored USB ports to get full USB3 speed.
 
-I'm using separate devices for a couple reasons. 1) Separating OS and data makes recovery easier. 2) I believe the SD card and USB subsystem have separate, independent connections to the CPU. (Unfortunately I cannot remember where I read this.) With separate connections, there should be less bus contention when load get high.
+I'm using separate devices for a couple reasons. 1) Separating OS and data makes recovery easier. 2) I believe the SD card and USB subsystem have separate, independent connections to the CPU. (Unfortunately I cannot remember where I read this.) With separate connections, there should be less bus contention when system load gets high.
 
 # Operating System Install
 Installing the OS is easy using [Raspberry Pi Imager](https://www.raspberrypi.org/software/) software. There's even a [blog post about it](https://www.raspberrypi.org/blog/raspberry-pi-imager-imaging-utility/) that gives as much detail as you'll need to get started.
