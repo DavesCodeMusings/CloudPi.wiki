@@ -1,9 +1,33 @@
 # Summary
-Installing DNS is done in two steps. First, there is an [Ansible playbook to install BIND9 and configure DNS forwarding](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-dns.yml).
+Installing DNS is done in two steps. First, there is an [Ansible playbook to install BIND9 and configure DNS forwarding](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-dns.yml). The next step involves an [Ansible playbook to configure the zonefiles for the domain](https://github.com/DavesCodeMusings/CloudPi/blob/main/configure-local-dns.yml). Used together, these playbooks will result in a DNS entry for the Raspberry Pi along with a wildcard to resolve any virtual sub-domains to the Raspberry Pi's address.
 
-ISC's BIND9 server was chosen for the DNS infrastructure. It's configuration is all text based, and there are a few files involved, so it's not incredibly friendly at the outset. There's also no official containerized version from ISC, so the apt repository is used instead.
+# About BIND 9 Installation
+ISC's BIND9 server was chosen for the DNS infrastructure. BIND is one of the most widely used DNS servers, so there's plenty of documentation and tutorials surrounding it's administration if needed. The configuration is all text based, and there are a few files involved, but the Ansible playbooks do a lot of the hard work.
 
-Because of this complexity, the Ansible playbooks for [installing DNS](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-dns.yml) and [configuring local zones](https://github.com/DavesCodeMusings/CloudPi/blob/main/configure-local-dns.yml) are set up to automate as much as possible. But, the system must be properly configured with a static IP address, network mask and gateway ahead of time. The DNS servers should be pointing to the ISP's primary and secondary DNS. And, if you plan to change your Pi's hostname, do it before installing DNS.
+There are some containerized versions of BIND9, but nothing on [Docker Hub](https://hub.docker.com) is listed as 'official' from ISC. Given this and the fact that DNS is more of a basic network service than most containerized apps, BIND9 from the apt repository is used instead.
 
-The wildcard CNAME should take care of most DNS queries to the Pi and it is configured by the Ansible playbook using the host and domain name of the Pi. For example, if your Pi is named raspberrypi.home, the Ansible playboo will configure *.raspberrypi.home to resolve as raspberrypi.home. For more advanced administration, see [the BIND9 manual](https://bind9.readthedocs.io/en/latest/) 
+# Installation and Forwarding DNS
+The [first Ansible playbook](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-dns.yml) takes care of installing BIND9 from the apt repository. It will also configure the current DNS servers as forwarding destinations. What this means is any queries to the local DNS server will be sent to the ISP's DNS servers (assuming those are your currently configured DNS servers.) Doing this instead of going straight to a root server results in less traffic on the already heavily loaded root servers.
 
+What this first playbook does not do is to configure any of the local devices in DNS so that names like raspberrypi.home can be resolved. That's taken care of in the next section. For now, just run `ansible-playbook install-dns.yml`.
+
+# Configuring Local Zone Files
+A zone file is what DNS uses to get information about a domain. The [second Ansible playbook](https://github.com/DavesCodeMusings/CloudPi/blob/main/configure-local-dns.yml) will set up a zone file for forward look-ups (name to IP address) and and a zone file for reverse look-ups (IP address to name.) It will put in a record for the Raspberry Pi host and a wildcard for subdomains of the Raspberry Pi host's name. Together with Nginx, this will take care of sending URLs like http://nextcloud.raspberrypi.home to the Raspberry Pi on the correct port number.
+
+All of the information the Ansible playbook needs to do its job is taken from the existing network setup of the Raspberry Pi. Before setting up the local zone files, make sure the Pi is configured with a hostname and a domain name and that those names will not change. The Pi should also have a static IP Address or a DNS reservation to ensure the IP address will not change.
+ 
+If everything is ready to go, run the Ansible playbook witht he command `ansible-playbook configure-local-dns.yml`.
+
+Additional host records can be added to DNS. See the [BIND9 manual](https://bind9.readthedocs.io/en/latest/) and existing zone files or look to the Ansible playbook for cues on how to do it.
+
+# Testing
+Basic testing of the DNS server is included in the Ansible playbooks. If you want to add more DNS records for devices on your network, some of the useful utilities are:
+
+* named-checkzone
+* named-checkconf
+* nslookup 127.0.0.1
+
+The first two will check for mistakes that can cause your DNS server to refuse to start. The final one is a handy way to do lookups using the local server for DNS.
+
+# Next Steps
+If your reason for setting up DNS was to use wildcard addresses with Nginx redirection, see the [Redirecting DNS Names to TCP Ports](Redirecting-DNS-Names-to-TCP-Ports) step next.
