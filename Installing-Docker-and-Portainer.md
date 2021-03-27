@@ -3,6 +3,7 @@ This step installs Docker and a containerized version of Portainer for web-based
 
 By the end of this step you will have:
 1. Installed Docker Community Edition using the provided [install-docker.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-docker.yml) Ansible playbook.
+1. Understood how adding user accounts to the docker group can save having to type sudo all the time with docker commands.
 1. Started the Portainer Community Edition container using its Ansible playbook [run-portainer-docker.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-portainer-docker.yml).
  
 # Why Docker?
