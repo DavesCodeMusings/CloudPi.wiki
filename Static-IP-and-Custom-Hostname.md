@@ -49,4 +49,4 @@ pi@uno:~ $ cat /etc/hosts
 > Note: IPv6 addresses have be removed from the /etc/hosts output to aid clarity.
 
 # Next Steps
-Congratulations, you now have a Raspberry Pi with its own custom domain and an IP address that will never change. You can now move on to [Installing a DNS Server](Installing a DNS Server).
+Congratulations, you now have a Raspberry Pi with its own custom domain and an IP address that will never change. You can now move on to [Serving DNS Requests](Serving-DNS-Requests).
