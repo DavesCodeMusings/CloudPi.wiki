@@ -22,4 +22,8 @@ I'm going to assume that this isn't your first Raspberry Pi project and you know
 1. [Hardware and OS Install](Hardware-and-OS-Install)
 1. [Ansible Installation and System Updates](Ansible-Installation-and-System-Updates)
 1. [Preparing a USB Flash Drive for /opt/docker](Preparing-a-USB-Flashdrive-for--opt-docker)
+1. [Installing Docker and Portainer](Installing-Docker-and-Portainer)
+1. [Install Nextcloud](Install-Nextcloud)
+1. [Infrastructure Enhancements](Infrastructure-Enhancements)
+
 ...
