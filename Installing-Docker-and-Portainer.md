@@ -1,4 +1,9 @@
-This step installs Docker and optionally mounts a separate USB flash drive to use for Docker's persistent storage. You should have already completed the [Preparing a USB Flashdrive for /opt/docker](Preparing-a-USB-Flashdrive-for--opt-docker) and [Ansible Installation and System Updates](Ansible-Installation-and-System-Updates) steps. If not, make sure to go back and do that first.
+# Summary
+This step installs Docker and a containerized version of Portainer for web-based management. You should have already completed the [Preparing a USB Flashdrive for /opt/docker](Preparing-a-USB-Flashdrive-for--opt-docker) and [Ansible Installation and System Updates](Ansible-Installation-and-System-Updates) steps. If not, make sure to go back and do that first.
+
+By the end of this step you will have:
+1. Installed Docker Community Edition using the provided [install-docker.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-docker.yml) Ansible playbook.
+1. Started the Portainer Community Edition container using its Ansible playbook [run-portainer-docker.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-portainer-docker.yml).
  
 # Why Docker?
 A Docker container is a bit like a virtual machine, but it's a virtual machine without its own kernel. It shares the kernel with the underlying operating system. In the case of the Raspberry Pi OS, it's Linux running on ARM-based hardware.
