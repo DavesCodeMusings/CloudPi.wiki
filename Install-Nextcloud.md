@@ -1,4 +1,10 @@
+# Summary
 The installation of Nextcloud presented here runs in a Docker container. Before attempting installation, you should have completed the step for [Installing Docker and Portainer](Installing-Docker-and-Portainer)
+
+By the end of this step you will have:
+1. Started the Nextcloud container using the Ansible playbook [run-nextcloud-docker.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-nextcloud-docker.yml)
+1. Configured a Nextcloud administrator account and SQLite database configuration.
+1. Understood where synchronized files and other configuration settings are stored in the Raspberry Pi filesystem.
 
 # Why Nextcloud?
 My main reason for building the Raspberry Pi cloud is to have file hosting and synchronization. For many years I had been using [Samba](https://en.wikipedia.org/wiki/Samba_(software)) file sharing on a Raspberry Pi. But poor support by mobile products and the rise of products like Dropbox and One Drive have made me seek out something more robust. Automatic file syncing, apps for Android and iOS, and a Docker containerized version are all important. This along with a Nextcloud's long presence in the market is what made me decide to use it.
