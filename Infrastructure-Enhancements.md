@@ -1,5 +1,5 @@
 # Summary
-In this step, there is nothing to be configured. It is simply a discussion of the benefits and alternatives to setting up your Pi with a [static IP](Static-IP-and-Custom-Hostname), [DNS server](Serving-DNS-Requests), and [DHCP server](Serving-DHCP-Requests). If you already know what you want to do, feel free to move on to those steps. Otherwise, read on.
+In this step, there is nothing to be configured. It is simply a discussion of the benefits and alternatives to setting up your Pi with a [static IP](Static-IP-and-Custom-Hostname), [DNS server](Serving-DNS-Requests), [Redirecting Virtual Hosts](Redirecting-Virtual-Hosts), and [DHCP server](Serving-DHCP-Requests). If you already know what you want to do, feel free to move on to those steps. Otherwise, read on.
 
 # The Problem
 Someone once said, "If it's not broken, it doesn't have enough features yet." The same can be said about the Raspberry Pi cloud at this stage. It's not broken, but it is lacking a couple key features. Connections to the Pi and its web-based services are made by using its IP address and a port number. That IP address is assigned by DHCP and can change.
@@ -34,6 +34,7 @@ Choose a domain name like .home, .lan, or one of the other reserved names for ho
 
 If you want host DNS on the Pi, see the step for [Serving DNS Requests](Serving-DNS-Requests). And, you may have noticed with the http://newapp.raspberrypi.home:portname:portnumber example, the port number is still required. The next section for discusses using Nginx to eliminate that requirement and have http://newapp.raspberrypi.home get you to the right place.
 
+To set this up, see the step for [Serving DNS Requests](Serving-DNS-Requests).
 
 # Redirecting Virtual Hosts
 [Nginx](https://en.wikipedia.org/wiki/Nginx) is a minimalist web server with a variety of uses. It can server simple HTML files, but many times it is used as a reverse proxy or load balancer. The little Raspberry Pi cloud doesn't require those features just yet, but it will benefit by using Nginx for HTTP redirection.
@@ -41,5 +42,7 @@ If you want host DNS on the Pi, see the step for [Serving DNS Requests](Serving-
 [HTTP redirection](https://en.wikipedia.org/wiki/URL_redirection) is a feature of web servers that allows them to give a new location for content that has moved. When the browser gets the message, it simply takes the user to the new location. Using Nginx, a redirect can be configured to send requests for http://portainer.raspberrypi.home to http://portainer.raspberrypi.home:9000, which is the port number required to access Portainer. Once the browser has pulled up the new location, Nginx is no longer part of the process. And, all of this is completely transparent to the end user.
 
 Of course, the wildcard address that resolves the DNS name of portainer.raspberrypi.home to the IP address of the Raspberry Pi is a requirement for this to work. But, once DNS is setup with the wildcard and clients are using the Pi to resolve names, setting up a new app in Nginx requires only a few lines of configuration to handle the redirection.
+
+The alternative to this is to simply continue using port numbers. You could set up some favorites in your browser and never have to remember if port 9000 is Portainer or Nextcloud. I've been accessing my internet router's web-based management this way for years. It certainly works.
 
 # Next Steps
