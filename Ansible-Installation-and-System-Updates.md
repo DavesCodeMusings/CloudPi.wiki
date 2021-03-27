@@ -21,4 +21,4 @@ If all goes well, it will do the same as if you had typed apt update, followed b
 # Next Steps
 Regular upgrades ensure the system is current and secure. Keep the playbook handy and run it periodically.
 
-With updates done, it's time to start the cloud journey by [installing Docker and Portainer](Installing-Docker-and-Portainer).
+With updates done, it's time to start the cloud journey by [preparing the USB flash drive](Preparing-a-USB-Flashdrive-for--opt-docker) for Docker's persistent data.
