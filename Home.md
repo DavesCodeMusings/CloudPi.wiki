@@ -17,3 +17,9 @@ All other software is free / libre / open-source and most of it comes from the s
 ## Getting Started
 
 I'm going to assume that this isn't your first Raspberry Pi project and you know enough about Ethernet and TCP/IP to administer a small home network. If you've got the skills and this sounds like something you'd like to do, head on over to the [hardware and OS install page](Hardware-and-OS-Install) page get started.
+
+## Order of Steps
+1. [Hardware and OS Install](Hardware-and-OS-Install)
+1. [Ansible Installation and System Updates](Ansible-Installation-and-System-Updates)
+1. [Preparing a USB Flash Drive for /opt/docker](Preparing-a-USB-Flashdrive-for--opt-docker)
+...
