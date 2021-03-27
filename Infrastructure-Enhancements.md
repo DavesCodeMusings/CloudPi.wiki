@@ -1,48 +1,45 @@
 # Summary
+In this step, there is nothing to be configured. It is simply a discussion of the benefits and alternatives to setting up your Pi with a [static IP](Static-IP-and-Custom-Hostname), [DNS server](Serving-DNS-Requests), and [DHCP server](Serving-DHCP-Requests). If you already know what you want to do, feel free to move on to those steps. Otherwise, read on.
+
+# The Problem
 Someone once said, "If it's not broken, it doesn't have enough features yet." The same can be said about the Raspberry Pi cloud at this stage. It's not broken, but it is lacking a couple key features. Connections to the Pi and its web-based services are made by using its IP address and a port number. That IP address is assigned by DHCP and can change.
 
 Consider these scenarios:
 1. The Raspberry Pi is shutdown for a while and when it comes back it has a different IP address. Now you have to reconfigure all your Nextcloud clients to point to the new IP.
 1. You've got a shiny new laptop you want to connect and start pulling your files from Nextcloud to the local hard drive, but you can't remember what the Nextcloud port number is.
 1. You're tired of typing an IP address into the browser every time you want to manage your Nextcloud or Portainer apps. There must be a better way.
+1. The Pi you're using for this is your second one and it seems silly to have them both named raspberrypi.
 
-These are legitimate complaints. After all, public cloud services have easy to remember names, like dropbox.com. There's no need to fret over IP addresses and port numbers. The same can be done with the Raspberry Pi cloud. All it takes is [DNS](https://en.wikipedia.org/wiki/Domain_Name_System) and an [Nginx](https://en.wikipedia.org/wiki/Nginx) web server.
+These are legitimate complaints. After all, public cloud services have easy to remember names, like dropbox.com. There's no need to fret over IP addresses and port numbers. And having the same hostname for every Pi is confusing.
 
-You may want to consider a [DHCP server](https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol) server as well, but it is not strictly necessary. Having DHCP hosted on the Pi will give you more control over the information you hand out with each request. Besides the obvious, like an IP address, DNS servers, and router address, there are about [a hundred different parameters](https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol#Options) that can be handed out at the same time. Some are useful, some are not, but it's doubtful a typical home internet router will offer all of them.
+Below are solutions to consider.
 
-In this step, there is nothing to be configured. It is simply a discussion of the benefits and alternatives to static IP, DNS server, and DHCP server. 
+# Static IP and Custom Hostname
+Keeping the same IP address for your raspberry Pi will make it easier to find. This is particularly handy for protocols like DNS and DHCP where clients use IP addresses rather than hostnames to initiate contact. If you plan to use the Pi to server DNS, DHCP, or both, it's advisable to have an IP address that doesn't change.
 
-# You had me at static IP, but why Nginx and DNS? 
-DNS and Nginx each solve a specific shortcoming. DNS translates named URLs like http://raspberrypi.home into IP addresses. Nginx can be configured to take URLs like http://nextcloud.raspberrypi.home and forward the request to the appropriate port number. The average home internet router simply forwards any DNS requests to the ISPs DNS servers. It won't know how to deal with locally assigned names, much less do any kind of port redirection. Advanced features require hosting these services on the Raspberry Pi.
+If you've decided to let your home internet router continue managing DHCP requests, but you still want a stable IP address for the Pi, consider making a DHCP reservation for your Pi in the internet router's configuration. This is one way to ensure it won't change on a whim. And, it has the advantage of keeping a record of which IP is assigned. This can ease the task of IP management if you plan to use a number of statically assigned addresses on your network.
 
-# Static IP
-There are [hundreds of tutorials](https://duckduckgo.com/?q=raspberry+pi+os+static+IP) that cover setting up a static IP on Raspberry Pi OS. I won't repeat the instructions here. I will refer you to the files /etc/dhcpcd.conf, where the static network informaion can be specified, and /etc/resolv.conf where your current DNS server information is stored.
+You may also decide you want to assign a static address to the Pi. This is a must if you want shut off your router's DHCP service and use the Pi for that function instead. Or you may want to run two DHCP servers, one on the router and one on the Pi to offer redundancy.
 
-Between the comments in the files, man pages, and online tutorials, I'm confident you can figure it out. Just remember to reboot for it to take effect. And, don't forget to make your SSH connection to the new IP address.
+If you decide to use a Static IP address, the procedure is laid out in the step for [Static-IP and Custom Hostname](Static-IP-and-Custom-Hostname). It also has the instructions for changing the hostname.
 
-# Domain name lookups with DNS
-Nginx redirection depends on a unique feature of DNS called a wildcard CNAME. I doubt this feature is present on many internet routers, so DNS is configured on the Raspberry Pi as a first step.
+# Serving DNS Requests
+Some home internet routers offer a feature called [Multicast DNS (mDNS)](https://en.wikipedia.org/wiki/Multicast_DNS) that can automatically assign DNS names to compatible clients. If your Pi magically appeared in your router's list of devices as 'raspberrypi.local', chances are good you have this feature on your network. You can certainly continue to use this. There's no setup involved, it simply works. But if you want to use more advanced features of DNS, you'll need to host it on the Pi.
 
-A wildcard CNAME is just like it sound.s A CNAME is a pointer. A wildcard is a character like * that represents any combination of characters. Just like ls *.txt will list all files ending in .txt, a wilcard CNAME like *.raspberrypi.home will match all domain names ending in .raspberrypi.home and send them to the same IP address.
+The availablility of DNS wildcards is the main reason to host DNS on the Pi rather than letting the internet router continue to manage it. A wildcard DNS name allows a single character like * to represent any combination of characters. Just like ls *.txt will list all files ending in .txt, a wilcard DNS entry like *.raspberrypi.home will match all domain names ending in .raspberrypi.home and send them to the same IP address.
 
-Properly set up, a wildcard CNAME will result in requests for http://portainer.raspberrypi.home and http://nextcloud.raspberrypi.home both going to raspberrypi.home. The same is true for www.raspberrypi.home or any other name you can come up with. When Home Assistant is installed, http://homeassistant.raspberrypi.home will resolve to the Pi's IP address with no manual configuration needed.
+The advantage is, names like nextcloud.raspberrypi.home and homeassistant.raspberrypi.home can be configured to resolve to the IP address of the Pi. There's no configuration required beyond the initial wildcard DNS entry. So when you bring up a new application in the Docker environment, you can simply type 'http://newapp.raspberrypi.home:portnumber' into the browser and the DNS server will ensure it goes to the IP address of the Pi.
 
-Nginx takes care of getting the connections to the right ports, but that comes a little later.
+Choose a domain name like .home, .lan, or one of the other reserved names for home networks (just not .local) and you can serve requests to the Pi with the .home domain while still allowing your router's mDNS to assign .local names to your clients. You could also make a DNS entry for every client on your network, but this can quickly become cumbersome for more than a few devices.
 
-# Web site redirection with Nginx
-The Nginx web server is installed using a Docker container. The [Ansible playbook](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-nginx-docker.yml) takes care of all the detail, but Nginx is pretty simple form the start. All that is required to get URLs to redirect to a URL with a port number, is to create a server { } definition in /opt/docker/nginx/default.conf. There's already a commented example for a Portainer redirect included.
+If you want host DNS on the Pi, see the step for [Serving DNS Requests](Serving-DNS-Requests). And, you may have noticed with the http://newapp.raspberrypi.home:portname:portnumber example, the port number is still required. The next section for discusses using Nginx to eliminate that requirement and have http://newapp.raspberrypi.home get you to the right place.
 
-Nginx needs to be restarted or reloaded to pick up any changes. That involves either using Portainer to stop and start the container or, also in Portainer, connecting to the Nginx console via /bin/bash to run two commands. The first is `service nginx configtest` to verify the validity of default.conf. The second is `service nginx reload` to read the new configuration.
 
-Details of how to do this within Portainer can be found in the [Portainer documentation](https://documentation.portainer.io/)
+# Redirecting Virtual Hosts
+[Nginx](https://en.wikipedia.org/wiki/Nginx) is a minimalist web server with a variety of uses. It can server simple HTML files, but many times it is used as a reverse proxy or load balancer. The little Raspberry Pi cloud doesn't require those features just yet, but it will benefit by using Nginx for HTTP redirection.
 
-# Optional DHCP
-Adding a DHCP server to the Pi is not strictly necessary unless your internet router's DHCP refuses to let you reconfigure the DNS servers it hands out. Or, you may want to undertake it as a learning experience.
+[HTTP redirection](https://en.wikipedia.org/wiki/URL_redirection) is a feature of web servers that allows them to give a new location for content that has moved. When the browser gets the message, it simply takes the user to the new location. Using Nginx, a redirect can be configured to send requests for http://portainer.raspberrypi.home to http://portainer.raspberrypi.home:9000, which is the port number required to access Portainer. Once the browser has pulled up the new location, Nginx is no longer part of the process. And, all of this is completely transparent to the end user.
 
-ISC's DHCP server from an apt package is used, similar to the way BIND9 was installed. There is a newer DHCP product called Kea, which is recommended by ISC for new installs. But, for a small home network, the old DHCP server is so dead simple to administer it's hard to justify the added complexity presented by the myriad options in Kea.
-
-As usual, [an Ansible playbook](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-dhcp.yml) takes care of the details. And like DNS, the Pi should be using a static IP with a stable configuration of all network properties.
-
-Before running the playbook, the range of DHCP addresses can be adjusted using the variables dhcp_range start and stop. This is important to avoid address conflicts when there's more than one DHCP server listening on the network. Either turn off your router's DHCP and let the Pi do it all or set the ranges so they're not overlapping. If you run both, just remember only the Pi assigned addresses will have the internal DNS servers configured.
+Of course, the wildcard address that resolves the DNS name of portainer.raspberrypi.home to the IP address of the Raspberry Pi is a requirement for this to work. But, once DNS is setup with the wildcard and clients are using the Pi to resolve names, setting up a new app in Nginx requires only a few lines of configuration to handle the redirection.
 
 # Next Steps
