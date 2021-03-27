@@ -27,12 +27,6 @@ Properly set up, a wildcard CNAME will result in requests for http://portainer.r
 
 Nginx takes care of getting the connections to the right ports, but that comes a little later.
 
-ISC's BIND9 server was chosen for the DNS infrastructure. It's configuration is all text based, and there are a few files involved, so it's not incredibly friendly at the outset. There's also no official containerized version from ISC, so the apt repository is used instead.
-
-Because of this complexity, the Ansible playbooks for [installing DNS](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-dns.yml) and [configuring local zones](https://github.com/DavesCodeMusings/CloudPi/blob/main/configure-local-dns.yml) are set up to automate as much as possible. But, the system must be properly configured with a static IP address, network mask and gateway ahead of time. The DNS servers should be pointing to the ISP's primary and secondary DNS. And, if you plan to change your Pi's hostname, do it before installing DNS.
-
-The wildcard CNAME should take care of most DNS queries to the Pi. For more advanced administration, see [the BIND9 manual](https://bind9.readthedocs.io/en/latest/) 
-
 # Web site redirection with Nginx
 The Nginx web server is installed using a Docker container. The [Ansible playbook](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-nginx-docker.yml) takes care of all the detail, but Nginx is pretty simple form the start. All that is required to get URLs to redirect to a URL with a port number, is to create a server { } definition in /opt/docker/nginx/default.conf. There's already a commented example for a Portainer redirect included.
 
