@@ -8,7 +8,9 @@ Consider these scenarios:
 
 These are legitimate complaints. After all, public cloud services have easy to remember names, like dropbox.com. There's no need to fret over IP addresses and port numbers. The same can be done with the Raspberry Pi cloud. All it takes is [DNS](https://en.wikipedia.org/wiki/Domain_Name_System) and an [Nginx](https://en.wikipedia.org/wiki/Nginx) web server.
 
-I've included a [DHCP server](https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol) [Ansible playbook](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-dhcp.yml) as well, but it is not strictly necessary.
+You may want to consider a [DHCP server](https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol) server as well, but it is not strictly necessary. Having DHCP hosted on the Pi will give you more control over the information you hand out with each request. Besides the obvious, like an IP address, DNS servers, and router address, there are about [a hundred different parameters](https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol#Options) that can be handed out at the same time. Some are useful, some are not, but it's doubtful a typical home internet router will offer all of them.
+
+In this step, there is nothing to be configured. It is simply a discussion of the benefits and alternatives to static IP, DNS server, and DHCP server. 
 
 # You had me at static IP, but why Nginx and DNS? 
 DNS and Nginx each solve a specific shortcoming. DNS translates named URLs like http://raspberrypi.home into IP addresses. Nginx can be configured to take URLs like http://nextcloud.raspberrypi.home and forward the request to the appropriate port number. The average home internet router simply forwards any DNS requests to the ISPs DNS servers. It won't know how to deal with locally assigned names, much less do any kind of port redirection. Advanced features require hosting these services on the Raspberry Pi.
