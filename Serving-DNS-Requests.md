@@ -1,4 +1,5 @@
 # Summary
+Installing DNS is done in two steps. First, there is an [Ansible playbook to install BIND9 and configure DNS forwarding](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-dns.yml).
 
 ISC's BIND9 server was chosen for the DNS infrastructure. It's configuration is all text based, and there are a few files involved, so it's not incredibly friendly at the outset. There's also no official containerized version from ISC, so the apt repository is used instead.
 
