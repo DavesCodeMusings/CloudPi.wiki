@@ -37,7 +37,7 @@ Here are the steps:
 1. The last entry with raspberrypi on the right-hand side can be deleted.
 1. Create a new line with the IP address of the Pi, followed by a tab or spaces, and the hostname you've chosen.
 
-## Verifying.
+## Verifying
 Use `cat /etc/hostname` and `cat /etc/hosts` to double-check the configuration. It should look similar to what's shown below.
 ```
 pi@uno:~ $ cat /etc/hostname
@@ -48,3 +48,5 @@ pi@uno:~ $ cat /etc/hosts
 ```
 > Note: IPv6 addresses have be removed from the /etc/hosts output to aid clarity.
 
+# Next Steps
+Congratulations, you now have a Raspberry Pi with its own custom domain and an IP address that will never change. You can now move on to [installing DNS](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-dns.yml)
