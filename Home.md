@@ -2,7 +2,7 @@
 
 ## Summary
 
-Cloud Pi is my attempt to have a cloud-like infrastructure in my home without spending a lot of money in install it or a lot of time maintaining it.
+Cloud Pi is my attempt to have cloud-like services in my home without spending a lot of money in install it or a lot of time maintaining it.
 
 My primary goal is to provide file hosting and automatic synchronization, similar to Dropbox or One Drive. I'm also hoping the few Apple devices on my network will integrate as well, since they refuse to do traditional CIFS/SMB file sharing with Samba.
 
