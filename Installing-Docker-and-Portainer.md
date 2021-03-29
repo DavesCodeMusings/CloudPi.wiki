@@ -22,9 +22,9 @@ Not only does the playbook install Docker. It also configures the apt repository
 > Any users running docker commands from command prompt will need to use sudo unless they are in the docker group. The Ansible playbook takes care of adding the pi user to the docker group, though you will need to log out and back in for the changes to take effect. Any other users will need to be added to the group manually or preface all docker commands with sudo.
  
 # Portainer Community Edition
-To test Docker and to provide a handy web front end for Docker management, I have created an Ansible playbook called [run-portainer-docker.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-portainer-docker.yml). This playbook takes all the hard work out of setting up and configuring the container.
+To test Docker and to provide a handy web front end for Docker management, I have created an Ansible playbook called [run-portainer-docker.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-portainer-docker.yml) that you can copy and use to set up and configure the container.
 
-Run it on the Raspberry Pi, wait a bit, and open a web browser for the IP address of your Raspberry Pi on port 9000. (e.g. http://192.168.0.42:9000) If all goes well, Portainer will load and ask you to set up a password.
+Run it on the Raspberry Pi with the command `ansible-playbook run-portainer-docker.yml`, wait a bit, and open a web browser for the IP address of your Raspberry Pi on port 9000. (e.g. http://192.168.0.42:9000) If all goes well, Portainer will load and ask you to set up a password.
 
 Explore Portainer on your own or check out [the docs on their web site](https://documentation.portainer.io/). 
 
