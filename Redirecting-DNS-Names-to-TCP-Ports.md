@@ -50,7 +50,19 @@ Et voilà! You're in. There should be a rectangular black window and a command p
 
 Type the `service nginx configtest` and `service nginx reload` commands here and the Nginx configuration will be updated.
 
-
 # Serving Static HTML
+While the main goal of using Nginx was to allow virtual host URLs to seamlessly transform into URLs with port numbers, Nginx can also be used to serve stat HTML web pages. By static HTML, it means no PHP scripting or anything dynamic on the server side, but it can still be useful. In the directory /opt/docker/nginx/content, you'll find an index.html file placed there by the Ansible playbook.
+
+You can use this feature of Nginx to run a small, informational intranet or as a way to make some read-only files available to client computers. Any requests to the Raspberry Pi on port 80 that do not match one of the virtual host definitions will end up going to the static HTML web werver. For example, consider http://www.raspberrypi.home.
+1. There's no specific DNS record, but www.raspberrypi.home matches the wildcard, so the IP address of raspberrypi.home is used.
+1. Nginx gets the HTTP request on the standard port (80) for www.raspberrypi.home.
+1. There is no matching virtual host for www.raspberrypi.home, so there's no redirection.
+1. Nginx instead serves up index.html from its /usr/share/nginx/html directory which is bind-mounted to /opt/docker/nginx/content.
+1. The user sees /opt/docker/nginx/content/index.html displayed in their browser.
+
+That's it. There's nothing more to it for serving web requests except for maybe adding more content. It's interesting to note that with DNS wildcards, anything not matching one of the Nginx virtual hosts will result in /opt/docker/nginx/content/index.html being displayed.
 
 # Next Steps
+With the completion of virtual host redirection, your home-based cloud applications are now accessible using URLS like http://portainer.raspberrypi.home making the installation easier to use and more professional looking. You can stop here and look back on a job well done, or you can forge ahead under the mantra of "If it's not broken, it doesn't have enough features yet."
+
+If you've decided you want to add DHCP to your list of hosted services, see the step for [Serving DHCP Requests](Serving-DHCP-Requests). Otherwise, you can leave that task with your internet router and move on to [Installing Home Assistant](Installing-Home-Assistant).
