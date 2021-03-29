@@ -1,5 +1,5 @@
 # Summary
-Installing DNS is done in two steps. First, there is an [Ansible playbook to install BIND9 and configure DNS forwarding](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-dns.yml). The next step involves an [Ansible playbook to configure the zonefiles for the domain](https://github.com/DavesCodeMusings/CloudPi/blob/main/configure-local-dns.yml). Used together, these playbooks will result in a DNS entry for the Raspberry Pi along with a wildcard to resolve any virtual sub-domains to the Raspberry Pi's address.
+In this step, DNS is done in two parts. First, there is an [Ansible playbook to install BIND9 and configure DNS forwarding](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-dns.yml). The next part involves an [Ansible playbook to configure the zonefiles for the domain](https://github.com/DavesCodeMusings/CloudPi/blob/main/configure-local-dns.yml). Used together, these playbooks will result in a DNS entry for the Raspberry Pi along with a wildcard to resolve any virtual sub-domains to the Raspberry Pi's address.
 
 If you haven't assigned your Pi a domain name and a static IP yet, so the step for [Static IP and Custom Hostname](Static-IP-and-Custom-Hostname) before proceeding.
 
