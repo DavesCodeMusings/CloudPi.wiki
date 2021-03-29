@@ -8,7 +8,7 @@ By the end of this step you will have:
 * Learned how to configure redirection for additional virtual hosts.
 * Learned how to test and load a new Nginx configuration without restarting the container.
 
-# Why Nginx and why in a Docker container?
+# Why Nginx and why in a Docker Container?
 
 # Starting Nginx
 
