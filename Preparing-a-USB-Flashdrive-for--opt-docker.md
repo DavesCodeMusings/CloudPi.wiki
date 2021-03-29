@@ -9,7 +9,7 @@ By the end of this step you will have:
 1. Repartitioned a flash drive, preparing it for a Linux filesystem.
 1. Understood the idea behind partition alignment and 4MB boundaries.
 1. Created an ext4 filesystem on the flash drive.
-1. Mounted the flash drive using its partition UUID.
+1. Mounted the flash drive using its partition UUID so the extra space is available under /opt/docker.
 
 # Inserting and Identifying the Flash Drive
 The first step is to plug the flash drive into the Raspberry Pi. Sounds simple enough, but be sure to plug it into one of the blue USB3 ports if you're using a USB3 flash drive and a Raspberry Pi 4. This will ensure the best performance. To make things easier, don't plug in any other storage devices at this time. Only the flash drive intended for /opt/docker should be plugged in.
