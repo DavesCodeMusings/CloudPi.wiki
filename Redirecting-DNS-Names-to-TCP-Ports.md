@@ -23,16 +23,16 @@ Adding new virtual host entries is done by editing /opt/docker/nginx/default.con
 Below is an example for a new [Node Red](https://en.wikipedia.org/wiki/Node-RED) instance running on port 1880. Two other virtual server entries are included for context with Node Red in the middle.
 ```
 server {
-    server_name nextcloud.uno.home;
-    return 301 http://nextcloud.uno.home:8080;
+    server_name nextcloud.raspberrypi.home;
+    return 301 http://nextcloud.raspberrypi.home:8080;
 }
 server {
-    server_name node-red.uno.home;
-    return 301 http://node-red.uno.home:1880;
+    server_name node-red.raspberrypi.home;
+    return 301 http://node-red.raspberrypi.home:1880;
 }
 server {
-    server_name portainer.uno.home;
-    return 301 http://portainer.uno.home:9000;
+    server_name portainer.raspberrypi.home;
+    return 301 http://portainer.raspberrypi.home:9000;
 }
 ``` 
 That's really all there is to it. If you can use a text editor, you can set up a virtual host redirection.
