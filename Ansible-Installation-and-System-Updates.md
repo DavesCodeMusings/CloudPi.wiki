@@ -21,7 +21,7 @@ It's good practice to update the Raspberry Pi OS before getting started with ins
 
 Download the file and run it with the command `ansible-playbook upgrade-system.yml`
 
-If all goes well, it will do the same as if you had typed `sudo apt update`, followed by `sudo apt upgrade`. It's a simple example, but it proves Ansible is properly installed and working.
+If all goes well, it will do the same as if you had typed `sudo apt-get update`, followed by `sudo apt-get upgrade`. It's a simple example, but it proves Ansible is properly installed and working.
 
 # Next Steps
 Regular upgrades ensure the system is current and secure. Keep the playbook handy and run it periodically.
