@@ -35,8 +35,10 @@ server {
     return 301 http://portainer.uno.home:9000;
 }
 ``` 
+That's really all tehre is to it. If you can use a text editor, you can set up a virtual host redirection.
 
 # Updating the Config Without Interruption
+Nginx reads its configuration file once at start up and use that configuration until it's stopped and restarted again. Restarting is quick, but there is a better way that avoids outages entirely.
 
 # Serving Static HTML
 
