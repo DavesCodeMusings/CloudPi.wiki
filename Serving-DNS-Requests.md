@@ -4,8 +4,8 @@ Installing DNS is done in two steps. First, there is an [Ansible playbook to ins
 If you haven't assigned your Pi a domain name and a static IP yet, so the step for [Static IP and Custom Hostname](Static-IP-and-Custom-Hostname) before proceeding.
 
 By the end of this step you will have:
-* Installed ISC's BIND9 DNS server using the Ansible playbook.
-* Configured DNS forwarding to send requests to your ISP (also part of the Ansible playbook.)
+* Installed ISC's BIND9 DNS server for basic forwarding of requests to your ISP.
+* Configured zone files to answer DNS requests for your network's domain.
 * Learned a few of the commands that can be used to verify proper DNS setup.
 
 # About BIND 9 Installation
