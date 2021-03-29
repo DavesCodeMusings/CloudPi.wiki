@@ -25,7 +25,7 @@ All of the information the Ansible playbook needs to do its job is taken from th
  
 If everything is ready to go, run the Ansible playbook witht he command `ansible-playbook configure-local-dns.yml`.
 
-Additional host records can be added to DNS. See the [BIND9 manual](https://bind9.readthedocs.io/en/latest/) and existing zone files or look to the Ansible playbook for cues on how to do it.
+Entries for your router, the Raspberry Pi host, and wildcard DNS name pointing to the Raspberry Pi host are provided automatically. Additional host records can be added to DNS manually. See the [BIND9 manual](https://bind9.readthedocs.io/en/latest/) and existing zone files or look to the Ansible playbook for cues on how to do it.
 
 # Testing
 Basic testing of the DNS server is included in the Ansible playbooks. If you want to add more DNS records for devices on your network, some of the useful utilities are:
