@@ -3,7 +3,7 @@ The installation of Nextcloud presented here runs in a Docker container. Before 
 
 By the end of this step you will have:
 1. Started the Nextcloud container using the Ansible playbook [run-nextcloud-docker.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-nextcloud-docker.yml)
-1. Configured a Nextcloud administrator account and SQLite database configuration.
+1. Configured a Nextcloud administrator account and selected the SQLite database backend.
 1. Understood where synchronized files and other configuration settings are stored in the Raspberry Pi filesystem.
 
 # Why Nextcloud?
