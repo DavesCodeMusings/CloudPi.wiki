@@ -28,6 +28,8 @@ After launching Raspberry Pi Imager, I only need to chose Raspberry Pi OS Lite f
 ## Headless Operation
 The one difference for headless operation is that the boot partition needs to have a file called ssh in order to enable Secure Shell by default. Details on this method of setting up SSH can be found on the [Raspberry Pi document on the Secure Shell](https://www.raspberrypi.org/documentation/remote-access/ssh/README.md).
 
+> Newer versions of Raspberry Pi Imager come with an advanced settings menu where SSH can be enabled along with other things. Press CTRL+SHIFT+X anytime before clicking Write to access it.
+
 # Power up
 After everything's configured, insert the SD card into the Pi and power up. Use your internet router's management interface to determine the DHCP address assigned to the Raspberry Pi. If your router does not have that capability, [Angry IP Scanner](https://angryip.org/download/) is a good tool for scanning network devices.
 
