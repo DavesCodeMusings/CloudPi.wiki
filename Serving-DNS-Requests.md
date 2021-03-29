@@ -1,6 +1,13 @@
 # Summary
 Installing DNS is done in two steps. First, there is an [Ansible playbook to install BIND9 and configure DNS forwarding](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-dns.yml). The next step involves an [Ansible playbook to configure the zonefiles for the domain](https://github.com/DavesCodeMusings/CloudPi/blob/main/configure-local-dns.yml). Used together, these playbooks will result in a DNS entry for the Raspberry Pi along with a wildcard to resolve any virtual sub-domains to the Raspberry Pi's address.
 
+If you haven't assigned your Pi a domain name and a static IP yet, so the step for [Static IP and Custom Hostname](Static-IP-and-Custom-Hostname) before proceeding.
+
+By the end of this step you will have:
+* Installed ISC's BIND9 DNS server using the Ansible playbook.
+* Configured DNS forwarding to send requests to your ISP (also part of the Ansible playbook.)
+* Learned a few of the commands that can be used to verify proper DNS setup.
+
 # About BIND 9 Installation
 ISC's BIND9 server was chosen for the DNS infrastructure. BIND is one of the most widely used DNS servers, so there's plenty of documentation and tutorials surrounding it's administration if needed. The configuration is all text based, and there are a few files involved, but the Ansible playbooks do a lot of the hard work.
 
@@ -25,9 +32,9 @@ Basic testing of the DNS server is included in the Ansible playbooks. If you wan
 
 * named-checkzone
 * named-checkconf
-* nslookup 127.0.0.1
+* nslookup 127.0.0.1 or dig @127.0.0.1
 
-The first two will check for mistakes that can cause your DNS server to refuse to start. The final one is a handy way to do lookups using the local server for DNS.
+The first two will check for mistakes that can cause your DNS server to refuse to start. The final two are a handy way to do lookups using the local server for DNS.
 
 # Next Steps
 If your reason for setting up DNS was to use wildcard addresses with Nginx redirection, see the [Redirecting DNS Names to TCP Ports](Redirecting-DNS-Names-to-TCP-Ports) step next.
