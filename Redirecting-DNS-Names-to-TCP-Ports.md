@@ -35,10 +35,21 @@ server {
     return 301 http://portainer.uno.home:9000;
 }
 ``` 
-That's really all tehre is to it. If you can use a text editor, you can set up a virtual host redirection.
+That's really all there is to it. If you can use a text editor, you can set up a virtual host redirection.
 
 # Updating the Config Without Interruption
-Nginx reads its configuration file once at start up and use that configuration until it's stopped and restarted again. Restarting is quick, but there is a better way that avoids outages entirely.
+Nginx reads its configuration file once at start up and use that configuration until it's stopped and restarted again. Restarting is quick, but there is a better way that avoids outages entirely. Two commands: `service nginx configtest` and `service nginx reload` will validate the configuration file and reloaded the new information in it without ever stopping Nginx. The trick is, the commands have to be run from a command prompt inside the Nginx container.
+
+Using Portainer is one way to execute commands inside Nginx (or any other running container.) Simply do the following:
+1. Log into Portainer.
+1. Navigate to the list of running containers and find Nginx.
+1. Look in the quick actions column for Nginx and click on the icon that looks like a 'greater-than' command prompt with an underscore. Like this: **>_**
+1. When the Container Console screen comes up, click Connect.
+
+Et voilà! You're in. There should be a rectangular black window and a command prompt like: root@nginx:/#
+
+Type the `service nginx configtest` and `service nginx reload` commands here and the Nginx configuration will be updated.
+
 
 # Serving Static HTML
 
