@@ -1,6 +1,12 @@
 # Summary
 In this step, there is nothing to be configured. It is simply a discussion of the benefits and alternatives to setting up your Pi with a [static IP](Static-IP-and-Custom-Hostname), [DNS server](Serving-DNS-Requests), [Redirecting Virtual Hosts](Redirecting-Virtual-Hosts), and [DHCP server](Serving-DHCP-Requests). If you already know what you want to do, feel free to move on to those steps. Otherwise, read on.
 
+By the end of this step, you will understand the benefits and alternatives for:
+* Managing a static IP on the Raspberry Pi.
+* Providing custom domain name loopk-ups with a BIND9 server hosted on the Pi.
+* Automatically redirecting web requests to the appropriate port numbers with Nginx.
+* Providing client IP addresses and other network information with DHCP.
+
 # The Problem
 Someone once said, "If it's not broken, it doesn't have enough features yet." The same can be said about the Raspberry Pi cloud at this stage. It's not broken, but it is lacking a couple key features. Connections to the Pi and its web-based services are made by using its IP address and a port number. That IP address is assigned by DHCP and can change.
 
@@ -52,7 +58,9 @@ If you want this feature for your Pi, first make sure you have the pi set up for
 
 Reasons to consider using DHCP on the Pi would be for either more control over the [DHCP options](https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol#Options) being handed to clients or to add some redundancy and fault-tolerance by having two DHCP servers on the network. Granted, if your router dies, you won't be surfing the net, but at least you'll have an IP address and access to your Raspberry Pi cloud.
 
-If you want to try DHCP, there's not much maintenance beyond the initial installation and that, of course, is done with an Ansible playbook. See the step for [Serving DHCP Requests](Serving-DHCP-Requests) to install it on the Pi.
+> Perhaps the best reason for hosting DHCP on the Pi is that it allows for dynamic DNS. Dynamic DNS simply means whenever a host asks the DHCP server for an IP address, that request is relayed to the DNS server so it can automatically create a DNS entry. This has the advantage of allowing every host on the network to be addressable by DNS name, but it does require additional set up and because of that it's beyond the scope of this tutorial. 
+
+If you want to install DHCP, there is an Ansible playbook. See the step for [Serving DHCP Requests](Serving-DHCP-Requests) for that. And since BIND9 is such a widely used DNS server, there are plenty of [tutorials on the web](https://duckduckgo.com/?q=BIND9+dynamic+DNS) if you want to try Dynamic DNS.
 
 # Next Steps
 By now hopefully you've had some time to decide what setup is best for you home network. At a bare minimum, I would suggest changing the hostname of the Pi and either putting a DHCP reservation in your router's configuration or setting a static IP. The rest of the steps will certainly add a level of professionalism to your setup, but none is strictly necessary.
