@@ -73,5 +73,9 @@ uidNumber: 11002
 gidNumber: 11002
 homeDirectory: /home/bullwinkle
 ```
+Notice in the file how Rocket J. Squirrel has two cn: entries with an extra one for a nickname. This is perfectly acceptable for cn, but for other attributes, like uid or uidNumber, there should be only one. These are about the bare minimum attributes that can be specified and have the import run without error. There are additional attributes that can be used. Do quick [internet search for inetOrgPerson and posixAccount](https://duckduckgo.com/?q=LDAP+posixAccount+inetOrgPerson). These are the two classes used to represent the system users in this case.
 
+Check the newly updated contents of you LDAP directory with the command `ldapsearch -x -b "dc=home"`, replacing dc=home with your domain, and you should see your users.
+
+# Maintaining the LDAP Database
    
