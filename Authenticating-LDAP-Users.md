@@ -1,0 +1,77 @@
+# Summary
+In this optional step, you will install OpenLDAP and learn how to configure centralized accounts and passwords for the people using your home network. If you haven't assigned your Pi a domain name and a static IP yet, you'll want to complete the step for [Static IP and Custom Hostname](Static-IP-and-Custom-Hostname) before proceeding.
+
+At the end of this step you will have:
+* Installed the OpenLDAP server (slapd) and LDAP utilities.
+* Set an LDAP admin password as part of installation.
+* Verified your LDAP DC (domain component) is in sync with your DNS domain.
+* Mass imported a list of users for your network.
+* Explored administration tool options for continued maintenance.
+
+>## Manual Installation
+>Sorry, no Ansible playbook is going to get you up and running with one command this time. The reason is twofold: there is a configuration step for setting the admin password at the end of the apt install, and the user list is going to be unique to every install. So in this step, you'll have some command typing ahead of you.
+
+# Why LDAP?
+Home Assistant, Nextcloud, and Portainer all require login credentials to use them. That's three separate places to maintain usernames and passwords. Home Assistant, Nextcloud, and Portainer can all be configured to use LDAP authentication. This means you can setup a user and password once in LDAP and any LDAP-enabled application will trust those credentials for logins.
+
+# Installation
+Before installing, check the domain name for your host with the command `hostname -d`. It should return the DNS domain of your Pi, similar to the output below.
+```
+pi@raspberrypi:~ $ hostname -d
+home
+```
+
+During the installation process, the DNS domain name is used to set the domain component (DC) of the the LDAP database.  If you do not see a domain name or it is not what you expected, revisit the step for [Static IP and Custom Hostname](Static-IP-and-Custom-Hostname) before you install LDAP.
+
+If everything checks out, run these commands to get LDAP installed:
+1. sudo apt-get update
+1. sudo apt-get install -y slapd ldap-utils
+
+During installation, you will be asked to provide and confirm an administrator password. Choose something appropriate for your security posture.
+
+When installation is complete, run the command `ldapsearch -x -s base -b "" namingContexts` to see information about your initial shell of a database. If all goes well, you will see your DNS domain name represented in the namingContexts output. If you used a simple private DNS name like .home, you will see dc=home. A DNS name like .example.com will be shown as dc=example,dc=com.
+
+# Importing the Initial User List
+If everything checked out with installation, you can move on to adding people to the LDAP database with a one-time mass import. To do this, you'll create an LDIFF file and use the command `ldapadd -x -D "cn=admin,dc=home" -w password -f addPeople.ldiff` to apply the changes to the LDAP database. You'll need to adjust some things before running the command, like dc=home should be the LDAP representation of your DNS domain, and password should be whatever you set the admin password to during installation. You'll also need the file below.
+
+This is an example of a file called addPeople.ldiff that can be used with the command above. It will create user accounts compatible with the Posix User Class. Obviously, you'll want to change the names.
+
+```
+# Create an organizational unit for people.
+dn: ou=People,dc=home
+changetype: add
+objectClass: organizationalUnit
+ou: People
+
+# Add users.
+dn: uid=rocky,ou=People,dc=home
+changetype: add
+objectClass: inetOrgPerson
+objectClass: posixAccount
+cn: Rocket J. Squirrel
+cn: Rocky Squirrel
+displayName: Rocket J. Squirrel
+givenName: Rocket
+initials: J
+sn: Squirrel
+uid: rocky
+uidNumber: 11001
+gidNumber: 11001
+homeDirectory: /home/rocky
+
+dn: uid=bullwinkle,ou=People,dc=home
+changetype: add
+objectClass: inetOrgPerson
+objectClass: posixAccount
+cn: Bullwinkle J. Moose
+displayName: Bullwinkle J. Moose
+givenName: Bullwinkle
+initials: J
+sn: Moose
+uid: bullwinkle
+uidNumber: 11002
+gidNumber: 11002
+homeDirectory: /home/bullwinkle
+```
+
+   
