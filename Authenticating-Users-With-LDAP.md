@@ -80,7 +80,7 @@ Check the newly updated contents of you LDAP directory with the command `ldapsea
 # Maintaining the LDAP Database
 OpenLDAP is very command-line intensive and the addPeople.ldiff file was a one-time mass import, not a tool suitable for regular upkeep. For that, I recommend looking at [Wikipedia's list of LDAP software](https://en.wikipedia.org/wiki/List_of_LDAP_software) and specifically in the LDAP clients for your operating system. I am using LDAP Admin on a Windows 10 machine with good results so far. There are many choices and only you can decide what's best for your network.
 
-# Configuring LDAP Authentication
+# Configuring LDAP Authentication for Applications
 To get LDAP authentication to work, you'll need to do the following:
 1. Create a user account either through mass import or with an admin tool.
 1. Set a password for the user account with the admin tool or the `ldap_passwd` command-line tool.
@@ -95,3 +95,4 @@ While each application's configuration process is unique, the required parameter
 1. Base DN: This is where the search for users starts. It can be ou=People,dc=home or simply dc=home.
 1. Select Attributes (or Filter): Choose a class of posixAccount and an attribute of uid for this.
 
+Each application will behave a little differently, and it's important to refer to the application's documentation for configuration. In my experience, Nextcloud was extremely easy once the plug-in was activated. The LDAP user needs only to visit the web portal and log in. Portainer is easy as well. User creation is automatic, but there is an extra step of the administrator being required to assign roles to the new users. Home Assistant requires some serious digging into configuration files and even a shell script to handle the authentication step. It's possible, but not for the timid. 
