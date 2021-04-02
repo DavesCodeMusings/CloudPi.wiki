@@ -78,4 +78,20 @@ Notice in the file how Rocket J. Squirrel has two cn: entries with an extra one 
 Check the newly updated contents of you LDAP directory with the command `ldapsearch -x -b "dc=home"`, replacing dc=home with your domain, and you should see your users.
 
 # Maintaining the LDAP Database
-   
+OpenLDAP is very command-line intensive and the addPeople.ldiff file was a one-time mass import, not a tool suitable for regular upkeep. For that, I recommend looking at [Wikipedia's list of LDAP software](https://en.wikipedia.org/wiki/List_of_LDAP_software) and specifically in the LDAP clients for your operating system. I am using LDAP Admin on a Windows 10 machine with good results so far. There are many choices and only you can decide what's best for your network.
+
+# Configuring LDAP Authentication
+To get LDAP authentication to work, you'll need to do the following:
+1. Create a user account either through mass import or with an admin tool.
+1. Set a password for the user account with the admin tool or the `ldap_passwd` command-line tool.
+1. Configure the application to use LDAP authentication.
+
+Some applications will work by simply configuring the LDAP server parameters. Portainer is like this. Others, like Nextcloud, require activating a plug-in. Home Assistant is more effort still. Each one is unique. The application's documentation is your best source for information when it comes to configuring LDAP authentication.
+
+While each application's configuration process is unique, the required parameters are generally the same.
+1. LDAP server: An IP address or sometimes a DNS name can be used.
+1. Port number: This is 389 for unencrypted LDAP.
+1. Connect account credentials: This is the admin/password combination set up during install.
+1. Base DN: This is where the search for users starts. It can be ou=People,dc=home or simply dc=home.
+1. Select Attributes (or Filter): Choose a class of posixAccount and an attribute of uid for this.
+
