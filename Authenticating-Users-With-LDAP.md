@@ -95,4 +95,9 @@ While each application's configuration process is unique, the required parameter
 1. Base DN: This is where the search for users starts. It can be ou=People,dc=home or simply dc=home.
 1. Select Attributes (or Filter): Choose a class of posixAccount and an attribute of uid for this.
 
-Each application will behave a little differently, and it's important to refer to the application's documentation for configuration. In my experience, Nextcloud was extremely easy once the plug-in was activated. The LDAP user needs only to visit the web portal and log in. Portainer is easy as well. User creation is automatic, but there is an extra step of the administrator being required to assign roles to the new users. Home Assistant requires some serious digging into configuration files and even a shell script to handle the authentication step. It's possible, but not for the timid. 
+Each application will behave a little differently, and it's important to refer to the application's documentation for configuration. In my experience, Nextcloud was extremely easy once the plug-in was activated. The LDAP user needs only to visit the web portal and log in. Portainer is easy as well. User creation is automatic, but there is an extra step of the administrator being required to assign roles to the new users. Home Assistant requires some serious digging into configuration files and even a shell script to handle the authentication step. It's possible, but not for the timid.
+
+# Next Steps
+Once you've added LDAP authentication to your Pi Cloud, there's not much to do but sit back and reflect on all you've accomplished. You could go back and tackle DHCP if you skipped it, but otherwise, installation is done.
+
+Of course, there will always be that shiny new app over at Docker Hub that you can't live without. Go ahead and install it. You've got the system to support almost any requirements.
