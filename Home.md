@@ -2,11 +2,11 @@
 
 ## Summary
 
-Cloud Pi is my attempt to have cloud-like services in my home without spending a lot of money in install it or a lot of time maintaining it.
+Cloud Pi is my solution for providing private cloud services in my home without spending a lot of money to install it or a lot of time maintaining it.
 
-My primary goal is to provide file hosting and automatic synchronization, similar to Dropbox or One Drive. I'm also hoping the few Apple devices on my network will integrate as well, since they refuse to do traditional CIFS/SMB file sharing with Samba.
+My primary goal is to provide file hosting and automatic synchronization, similar to Dropbox or One Drive. I also want the few Apple devices on my network to integrate as well, since they refuse to do traditional CIFS/SMB file sharing with Samba.
 
-Secondary goals include a Home Assistant home automation system. I would like to have this running as a Docker container, rather than as a dedicated stand-alone piece of hardware. Along with Home Assistant, I want a message queuing server (MQTT) to integrate with Internet of Things (IoT) devices that support it. A containerized version of Node Red will be installed as well to enable more complex automation than Home Assistant supports out of the box.
+Secondary goals include a Home Assistant home automation system running as a Docker container, rather than as a dedicated stand-alone piece of hardware. Along with Home Assistant, I want a message queuing server (MQTT) to integrate with Internet of Things (IoT) devices that support it. A containerized version of Node Red will be installed as well to enable more complex automation than Home Assistant supports out of the box.
 
 ## Hardware and Software
 
@@ -16,7 +16,7 @@ All other software is free / libre / open-source and most of it comes from Docke
 
 ## Getting Started
 
-I'm going to assume that this isn't your first Raspberry Pi project and you know enough about Ethernet and TCP/IP to administer a small home network. If you've got the skills and this sounds like something you'd like to do, head on over to the [hardware and OS install page](Hardware-and-OS-Install) page get started.
+I'm going to assume that this isn't your first Raspberry Pi project and you know enough about Ethernet and TCP/IP to administer a small home network. If you've got these skills and this sounds like something you'd like to do, head on over to the [hardware and OS install page](Hardware-and-OS-Install) page get started.
 
 ## Order of Steps
 1. [Hardware and OS Install](Hardware-and-OS-Install)
