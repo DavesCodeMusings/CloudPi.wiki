@@ -1,6 +1,8 @@
 # Summary
 In this optional step, you will install OpenLDAP and learn how to configure centralized accounts and passwords for the people using your home network. If you haven't assigned your Pi a domain name and a static IP yet, you'll want to complete the step for [Static IP and Custom Hostname](Static-IP-and-Custom-Hostname) before proceeding.
 
+Alternatives to OpenLDAP exist with one of the more attractive being Samba in an Active Directory Domain Controller role. In this case Sambe would provide LDAP as part of its own directory services.
+
 At the end of this step you will have:
 * Installed the OpenLDAP server (slapd) and LDAP utilities.
 * Set an LDAP admin password as part of installation.
