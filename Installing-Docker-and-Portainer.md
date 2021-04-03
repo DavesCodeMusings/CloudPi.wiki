@@ -26,7 +26,10 @@ To test Docker and to provide a handy web front end for Docker management, I hav
 
 Run it on the Raspberry Pi with the command `ansible-playbook run-portainer-docker.yml`, wait a bit, and open a web browser for the IP address of your Raspberry Pi on port 9000. (e.g. http://192.168.0.42:9000) If all goes well, Portainer will load and ask you to set up a password.
 
-Explore Portainer on your own or check out [the docs on their web site](https://documentation.portainer.io/). 
+Explore Portainer on your own or check out [the docs on their web site](https://documentation.portainer.io/).
+
+> ## A note about Portainer administration
+> All of the other Ansible playbooks for running Docker containers feature a Docker label that looks like this: `io.portainer.accesscontrol.teams: "Portainer Admins"`. This label tells Portainer that a group named 'Portainer Admins' should be given ownership of the container. Creating a group in Portainer named 'Portainer Admins' and giving them access to the Docker endpoint will let anyone in that group control the container as if they were logged in as the Admin user. This has the advantage of not having a shared account and password for Portainer administration tasks.
 
 # Next Steps
 When you're comfortable with Docker and Portainer, it's time to [install Nextcloud](Install-Nextcloud)
