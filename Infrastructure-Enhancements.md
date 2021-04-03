@@ -6,6 +6,7 @@ By the end of this step, you will understand the benefits and alternatives for:
 * Providing custom domain name loopk-ups with a BIND9 server hosted on the Pi.
 * Automatically redirecting web requests to the appropriate port numbers with Nginx.
 * Providing client IP addresses and other network information with DHCP.
+* Centralizing account credentials with LDAP
 
 # The Problem
 Someone once said, "If it's not broken, it doesn't have enough features yet." The same can be said about the Raspberry Pi cloud at this stage. It's not broken, but it is lacking a couple key features. Connections to the Pi and its web-based services are made by using its IP address and a port number. That IP address is assigned by DHCP and can change.
@@ -14,7 +15,8 @@ Consider these scenarios:
 1. The Raspberry Pi is shutdown for a while and when it comes back it has a different IP address. Now you have to reconfigure all your Nextcloud clients to point to the new IP.
 1. You've got a shiny new laptop you want to connect and start pulling your files from Nextcloud to the local hard drive, but you can't remember what the Nextcloud port number is.
 1. You're tired of typing an IP address into the browser every time you want to manage your Nextcloud or Portainer apps. There must be a better way.
-1. The Pi you're using for this is your second one and it seems silly to have them both named raspberrypi.
+1. You just bought a second Raspberry Pi it seems silly to have them both named raspberrypi.
+1. You've added a shiny new application in a Docker container and now you have to duplicate everyone's username and password so they can use it.
 
 These are legitimate complaints. After all, public cloud services have easy to remember names, like dropbox.com. There's no need to fret over IP addresses and port numbers. And having the same hostname for every Pi is confusing.
 
@@ -62,6 +64,11 @@ Reasons to consider using DHCP on the Pi would be for either more control over t
 
 If you want to install DHCP, there is an Ansible playbook. See the step for [Serving DHCP Requests](Serving-DHCP-Requests) for that. And since BIND9 is such a widely used DNS server, there are plenty of [tutorials on the web](https://duckduckgo.com/?q=BIND9+dynamic+DNS) if you want to try Dynamic DNS.
 
+# Authenticating with LDAP
+The Lightweight Directory Access Protocol (LDAP) provides a way for computers to centralize the list of user accounts and passwords. Any operating system or application that is "LDAP enabled" can take advantage of this and not have to store user credentials locally. For the system administrator, this can be a big time saver. Creating a single username and password is preferable to having to maintain three or more sets of accounts in various applications.
+
+The alternative, of course, is to continue using individual, local accounts for each application. Also, not every application supports LDAP.
+
 # Next Steps
 By now hopefully you've had some time to decide what setup is best for you home network. At a bare minimum, I would suggest changing the hostname of the Pi and either putting a DHCP reservation in your router's configuration or setting a static IP. The rest of the steps will certainly add a level of professionalism to your setup, but none is strictly necessary.
 
@@ -72,4 +79,4 @@ Depending on what steps you're interested in, see any or all of the following:
 * [Serving DNS Requests](Serving-DNS-Requests)
 * [Redirecting DNS Names to TCP Ports](Redirecting-DNS-Names-to-TCP-Ports)
 * [Serving DHCP Requests](Serving-DHCP-Requests)
-
+* [Authenticating Users With LDAP](Authenticating-Users-With-LDAP)
