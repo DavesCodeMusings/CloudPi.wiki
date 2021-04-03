@@ -1,7 +1,7 @@
 # Summary
-Before installing Docker Community Edition, there needs to be a place to store what containerized application users refer to as "persistent data". In brief, this is a directory on the Raspberry Pi that stores files that need to remain intact when the container stops, because they'll be used again when the container starts.
+This step mounts a USB flash drive with an ext4 filesystem on /opt/docker to hold persistent data for Docker containers. You'll want to take care of this task before installing Docker and Portainer. If you haven't [installed Ansible](Ansible-Installation-and-System-Updates) yet, that's okay. These steps are all manual. When it comes to destroying disk partitions, I'm not quite brave enough to do it automatically.
 
-You'll want to take care of this task before installing Docker and Portainer. If you haven't [installed Ansible](Ansible-Installation-and-System-Updates) yet, that's okay. These steps are all manual. When it comes to destroying disk partitions, I'm not quite brave enough to do it automatically.
+The alternative to using a separate USB flash drive is to simply leave everything on the microSD card. With capacities seemingly always increasing, it's entirely possible to get about the same amount of space from a single device.
 
 By the end of this step you will have:
 1. Repartitioned a flash drive, preparing it for a Linux filesystem.
@@ -10,8 +10,9 @@ By the end of this step you will have:
 1. Mounted the flash drive using its partition UUID so the extra space is available under /opt/docker.
 
 # Why Separate Storage?
+The filesystems in containerized applications are separate from the Raspberry Pi filesystem. When the container shuts down, those files are lost. For most containers, this is fine. However there are some files, like configuration data or user created documents that should not get destroyed when the container stops. These are called [persistent data](https://docs.docker.com/get-started/05_persisting_data/) and are kept intact by mapping files or directories onto the Raspberry Pi's filesystem for safekeeping.
 
-Since one of the containerized apps in this project is Nextcloud, a large majority of those persistent files mentioned in the summary will be documents and pictures and such synchronized from client devices. Even with a handful of clients, the potential demand for disk space will be high. Because of that, an external USB flash drive will be used to maximize the space available.
+Since one of the containerized apps in this project is Nextcloud, a large majority of those persistent files mentioned in the summary will be documents and pictures and such, synchronized from client devices. Even with a handful of clients, the potential demand for disk space will be high. Because of that, an external USB flash drive will be used to maximize the space available.
 
 Besides the large amount of space required, having separate storage can be a big advantage in disaster recovery situations. If the microSD card becomes corrupted for any reason, only the OS needs to be rebuilt. So long as the USB flash drive was not damaged, all of the data(like user's Nextcloud files) will be intact. Having a separate USB storage device is not a substitute for regular backups, it just speeds the process of getting back to a running state after the failure of a microSD card.
 
