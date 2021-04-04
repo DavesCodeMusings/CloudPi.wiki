@@ -32,3 +32,4 @@ I'm going to assume that this isn't your first Raspberry Pi project and you know
   - [Authenticating Users With LDAP](Authenticating-Users-With-LDAP)
 7. [Running Home Assistant](Running-Home-Assistant)
 8. [Running Mosquitto and Node-RED](Running-Mosquitto-and-Node-RED)
+9. [Serving Shared Files](Serving-Shared-Files)
