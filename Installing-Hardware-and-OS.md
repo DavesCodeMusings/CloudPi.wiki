@@ -40,4 +40,4 @@ After everything's configured, insert the SD card into the Pi and power up. Use 
 However you choose to search, the hostname will most likely appear as 'raspberrypi'. Once you find the IP, use an SSH client like [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) to log in.
 
 # Next Steps
-Once the Pi is up and running, it's ready for [Ansible installation and system updates](Ansible-Installation-and-System-Updates).  
+Once the Pi is up and running, it's ready for [Installing Ansible and system updates](Installing-Ansible-and-System-Updates).  
