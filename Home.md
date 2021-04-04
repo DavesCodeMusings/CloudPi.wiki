@@ -20,14 +20,14 @@ I'm going to assume that this isn't your first Raspberry Pi project and you know
 
 ## Order of Steps
 1. [Hardware and OS Install](Hardware-and-OS-Install)
-1. [Ansible Installation and System Updates](Ansible-Installation-and-System-Updates)
-1. [Preparing a USB Flash Drive for /opt/docker](Preparing-a-USB-Flashdrive-for--opt-docker)
-1. [Installing Docker and Portainer](Installing-Docker-and-Portainer)
-1. [Install Nextcloud](Install-Nextcloud)
-1. [Infrastructure Enhancements](Infrastructure-Enhancements)
-1. [Static IP and Custom Hostname](Static-IP-and-Custom-Hostname)
-1. [Serving DNS Requests](Serving-DNS-Requests)
-1. [Redirecting DNS Names to TCP Ports](Redirecting-DNS-Names-to-TCP-Ports)
-1. [Serving DHCP Requests](Serving-DHCP-Requests)
+2. [Ansible Installation and System Updates](Ansible-Installation-and-System-Updates)
+3. [Preparing a USB Flash Drive for /opt/docker](Preparing-a-USB-Flashdrive-for--opt-docker)
+4. [Installing Docker and Portainer](Installing-Docker-and-Portainer)
+5. [Install Nextcloud](Install-Nextcloud)
+6. [Infrastructure Enhancements](Infrastructure-Enhancements)
+  - [Static IP and Custom Hostname](Static-IP-and-Custom-Hostname)
+  - [Serving DNS Requests](Serving-DNS-Requests)
+  - [Redirecting DNS Names to TCP Ports](Redirecting-DNS-Names-to-TCP-Ports)
+  - [Serving DHCP Requests](Serving-DHCP-Requests)
 
 ...
