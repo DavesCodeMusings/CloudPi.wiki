@@ -4,7 +4,7 @@ In this step, two alternatives to cloud-based file storage are explored: FTP and
 # Why Not Cloud Storage?
 Cloud technology has its advantages, but sometimes it's nice to have a simple shared drive that can be mapped onto a workstation as a drive letter. Not everything has to be secured, replicated, and version controlled. Commonly used scripts and utilities are good candidates for this type of simple file sharing.
 
-In some cases, a read-only collection of files served over anonymous FTP is useful as well. As a low overhead protocol, FTP is a good way to transfer large media files like collections of pictures, movies, and music.
+In some cases, a read-only collection of files served over anonymous FTP is useful as well. As a low overhead protocol, FTP is a good way to transfer large amounts of media files like collections of pictures, movies, and music.
 
 # About the Containers
 [Search for davescodemusings at Docker Hub](https://hub.docker.com/search?q=davescodemusings&type=image) and you will find two containers I have built to provide simple, anonymous file transfer for Docker on Raspberry Pi.
