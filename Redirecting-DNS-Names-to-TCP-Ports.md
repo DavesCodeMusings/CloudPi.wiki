@@ -65,4 +65,4 @@ That's it. There's nothing more to it for serving web requests except for maybe 
 # Next Steps
 With the completion of virtual host redirection, your home-based cloud applications are now accessible using URLS like http://portainer.raspberrypi.home making the installation easier to use and more professional looking. You can stop here and look back on a job well done, or you can forge ahead under the mantra of "If it's not broken, it doesn't have enough features yet."
 
-If you've decided you want to add DHCP to your list of hosted services, see the step for [Serving DHCP Requests](Serving-DHCP-Requests). Otherwise, you can leave that task with your internet router and move on to [Installing Home Assistant](Installing-Home-Assistant).
+If you've decided you want to add DHCP to your list of hosted services, see the step for [Serving DHCP Requests](Serving-DHCP-Requests). Otherwise, you can leave that task with your internet router and move on to [Running Home Assistant](Running-Home-Assistant).
