@@ -1,5 +1,5 @@
 # Summary
-At this stage of the project, Ansible will be installed so the remaining installation can be automated with Ansible playbooks. If you haven't gotten your Raspberry Pi OS installed and the Pi booted up in headless server mode yet, be sure to visit [Hardware and-OS Install](Hardware-and-OS-Install) to do that first.
+At this stage of the project, Ansible will be installed so the remaining installation can be automated with Ansible playbooks. If you haven't gotten your Raspberry Pi OS installed and the Pi booted up in headless server mode yet, be sure to visit [Installing Hardware and OS](Installing-Hardware-and-OS) to do that first.
 
 By the end of this step, you will have:
 1. Installed an up-to-date version of Ansible from Python Pip using the [install-ansible.sh](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-ansible.sh) shell script.
