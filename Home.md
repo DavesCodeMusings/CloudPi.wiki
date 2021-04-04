@@ -25,7 +25,7 @@ I'm going to assume that this isn't your first Raspberry Pi project and you know
 4. [Installing Docker and Portainer](Installing-Docker-and-Portainer)
 5. [Install Nextcloud](Install-Nextcloud)
 6. [Infrastructure Enhancements](Infrastructure-Enhancements) (Not all are required. Choose which ones best fit your environment.)
-  - [Static IP and Custom Hostname](Static-IP-and-Custom-Hostname)
+  - [Setting a Static IP and Custom Hostname](Setting-a-Static-IP-and-Custom-Hostname)
   - [Serving DNS Requests](Serving-DNS-Requests)
   - [Redirecting DNS Names to TCP Ports](Redirecting-DNS-Names-to-TCP-Ports)
   - [Serving DHCP Requests](Serving-DHCP-Requests)
