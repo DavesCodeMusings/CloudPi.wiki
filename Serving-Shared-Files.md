@@ -2,7 +2,7 @@
 In this step, two alternatives to cloud-based file storage are explored: FTP and SMB/CIFS (a.k.a. Samba). Each has its own Ansible playbook to run the container. See [run-proftpd-docker.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-proftpd-docker.yml) and [run-samba-docker.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-samba-docker.yml) for details.
 
 # Why Not Cloud Storage?
-Cloud technology has its advantages, but sometimes it's nice to have a simple shared drive that can be mapped onto a workstation as a drive letter. Not everything has to be secured and version controlled. Commonly used scripts and utilities are good candidates for this type of file sharing.
+Cloud technology has its advantages, but sometimes it's nice to have a simple shared drive that can be mapped onto a workstation as a drive letter. Not everything has to be secured, replicated, and version controlled. Commonly used scripts and utilities are good candidates for this type of simple file sharing.
 
 In some cases, a read-only collection of files served over anonymous FTP is useful as well. As a low overhead protocol, FTP is a good way to transfer large media files like collections of pictures, movies, and music.
 
