@@ -75,7 +75,7 @@ By now hopefully you've had some time to decide what setup is best for you home 
 Remember, "If it's not broken, it doesn't have enough features yet." Fewer features means fewer potential problems. The trade off is typing a lot of IP addresses and port numbers.
 
 Depending on what steps you're interested in, see any or all of the following:
-* [Static IP and Custom Hostname](Static-IP-and-Custom-Hostname)
+* [Setting a Static IP and Custom Hostname](Setting-a-Static-IP-and-Custom-Hostname)
 * [Serving DNS Requests](Serving-DNS-Requests)
 * [Redirecting DNS Names to TCP Ports](Redirecting-DNS-Names-to-TCP-Ports)
 * [Serving DHCP Requests](Serving-DHCP-Requests)
