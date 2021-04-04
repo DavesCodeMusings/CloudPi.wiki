@@ -24,10 +24,12 @@ I'm going to assume that this isn't your first Raspberry Pi project and you know
 3. [Preparing a USB Flash Drive for /opt/docker](Preparing-a-USB-Flashdrive-for--opt-docker)
 4. [Installing Docker and Portainer](Installing-Docker-and-Portainer)
 5. [Install Nextcloud](Install-Nextcloud)
-6. [Infrastructure Enhancements](Infrastructure-Enhancements)
+6. [Infrastructure Enhancements](Infrastructure-Enhancements) (Not all are required. Choose which ones best fit your environment.)
   - [Static IP and Custom Hostname](Static-IP-and-Custom-Hostname)
   - [Serving DNS Requests](Serving-DNS-Requests)
   - [Redirecting DNS Names to TCP Ports](Redirecting-DNS-Names-to-TCP-Ports)
   - [Serving DHCP Requests](Serving-DHCP-Requests)
-
-...
+  - [Authenticating Users With LDAP](Authenticating-Users-With-LDAP)
+7. [Installing Home Assistant](Installing-Home-Assistant)
+8. [Running MQTT](Running-MQTT)
+9. [Running Node Red](Running-Node-Red)
