@@ -19,8 +19,8 @@ All other software is free / libre / open-source and most of it comes from Docke
 I'm going to assume that this isn't your first Raspberry Pi project and you know enough about Ethernet and TCP/IP to administer a small home network. If you've got these skills and this sounds like something you'd like to do, head on over to the [hardware and OS install page](Hardware-and-OS-Install) page get started.
 
 ## Order of Steps
-1. [Hardware and OS Install](Hardware-and-OS-Install)
-2. [Ansible Installation and System Updates](Ansible-Installation-and-System-Updates)
+1. [Installing-Hardware and OS](Installing-Hardware-and-OS)
+2. [Installing Ansible and System Updates](Installing-Ansible-and-System-Updates)
 3. [Preparing a USB Flash Drive for /opt/docker](Preparing-a-USB-Flashdrive-for--opt-docker)
 4. [Installing Docker and Portainer](Installing-Docker-and-Portainer)
 5. [Install Nextcloud](Install-Nextcloud)
