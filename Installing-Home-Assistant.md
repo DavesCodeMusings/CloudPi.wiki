@@ -1,1 +1,1 @@
-# Installing Home Assistant
+# Summary
