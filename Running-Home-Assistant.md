@@ -29,4 +29,4 @@ Many Internet of Things (IoT) devices communicate their status and take instruct
 
 Another nice feature to have in Home Assistant is a flow tool like [NodeRED](https://en.wikipedia.org/wiki/Node-RED) that can take inputs, like MQTT messages, and make decisions on how to act upon them using a custom designed flow. This can often provide more control options than what comes built into Home Assistant.
 
-Running both of these tools as Docker containers is covered in the next section, [Running-Mosquitto-and-Node-RED]
+Running both of these tools as Docker containers is covered in the next section, [Running Mosquitto and Node-RED](Running-Mosquitto-and-Node-RED)
