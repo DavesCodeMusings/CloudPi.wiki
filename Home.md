@@ -31,5 +31,4 @@ I'm going to assume that this isn't your first Raspberry Pi project and you know
   - [Serving DHCP Requests](Serving-DHCP-Requests)
   - [Authenticating Users With LDAP](Authenticating-Users-With-LDAP)
 7. [Running Home Assistant](Running-Home-Assistant)
-8. [Running MQTT](Running-MQTT)
-9. [Running Node Red](Running-Node-Red)
+8. [Running Mosquitto and Node-RED](Running-Mosquitto-and-Node-RED)
