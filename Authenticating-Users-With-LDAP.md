@@ -39,11 +39,17 @@ If everything checked out with installation, you can move on to adding people to
 This is an example of a file called addPeople.ldiff that can be used with the command above. It will create user accounts compatible with the Posix User Class. Obviously, you'll want to change the names.
 
 ```
-# Create an organizational unit for people.
+# Create an organizational unit for people and groups.
 dn: ou=People,dc=home
 changetype: add
 objectClass: organizationalUnit
 ou: People
+
+dn: ou=Groups,dc=home
+changetype: add
+objectClass: organizationalUnit
+ou: Groups
+
 
 # Add users.
 dn: uid=rocky,ou=People,dc=home
