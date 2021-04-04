@@ -80,3 +80,5 @@ Depending on what steps you're interested in, see any or all of the following:
 * [Redirecting DNS Names to TCP Ports](Redirecting-DNS-Names-to-TCP-Ports)
 * [Serving DHCP Requests](Serving-DHCP-Requests)
 * [Authenticating Users With LDAP](Authenticating-Users-With-LDAP)
+
+If you don't care about any of this, feel free to skip ahead to [Running Home Assistant](Running-Home-Assistant).
