@@ -1,5 +1,7 @@
 # Summary
-The installation of Nextcloud presented here runs in a Docker container. Before attempting installation, you should have completed the step for [Installing Docker and Portainer](Installing-Docker-and-Portainer)
+In this step, Nextcloud is started up in a Docker container so you can start syncing personal files between devices. Before attempting installation, you should have completed the step for [Installing Docker and Portainer](Installing-Docker-and-Portainer).
+
+If you came here for the Docker stuff and don't care about file syncing, you might want to look at the step for [Serving Shared Files](Serving-Shared-Files) to create a simple old-school shared drive with Samba running as a Docker container. "Your cloud, your rules," as they say.
 
 By the end of this step you will have:
 1. Started the Nextcloud container using the Ansible playbook [run-nextcloud-docker.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/run-nextcloud-docker.yml)
