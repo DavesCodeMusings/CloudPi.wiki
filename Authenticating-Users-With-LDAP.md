@@ -14,7 +14,9 @@ At the end of this step you will have:
 >Sorry, no Ansible playbook is going to get you up and running with one command this time. The reason is twofold: there is a configuration step for setting the admin password at the end of the apt install, and the user list is going to be unique to every install. So in this step, you'll have some command typing ahead of you.
 
 # Why LDAP?
-Home Assistant, Nextcloud, and Portainer all require login credentials to use them. That's three separate places to maintain usernames and passwords. Home Assistant, Nextcloud, and Portainer can all be configured to use LDAP authentication. This means you can setup a user and password once in LDAP and any LDAP-enabled application will trust those credentials for logins.
+Portainer and Nextcloud both require a username and password to use them, but each application keeps its own record of those credentials.  Portainer and Nextcloud can also be configured to use LDAP authentication. This means you can setup a user and password once in LDAP and Portainer and Nextcloud will trust those credentials for verfying logins.
+
+Portainer and Nextcloud are not the only applications that can do this. However, if you plan to install Home Assistant, be aware that Home Assistant's LDAP support is not as mature as many other apps at this time.
 
 # Installation
 Before installing, check the domain name for your host with the command `hostname -d`. It should return the DNS domain of your Pi, similar to the output below.
