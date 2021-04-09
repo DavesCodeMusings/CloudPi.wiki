@@ -76,7 +76,7 @@ If everything looks good, leave parted with the `quit` command.
 # Creating an ext4 Filesystem
 After creating the proper partition scheme, creating a filesystem is simple. I'm using the ext4 filesystem. You may have noticed it is the same one used by the Raspberry Pi OS root partition.
 
-The command is simply `sudo mkfs.ext4 /dev/sda1` to create it. Depending on the size of the flash drive it can take a little while to finish.
+The command is simply `sudo mkfs.ext4 /dev/sda1` to create it. Depending on the size of the drive it can take a little while to finish.
 
 When it's done, run a filesystem check on it with the command `fsck /dev/sda1` and look for /dev/sda1: clean in the output.
 
@@ -94,7 +94,7 @@ PARTUUID=1234abcd-01 /opt/docker      ext4    defaults,noatime  0       2
 # Mounting the new Filesystem on /opt/docker
 The hard part is over. Now all that remains is to create the /opt/docker directory with `sudo mkdir /opt/docker` and use the command `sudo mount /opt/docker` to attach the filesystem.
 
-Check to make sure everything went as planned by first issuing the command `df -h`. You should see a line similar to the one below. Take note of the size. It should be slightly less than the advertised capacity of the USB flash drive. For example, my 256G drive appears as 229G with 217G available.
+Check to make sure everything went as planned by first issuing the command `df -h`. You should see a line similar to the one below. Take note of the size. It should be slightly less than the advertised capacity of the external drive. For example, my 256G flash drive appears as 229G with 217G available.
 ```
 /dev/sda1       229G   61M  217G   1% /opt/docker
 ```
