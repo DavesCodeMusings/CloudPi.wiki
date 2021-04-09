@@ -1,23 +1,23 @@
 # Summary
 This step mounts a USB flash drive with an ext4 filesystem on /opt/docker to hold persistent data for Docker containers. You'll want to take care of this task before installing Docker and Portainer. If you haven't [installed Ansible](Ansible-Installation-and-System-Updates) yet, that's okay. These steps are all manual. When it comes to destroying disk partitions, I'm not quite brave enough to do it automatically.
 
-The alternative to using a separate USB flash drive is to simply leave everything on the microSD card. With capacities seemingly always increasing, it's entirely possible to get about the same amount of space from a single device.
+The alternative to using a separate USB flash drive is to simply leave everything on the microSD card. With capacities seemingly always increasing, it's entirely possible to get about the same amount of space from a single device. A 2.5-inch SSD or spinning disk with a SATA to USB3 adapter is another attractive option.
 
 By the end of this step you will have:
-1. Repartitioned a flash drive, preparing it for a Linux filesystem.
+1. Repartitioned the external drive, preparing it for a Linux filesystem.
 1. Understood the idea behind partition alignment and 4MB boundaries.
-1. Created an ext4 filesystem on the flash drive.
-1. Mounted the flash drive using its partition UUID so the extra space is available under /opt/docker.
+1. Created an ext4 filesystem on the external drive.
+1. Mounted the external drive using its partition UUID so the extra space is available under /opt/docker.
 
 # Why Separate Storage?
 The filesystems in containerized applications are separate from the Raspberry Pi filesystem. When the container shuts down, those files are lost. For most containers, this is fine. However there are some files, like configuration data or user created documents that should not get destroyed when the container stops. These are called [persistent data](https://docs.docker.com/get-started/05_persisting_data/) and are kept intact by mapping files or directories onto the Raspberry Pi's filesystem for safekeeping.
 
-Since one of the containerized apps in this project is Nextcloud, a large majority of those persistent files mentioned in the summary will be documents and pictures and such, synchronized from client devices. Even with a handful of clients, the potential demand for disk space will be high. Because of that, an external USB flash drive will be used to maximize the space available.
+Since one of the containerized apps in this project is Nextcloud, a large majority of those persistent files mentioned in the summary will be documents and pictures and such, synchronized from client devices. Even with a handful of clients, the potential demand for disk space will be high. Because of that, an external drive will be used to maximize the space available.
 
-Besides the large amount of space required, having separate storage can be a big advantage in disaster recovery situations. If the microSD card becomes corrupted for any reason, only the OS needs to be rebuilt. So long as the USB flash drive was not damaged, all of the data(like user's Nextcloud files) will be intact. Having a separate USB storage device is not a substitute for regular backups, it just speeds the process of getting back to a running state after the failure of a microSD card.
+Besides the large amount of space required, having separate storage can be a big advantage in disaster recovery situations. If the microSD card becomes corrupted for any reason, only the OS needs to be rebuilt. So long as the external drive was not damaged, all of the data (like user's Nextcloud files) will be intact. Having a separate storage device is not a substitute for regular backups, it just speeds the process of getting back to a running state after the failure of a microSD card.
 
-# Inserting and Identifying the Flash Drive
-The first step is to plug the flash drive into the Raspberry Pi. Sounds simple enough, but be sure to plug it into one of the blue USB3 ports if you're using a USB3 flash drive and a Raspberry Pi 4. This will ensure the best performance. To make things easier, don't plug in any other storage devices at this time. Only the flash drive intended for /opt/docker should be plugged in.
+# Inserting and Identifying the External Drive
+The first step is to plug the flash drive or USB to SATA adapter cable into the Raspberry Pi. Sounds simple enough, but be sure to plug it into one of the blue USB3 ports if you're using a USB3 capable device and a Raspberry Pi 4. This will ensure the best performance. To make things easier, don't plug in any other storage devices at this time. Only the external drive intended for /opt/docker should be plugged in.
 
 The next step is to identify the drive. For that, use the command `sudo parted -l`. You should see output like the following:
 ```
@@ -49,7 +49,7 @@ Welcome to GNU Parted! Type 'help' to view a list of commands.
 (parted)
 ```
 
-Use the parted command `unit MB` followed by `print free` to show free space statistics for the drive. This provides one more chance to ensure it's the correct drive. The size of partition number 1 should match the capacity of the flashdrive you plugged in. The filesystem should be listed as FAT32 or exFAT. If not, stop and figure out what's wrong before going any further.
+Use the parted command `unit MB` followed by `print free` to show free space statistics for the drive. This provides one more chance to ensure it's the correct drive. The size of partition number 1 should match the capacity of the external drive you plugged in. The filesystem should be listed as FAT32 or exFAT. If not, stop and figure out what's wrong before going any further.
 
 If everything checks out, the parted command `rm 1` will delete the partition. It will execute the operation right away. Any data will be lost. Use the `print free` command and you should see one big empty flash drive.
 
@@ -61,14 +61,16 @@ Number  Start   End       Size      Type     File system  Flags
  1      4.19MB  250450MB  250446MB  primary  ext4
 ```
 
+> You can create up to four partitions under an MSDOS partition scheme and even more under GPT partitions. If you have a high capacity SSD or spinning drive, you may want to create multiple partitions -- perhaps one for /opt/docker and another to store movies and music.
+
 If everything looks good, leave parted with the `quit` command.
 
 > ## A Note About Partition Alignment
-> Notice the parted command `mkpart primary ext4 4MiB -1s` and the inclusion of 4MiB. This exists to ensure a 4MB partition alignment. Search the web for [Linux partition alignment](https://duckduckgo.com/?q=Linux+partition+alignment) and you will find many discussions on the proper starting position for solid-state drives. Some recommend starting on a 1 Megabyte boundary while others suggest a 4 Megabyte boundary.
+> Notice the parted command `mkpart primary ext4 4MiB -1s` and specifically the inclusion of 4MiB. This exists to ensure a 4MB partition alignment. Search the web for [Linux partition alignment](https://duckduckgo.com/?q=Linux+partition+alignment) and you will find many discussions on the proper starting position for solid-state drives. Some recommend starting on a 1 Megabyte boundary while others suggest a 4 Megabyte boundary.
 >
-> It should be noted, the 4MB alignment proponents suggest this as a way to deal with "cheap" flash drives, implying it may not be strictly necessary for all flash drives. In addition, some of these discussions stem from the early days of solid-state storage and are over ten years old.
+> It should be noted, the 4MB alignment proponents suggest this as a way to deal with "cheap" solid-state drives, implying it may not be strictly necessary for all flash drives or SSDs. In addition, some of these discussions stem from the early days of solid-state storage and are over ten years old.
 >
-> I don't know if the argument for 4MB partition alignment is still valid, but the alternative would be a 1MB alignment. With only 3MB lost by choosing a 4MB alignment, it would seem the choice of 4MB does no real harm and could potentially do good things for drive performance. It's also interesting to note the Raspberry Pi OS microSD card partitions fall on 4MB partition boundaries. So perhaps there is still some need for it, even now.
+> I don't know if the argument for 4MB partition alignment is still valid, but the alternative would be a 1MB alignment. With only 3MB lost by choosing a 4MB alignment, it would seem the choice of 4MB does no real harm and could potentially do good things for drive performance and longevity. It's also interesting to note the Raspberry Pi OS microSD card partitions fall on 4MB partition boundaries. So perhaps there is still some need for it, even now.
 >
 
 # Creating an ext4 Filesystem
@@ -81,9 +83,10 @@ When it's done, run a filesystem check on it with the command `fsck /dev/sda1` a
 # Editing /etc/fstab
 To ensure the new filesystem gets mounted on the directory /opt/docker every time the system starts up, it needs to be put into /etc/fstab. looking at /etc/fstab on the Raspberry Pi, you;ll notice there is no mention of /dev/sda or /dev/mccblk0. Instead everything is referred to by PARTUUID, or partition universally unique identifier.
 
-Finding the PARTUUID for a device is as easy as running the command `lsblk -dno PARTUUID /dev/sda1` And yes, there was some sarcasm in that statement. I had to search high and low to find that command, eventually discovering it on an ArchLinux discussion forum. So kudos to that project for sharing the knowledge.
+Finding the PARTUUID for a device is as easy as running the command `lsblk -dno PARTUUID /dev/sda1`
+> Yes, there is a fair amount of sarcasm in that statement. I had to search high and low to find that command, eventually discovering it on an ArchLinux discussion forum. So kudos to that project for sharing the knowledge.
 
-Once the PARTUUID is know, creating a new entry is a matter of using the existing entries as a guide and adjusting a few parameters. In the end, the new line in /etc/fstab should look like the one below. Obviously, you'll need to adjust the UUID to match the output given by the `lsblk` command.
+Once the PARTUUID is known, creating a new entry is a matter of using the existing entries as a guide and adjusting a few parameters. In the end, the new line in /etc/fstab should look like the one below. Obviously, you'll need to adjust the UUID to match the output given by the `lsblk` command.
 ```
 PARTUUID=1234abcd-01 /opt/docker      ext4    defaults,noatime  0       2
 ```
@@ -98,4 +101,3 @@ Check to make sure everything went as planned by first issuing the command `df -
 
 # Next Steps
 Now that there's plenty of available space for Nextcloud and the persistent data of any future containers you might want to run, you can move on to the section for [installing Docker and Portainer](Installing-Docker-and-Portainer).
-  
