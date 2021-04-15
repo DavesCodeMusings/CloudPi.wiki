@@ -16,7 +16,7 @@ All other software is free / libre / open-source and most of it comes from Docke
 
 ## Getting Started
 
-I'm going to assume that this isn't your first Raspberry Pi project and you know enough about Ethernet and TCP/IP to administer a small home network. If you've got these skills and this sounds like something you'd like to do, head on over to the [hardware and OS install page](Hardware-and-OS-Install) page get started.
+I'm going to assume that this isn't your first Raspberry Pi project and you know enough about Ethernet and TCP/IP to administer a small home network. If you've got these skills and this sounds like something you'd like to do, head on over to the [hardware and OS install page](Installing-Hardware-and-OS) page get started.
 
 ## Order of Steps
 1. [Installing Hardware and OS](Installing-Hardware-and-OS)
