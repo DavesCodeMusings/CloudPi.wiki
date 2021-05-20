@@ -32,7 +32,7 @@ After launching Raspberry Pi Imager, I only need to chose Raspberry Pi OS Lite f
 ## Headless Operation
 The one difference for headless operation is that the boot partition needs to have a file called ssh in order to enable Secure Shell by default. Details on this method of setting up SSH can be found on the [Raspberry Pi document on the Secure Shell](https://www.raspberrypi.org/documentation/remote-access/ssh/README.md).
 
-Setting up a serial console can also be helpful when running a headless server, if you have the required cable. Adafruit has an [article on how to enable the serial console](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-5-using-a-console-cable/enabling-serial-console) and they'd be happy to sell you the cable as well.
+Setting up a serial console can also be helpful when running a headless server, if you have the required cable. Adafruit has a good article on [how to enable the serial console](https://learn.adafruit.com/adafruits-raspberry-pi-lesson-5-using-a-console-cable/enabling-serial-console) and they'd be happy to sell you the cable as well.
 
 > Newer versions of Raspberry Pi Imager come with an advanced settings menu where SSH can be enabled along with other things. Press CTRL+SHIFT+X anytime before clicking Write to access it.
 
