@@ -37,7 +37,7 @@ Basic testing of the DNS server is included in the Ansible playbooks. If you wan
 The first two will check for mistakes that can cause your DNS server to refuse to start. The final two are a handy way to do lookups using the local server for DNS.
 
 # Config Changes
-To make the Pi use its own DNS server, the familiar /etc/dhcpcd.conf file needs to be edited again to update the `static domain_name_servers`. A restart will make the changes take effect.
+To make the Pi use its own DNS server, the familiar /etc/dhcpcd.conf file needs to be edited again to update the line defining with 'static domain_name_servers'. A restart will make the changes take effect.
 
 # Next Steps
 If your reason for setting up DNS was to use wildcard addresses with Nginx redirection, see the [Redirecting DNS Names to TCP Ports](Redirecting-DNS-Names-to-TCP-Ports) step next.
