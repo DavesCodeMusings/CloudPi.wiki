@@ -23,7 +23,7 @@ I'm going to assume that this isn't your first Raspberry Pi project and you know
 2. [Installing Ansible and System Updates](Installing-Ansible-and-System-Updates)
 3. [Preparing a USB Flash Drive for /opt/docker](Preparing-a-USB-Flashdrive-for--opt-docker)
 4. [Installing Docker and Portainer](Installing-Docker-and-Portainer)
-5. [Install Nextcloud](Install-Nextcloud)
+5. [Running Nextcloud](Running-Nextcloud)
 6. [Infrastructure Enhancements](Infrastructure-Enhancements) (Not all are required. Choose which ones best fit your environment.)
   - [Setting a Static IP and Custom Hostname](Setting-a-Static-IP-and-Custom-Hostname)
   - [Serving DNS Requests](Serving-DNS-Requests)
