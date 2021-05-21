@@ -36,9 +36,9 @@ During installation, you will be asked to provide and confirm an administrator p
 When installation is complete, run the command `ldapsearch -x -s base -b "" namingContexts` to see information about your initial shell of a database. If all goes well, you will see your DNS domain name represented in the namingContexts output. If you used a simple private DNS name like .home, you will see dc=home. A DNS name like .example.com will be shown as dc=example,dc=com.
 
 # Importing the Initial User List
-If everything checked out with installation, you can move on to adding people to the LDAP database with a one-time mass import. To do this, you'll create an LDIFF file and use the command `ldapadd -x -D "cn=admin,dc=home" -w password -f addPeople.ldiff` to apply the changes to the LDAP database. You'll need to adjust some things before running the command, like dc=home should be the LDAP representation of your DNS domain, and password should be whatever you set the admin password to during installation. You'll also need the file below.
+If everything checked out with installation, you can move on to adding people to the LDAP database with a one-time mass import. To do this, you'll create an LDIFF file and use the command `ldapadd -x -D "cn=admin,dc=home" -w password -f addPeople.ldif` to apply the changes to the LDAP database. You'll need to adjust some things before running the command, like dc=home should be the LDAP representation of your DNS domain, and password should be whatever you set the admin password to during installation. You'll also need the file below.
 
-This is an example of a file called addPeople.ldiff that can be used with the command above. It will create user accounts compatible with the Posix User Class. Obviously, you'll want to change the names.
+This is an example of a file called addPeople.ldif that can be used with the command above. It will create user accounts compatible with the Posix User Class. Obviously, you'll want to change the names.
 
 ```
 # Create organizational units for people and groups.
@@ -103,10 +103,12 @@ homeDirectory: /home/bullwinkle
 ```
 Notice in the file how Rocket J. Squirrel has two cn: entries with an extra one for a nickname. This is perfectly acceptable for cn, but for other attributes, like uid or uidNumber, there should be only one. These are about the bare minimum attributes that can be specified and have the import run without error. There are additional attributes that can be used. Do quick [internet search for inetOrgPerson and posixAccount](https://duckduckgo.com/?q=LDAP+posixAccount+inetOrgPerson). These are the two classes used to represent the system users in this case.
 
-Check the newly updated contents of you LDAP directory with the command `ldapsearch -x -b "dc=home"`, replacing dc=home with your domain, and you should see your users.
+Check the newly updated contents of you LDAP directory with the command `sudo slapcat -b "dc=home"`, replacing dc=home with your domain, and you should see your users.
 
 # Maintaining the LDAP Database
-OpenLDAP is very command-line intensive and the addPeople.ldiff file was a one-time mass import, not a tool suitable for regular upkeep. For that, I recommend looking at [Wikipedia's list of LDAP software](https://en.wikipedia.org/wiki/List_of_LDAP_software) and specifically in the LDAP clients for your operating system. I am using LDAP Admin on a Windows 10 machine with good results so far. There are many choices and only you can decide what's best for your network.
+OpenLDAP is very command-line intensive and the addPeople.ldif file was a one-time mass import, not a tool suitable for regular upkeep. For that, I recommend looking at [Wikipedia's list of LDAP software](https://en.wikipedia.org/wiki/List_of_LDAP_software) and specifically in the LDAP clients for your operating system. I am using LDAP Admin on a Windows 10 machine with good results so far. There are many choices and only you can decide what's best for your network.
+
+Save the contents of addPeople.ldif somewhere safe in case it's needed for disaster recovery. As your directory grows and becomes more customized, periodic backups are a good idea. The `slapcat` command used to verify the contents is also a handy way to save an up-to-date plain text copy.
 
 # Configuring LDAP Authentication for Applications
 To get LDAP authentication to work, you'll need to do the following:
