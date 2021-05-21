@@ -67,7 +67,7 @@ objectClass: posixGroup
 objectClass: top
 gidNumber:10002
 cn: Portainer Admins
-description: Able to manage Docker containers
+description: Managers of Docker containers
 
 # Add users.
 dn: uid=rocky,ou=People,dc=home
