@@ -52,12 +52,29 @@ changetype: add
 objectClass: organizationalUnit
 ou: Groups
 
+# Create basic groups.
+dn: cn=Everyone,ou=Groups,dc=home
+changetype: add
+objectClass: posixGroup
+objectClass: top
+gidNumber:10001
+cn: Everyone
+description: Everyone
+
+dn: cn=Portainer Admins,ou=Groups,dc=home
+changetype: add
+objectClass: posixGroup
+objectClass: top
+gidNumber:10002
+cn: Portainer Admins
+description: Able to manage Docker containers
 
 # Add users.
 dn: uid=rocky,ou=People,dc=home
 changetype: add
 objectClass: inetOrgPerson
 objectClass: posixAccount
+objectClass: top
 cn: Rocket J. Squirrel
 cn: Rocky Squirrel
 displayName: Rocket J. Squirrel
@@ -66,13 +83,14 @@ initials: J
 sn: Squirrel
 uid: rocky
 uidNumber: 11001
-gidNumber: 11001
+gidNumber: 10001
 homeDirectory: /home/rocky
 
 dn: uid=bullwinkle,ou=People,dc=home
 changetype: add
 objectClass: inetOrgPerson
 objectClass: posixAccount
+objectClass: top
 cn: Bullwinkle J. Moose
 displayName: Bullwinkle J. Moose
 givenName: Bullwinkle
@@ -80,7 +98,7 @@ initials: J
 sn: Moose
 uid: bullwinkle
 uidNumber: 11002
-gidNumber: 11002
+gidNumber: 10001
 homeDirectory: /home/bullwinkle
 ```
 Notice in the file how Rocket J. Squirrel has two cn: entries with an extra one for a nickname. This is perfectly acceptable for cn, but for other attributes, like uid or uidNumber, there should be only one. These are about the bare minimum attributes that can be specified and have the import run without error. There are additional attributes that can be used. Do quick [internet search for inetOrgPerson and posixAccount](https://duckduckgo.com/?q=LDAP+posixAccount+inetOrgPerson). These are the two classes used to represent the system users in this case.
