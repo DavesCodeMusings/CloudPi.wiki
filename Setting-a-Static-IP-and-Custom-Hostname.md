@@ -54,5 +54,8 @@ pi@uno:~ $ cat /etc/hosts
 ```
 > Note: IPv6 addresses have be removed from the /etc/hosts output to aid clarity.
 
+## Restarting
+Some changes take effect only after a system restart. Use the command `sudo shutdown -r now` to reboot.
+
 # Next Steps
 Congratulations, you now have a Raspberry Pi with its own custom domain and an IP address that will never change. You can now move on to [Serving DNS Requests](Serving-DNS-Requests).
