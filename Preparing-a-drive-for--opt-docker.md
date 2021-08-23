@@ -23,7 +23,7 @@ The next step is to identify the drive. For that, use the command `sudo parted -
 ```
 pi@raspberrypi:~ $ sudo parted -l
 Model: ST916031 0AS (scsi)
-Disk /dev/sda: 160GB
+Disk /dev/sda: 256GB
 Sector size (logical/physical): 512B/4096B
 Partition Table: msdos
 ...
