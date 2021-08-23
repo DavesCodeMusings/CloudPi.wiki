@@ -28,4 +28,4 @@ If all goes well, it will do the same as if you had typed `sudo apt-get update`,
 # Next Steps
 Regular upgrades ensure the system is current and secure. Keep the playbook handy and run it periodically.
 
-With updates done, it's time to start the cloud journey by [preparing the USB flash drive](Preparing-a-USB-Flashdrive-for--opt-docker) for Docker's persistent data.
+With updates done, it's time to start the cloud journey by [preparing a drive](Preparing-a-drive-for--opt-docker) for Docker's persistent data.
