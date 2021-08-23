@@ -1,5 +1,5 @@
 # Summary
-This step mounts a drive with an ext4 filesystem on /opt/docker to hold persistent data for Docker containers. You'll want to take care of this task before installing Docker and Portainer. If you haven't [installed Ansible](Ansible-Installation-and-System-Updates) yet, that's okay. These steps are all manual. When it comes to destroying disk partitions, I'm not quite brave enough to do it automatically.
+This step mounts a drive with an ext4 filesystem on /opt/docker to hold persistent data for Docker containers. You'll want to take care of this task before installing Docker and Portainer. If you haven't [installed Ansible](Installing-Ansible-and-System-Updates) yet, that's okay. These steps are all manual. When it comes to destroying disk partitions, I'm not quite brave enough to do it automatically.
 
 The alternative to using a separate drive is to simply leave everything on the microSD card. With capacities always increasing, it's entirely possible to get about the same amount of space from a single device. Or, you can also use a USB flash drive, but they generally don't hold up well to a high number of write operations typical with a home server running 24/7. A 2.5-inch SSD or spinning disk with a SATA to USB3 adapter is a better option for longevity.
 
