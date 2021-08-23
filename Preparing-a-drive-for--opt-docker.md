@@ -1,7 +1,7 @@
 # Summary
-This step mounts a USB flash drive with an ext4 filesystem on /opt/docker to hold persistent data for Docker containers. You'll want to take care of this task before installing Docker and Portainer. If you haven't [installed Ansible](Ansible-Installation-and-System-Updates) yet, that's okay. These steps are all manual. When it comes to destroying disk partitions, I'm not quite brave enough to do it automatically.
+This step mounts a drive with an ext4 filesystem on /opt/docker to hold persistent data for Docker containers. You'll want to take care of this task before installing Docker and Portainer. If you haven't [installed Ansible](Ansible-Installation-and-System-Updates) yet, that's okay. These steps are all manual. When it comes to destroying disk partitions, I'm not quite brave enough to do it automatically.
 
-The alternative to using a separate USB flash drive is to simply leave everything on the microSD card. With capacities seemingly always increasing, it's entirely possible to get about the same amount of space from a single device. A 2.5-inch SSD or spinning disk with a SATA to USB3 adapter is another attractive option.
+The alternative to using a separate drive is to simply leave everything on the microSD card. With capacities always increasing, it's entirely possible to get about the same amount of space from a single device. Or, you can also use a USB flash drive, but they generally don't hold up well to a high number of write operations typical with a home server running 24/7. A 2.5-inch SSD or spinning disk with a SATA to USB3 adapter is a better option for longevity.
 
 By the end of this step you will have:
 1. Repartitioned the external drive, preparing it for a Linux filesystem.
@@ -22,9 +22,9 @@ The first step is to plug the flash drive or USB to SATA adapter cable into the 
 The next step is to identify the drive. For that, use the command `sudo parted -l`. You should see output like the following:
 ```
 pi@raspberrypi:~ $ sudo parted -l
-Model: SanDisk Ultra Fit (scsi)
-Disk /dev/sda: 250GB
-Sector size (logical/physical): 512B/512B
+Model: ST916031 0AS (scsi)
+Disk /dev/sda: 160GB
+Sector size (logical/physical): 512B/4096B
 Partition Table: msdos
 ...
 ```
@@ -61,7 +61,7 @@ Number  Start   End       Size      Type     File system  Flags
  1      4.19MB  250450MB  250446MB  primary  ext4
 ```
 
-> You can create up to four partitions under an MSDOS partition scheme and even more under GPT partitions. If you have a high capacity SSD or spinning drive, you may want to create multiple partitions -- perhaps one for /opt/docker and another to store movies and music.
+> You can create up to four partitions under an MSDOS partition scheme and even more under GPT partitions. If you have a high capacity drive, you may want to create multiple partitions -- perhaps one for /opt/docker and another to store movies and music.
 
 If everything looks good, leave parted with the `quit` command.
 
