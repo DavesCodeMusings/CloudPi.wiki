@@ -10,7 +10,7 @@ Secondary goals include a Home Assistant home automation system running as a Doc
 
 ## Hardware and Software
 
-The system is comprised of a Raspberry Pi model 4 running Raspberry Pi OS Lite on a microSD. There is also a USB flash drive for data storage. The network connections is hardwired. (Wireless operation may be possible, it's just not not something I'm attempting, so it won't be in this wiki.)
+The system is comprised of a Raspberry Pi model 4 running Raspberry Pi OS Lite on a microSD. There is also a USB-attached hard drive for data storage. The network connections is hardwired. (Wireless operation may be possible, it's just not not something I'm attempting, so it won't be in this wiki.)
 
 All other software is free / libre / open-source and most of it comes from Docker Hub or Debian apt repositories.
 
