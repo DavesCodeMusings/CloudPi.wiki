@@ -1,10 +1,10 @@
 # Summary
-The first step in the project is to flash a microSD card with the latest version of Raspberry Pi OS Lite and boot the Pi. I'm assuming this isn't your first Pi project and you've probably been through this procedure before. What might be new, however, is the idea of headless server operation (no monitor and keyboard.) Read on for more details.
+The first step in the project is to flash a microSD card with the latest version of Raspberry Pi OS Lite and boot the Pi. Again, I'm assuming this isn't your first Pi project and you've probably been through this procedure before. What might be new, however, is the idea of headless server operation (no monitor and keyboard.) Read on for more details.
 
 By the end of this step you will have:
 1. Flashed the microSD card with Raspberry Pi OS Lite.
-1. Created an empty ssh file in the boot partition for headless operation.
-1. Started the Pi, found its IP address and made an SSH connection.
+2. Created an empty ssh file in the boot partition for headless operation.
+3. Started the Pi, found its IP address and made an SSH connection.
 
 # Hardware Install
 Other than the lack of keyboard and monitor, the installation of the Raspberry Pi components is just like any other system. Because of that, I won't go into a lot of detail on the installation of Raspberry Pi OS. If you need help, see the [instructions on the raspberrypi.org website](https://www.raspberrypi.org/documentation/installation/installing-images/) or simply use your favorite search engine to find one of many step-by-step instructional videos.
@@ -19,9 +19,11 @@ The Pi 4 can run pretty hot under load, and with all the services I'll be asking
 All of my Pi hardware and FTDI cable came from [Adafruit](https://www.adafruit.com/).
 
 ## Storage
-The microSD is a SanDisk 32G high-endurance. The price is not to much more than a standard class 10 card and I'm hoping the high-endurance label is more than just a marketing ploy. The flash drive is a SanDisk 256G USB3 micro form factor. Since the Pi 4 has both USB2 and USB3 ports, it's important to plug it into one of the blue colored USB ports to get full USB3 speed.
+The microSD is a SanDisk 32G high-endurance. The price is not to much more than a standard class 10 card and I'm hoping the high-endurance label is more than just a marketing ploy. The hard drive is a Seagate 160G SATA salvaged from an old laptop and connected via a [Tripp Lite USB3 to SATA adapter](https://www.tripplite.com/USB-3-0-SuperSpeed-SATA-III-Adapter-Cable-UASP-2-5in-3-5in-SATA-White~U33806NSATAW). Since the Pi 4 has both USB2 and USB3 ports, it's important to plug it into one of the blue colored USB ports to get full USB3 speed.
 
-I'm using separate devices for a couple reasons. 1) Separating OS and data makes disaster recovery easier. 2) I believe the SD card and USB subsystem have separate, independent connections to the CPU. (Unfortunately I cannot remember where I read this.) With separate connections and the separation of OS and data, there should be less bus contention when system load gets high.
+I'm using separate storage devices for a couple reasons. 1) Separating OS and data makes disaster recovery easier. 2) I believe the SD card and USB subsystem have separate, independent connections to the CPU. (Unfortunately I cannot remember where I read this.) With separate connections and the separation of OS and data, there should be less bus contention when system load gets high.
+
+> At some point, I will replace the spinning drive with a NAS-rated SSD, but for now I'm opting to keep the price down.
 
 # Operating System Install
 Installing the OS is easy using [Raspberry Pi Imager](https://www.raspberrypi.org/software/) software. There's even a [blog post about it](https://www.raspberrypi.org/blog/raspberry-pi-imager-imaging-utility/) that gives as much detail as you'll need to get started.
@@ -42,4 +44,4 @@ After everything's configured, insert the SD card into the Pi and power up. Use 
 However you choose to search, the hostname will most likely appear as 'raspberrypi'. Once you find the IP, use an SSH client like [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) to log in.
 
 # Next Steps
-Once the Pi is up and running, it's ready for [Installing Ansible and system updates](Installing-Ansible-and-System-Updates).  
+Once the Pi is up and running, it's ready for [Installing Ansible and system updates](Installing-Ansible-and-System-Updates).
