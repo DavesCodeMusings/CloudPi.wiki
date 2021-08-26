@@ -17,13 +17,13 @@ Since one of the containerized apps in this project is Nextcloud, a large majori
 Besides the large amount of space required, having separate storage can be a big advantage in disaster recovery situations. If the microSD card becomes corrupted for any reason, only the OS needs to be rebuilt. So long as the external drive was not damaged, all of the data (like user's Nextcloud files) will be intact. Having a separate storage device is not a substitute for regular backups, it just speeds the process of getting back to a running state after the failure of a microSD card.
 
 # Inserting and Identifying the External Drive
-The first step is to plug the flash drive or USB to SATA adapter cable into the Raspberry Pi. Sounds simple enough, but be sure to plug it into one of the blue USB3 ports if you're using a USB3 capable device and a Raspberry Pi 4. This will ensure the best performance. To make things easier, don't plug in any other storage devices at this time. Only the external drive intended for /opt/docker should be plugged in.
+The first step is to plug the hard drive into the SATA side of the USB to SATA adapter cable plug the USB side into the Raspberry Pi. Be sure to plug it into one of the blue USB3 ports. This will ensure the best performance. To make things easier, don't plug in any other storage devices at this time. Only the external drive intended for /opt/docker should be plugged in.
 
 The next step is to identify the drive. For that, use the command `sudo parted -l`. You should see output like the following:
 ```
 pi@raspberrypi:~ $ sudo parted -l
 Model: ST916031 0AS (scsi)
-Disk /dev/sda: 256GB
+Disk /dev/sda: 160GB
 Sector size (logical/physical): 512B/4096B
 Partition Table: msdos
 ...
@@ -33,10 +33,10 @@ There will be partition information for the microSD card as well, but it has bee
 
 The important things to note are the first two lines with Model and Disk. The model name and size should match what you plugged in, otherwise something is wrong. If it's not what you expect, stop and figure out what's wrong before going any further.
 
-If everything is as expected, make note of the device node name on line two. `/dev/sda` This should be /dev/sda, because there are no other USB storage devices plugged into the Pi (the microSD appears as /dev/mmcblk0). If /dev/sda is not shown, stop and figure out what's wrong before going any further.
+If everything is as expected, make note of the device node name on line two: `/dev/sda` This should be /dev/sda, because there are no other USB storage devices plugged into the Pi (the microSD appears as /dev/mmcblk0). If /dev/sda is not shown, stop and figure out what's wrong before going any further.
 
 # Destroying the Existing FAT Partition
-USB flash drives come pre-formatted with a DOS/Windows style FAT32 or exFAT partition and filesystem. A FAT filesystem has no concept of file permissions, so it's not suitable for use as /opt/docker. The drive needs to be re-formatted with a more Linux-friendly setup. 
+Drives may come pre-formatted with a DOS/Windows style FAT32 or NTFS partition scheme and filesystem. A FAT32 filesystem has no concept of file permissions and NTFS is not native to Linux, so it's not suitable for use as /opt/docker. The drive needs to be re-formatted with a more Linux-friendly setup. 
 
 If everything checked out with identifying the drive in the previous step, you can now use `parted` interactively to destroy the DOS/Windows partition. If the word 'destroy' didn't tip you off, this is an irreversible operation. All existing data on the drive will be lost. Be sure you have the correct device inserted.
 
@@ -58,7 +58,7 @@ While still in parted, use the command `mkpart primary ext4 4MiB -1s` to reserve
 ```
 Number  Start   End       Size      Type     File system  Flags
         0.03MB  4.19MB    4.16MB             Free Space
- 1      4.19MB  250450MB  250446MB  primary  ext4
+ 1      4.19MB  160042MB  160038MB  primary  ext4
 ```
 
 > You can create up to four partitions under an MSDOS partition scheme and even more under GPT partitions. If you have a high capacity drive, you may want to create multiple partitions -- perhaps one for /opt/docker and another to store movies and music.
@@ -66,7 +66,7 @@ Number  Start   End       Size      Type     File system  Flags
 If everything looks good, leave parted with the `quit` command.
 
 > ## A Note About Partition Alignment
-> Notice the parted command `mkpart primary ext4 4MiB -1s` and specifically the inclusion of 4MiB. This exists to ensure a 4MB partition alignment. Search the web for [Linux partition alignment](https://duckduckgo.com/?q=Linux+partition+alignment) and you will find many discussions on the proper starting position for solid-state drives. Some recommend starting on a 1 Megabyte boundary while others suggest a 4 Megabyte boundary.
+> Notice the parted command `mkpart primary ext4 4MiB -1s` and specifically the inclusion of 4MiB. This exists to ensure a 4MB partition alignment and is more important for solid-state drives than spinning drives. Search the web for [Linux partition alignment](https://duckduckgo.com/?q=Linux+partition+alignment) and you will find many discussions on the proper starting position for solid-state drives. Some recommend starting on a 1 Megabyte boundary while others suggest a 4 Megabyte boundary.
 >
 > It should be noted, the 4MB alignment proponents suggest this as a way to deal with "cheap" solid-state drives, implying it may not be strictly necessary for all flash drives or SSDs. In addition, some of these discussions stem from the early days of solid-state storage and are over ten years old.
 >
@@ -94,9 +94,9 @@ PARTUUID=1234abcd-01 /opt/docker      ext4    defaults,noatime  0       2
 # Mounting the new Filesystem on /opt/docker
 The hard part is over. Now all that remains is to create the /opt/docker directory with `sudo mkdir /opt/docker` and use the command `sudo mount /opt/docker` to attach the filesystem.
 
-Check to make sure everything went as planned by first issuing the command `df -h`. You should see a line similar to the one below. Take note of the size. It should be slightly less than the advertised capacity of the external drive. For example, my 256G flash drive appears as 229G with 217G available.
+Check to make sure everything went as planned by first issuing the command `df -h`. You should see a line similar to the one below. Take note of the size. It should be slightly less than the advertised capacity of the external drive. For example, my 160G drive appears as 147G with 144G available.
 ```
-/dev/sda1       229G   61M  217G   1% /opt/docker
+/dev/sda1       147G   61M  144G   1% /opt/docker
 ```
 
 # Next Steps
