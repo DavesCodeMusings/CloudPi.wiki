@@ -1,5 +1,5 @@
 # Summary
-This step installs Docker and a containerized version of Portainer for web-based management. You should have already completed the [Preparing a USB Flashdrive for /opt/docker](Preparing-a-drive-for--opt-docker) and [Installing Ansible and System Updates](Installing-Ansible-and-System-Updates) steps. If not, make sure to go back and do that first.
+This step installs Docker and a containerized version of Portainer for web-based management. You should have already completed the [Preparing a drive for /opt/docker](Preparing-a-drive-for--opt-docker) and [Installing Ansible and System Updates](Installing-Ansible-and-System-Updates) steps. If not, make sure to go back and do that first.
 
 By the end of this step you will have:
 1. Installed Docker Community Edition using the provided [install-docker.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/install-docker.yml) Ansible playbook.
