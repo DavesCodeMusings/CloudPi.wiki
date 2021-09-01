@@ -1,20 +1,22 @@
 # Summary
 
-By now you should have a few web-based applications running: Portainer, Nextcloud, and possibly Home Assistant and Node Red. But, not a single one of them is configured for secure communication over HTTPS. One could argue that for a home network, encryption is not needed. But, with Nginx configured as a reverse proxy, it's really not that difficult to set up.
+By now you should have a few web-based applications running: Portainer, Nextcloud, and possibly Home Assistant and Node Red. But, not a single one of them is configured for secure communication over HTTPS. One could argue that for a home network, encryption is not needed. But, with Nginx installed, it's really not that difficult to install a certificate on Nginx and use it provide SSL encryption for everything else using a technique called [reverse proxy](https://en.wikipedia.org/wiki/Reverse_proxy).
 
 If you skipped over the section on [Serving DNS Requests](Serving-DNS-Requests) on the Pi yet, you'll need to complete it first for this to work.
 
-As an alternative to configuring a reverse proxy, you could configure each web based application to use an SSL certificate. Check each application's documentation for instructions on how to do it.
+As an alternative to configuring a reverse proxy, you could configure each web based application to use an SSL certificate. If you go that route, check each application's documentation for instructions on how to do it.
 
 # Why a Reverse Proxy?
 
-The biggest advantage is ease of configuration. Rather than digging up the documentation on how to configure each individual application (and they're all different) you can simply configure Nginx with an SSL certificate and then use its reverse proxy features to take care of encrypted communication with the web browser.
+The biggest advantage is ease of configuration. Rather than digging up the documentation on how to configure each individual application (and they're all different) you can simply configure Nginx with an SSL certificate and then use it as a front-end for encrypted communication with the web browser.
 
 > If you're wondering about the connection between Nginx and the web-based application (the backend), it's still unencrypted. But, with the applications are running on the same host as Nginx, that unencrypted traffic never leaves the host.
 
 # Overview of Set-Up
 
-
+1. Create a self-signed certificate for the Raspberry Pi host and include [subject alternative names]() for all of the applications you want to use.
+2. Configure Nginx to use the certificate.
+3. Configure Nginx as a reverse proxy for each of the backend applications.
 
 # Generating a Self-Signed Certificate
 
@@ -29,6 +31,7 @@ Here are the steps:
 There should be a new file for the SSL certificate (like `/etc/ssl/certs/raspi.home.crt`) and one for its private key (/etc/ssl/private/raspi.home.key).
 
 # Configuring Nginx for SSL
+
 
 # Configuring Nginx as a Reverse Proxy
 
