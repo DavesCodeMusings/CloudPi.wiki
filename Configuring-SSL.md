@@ -1,6 +1,6 @@
 # Summary
 
-By now you should have a few web-based applications running: Portainer, Nextcloud, and possibly Home Assistant and Node Red. But, not a single one of them is configured for secure communication over HTTPS. One could argue that for a home network, encryption is not needed. But, with Nginx installed, it's really not that difficult to install a certificate on Nginx and use it provide SSL encryption for everything else using a technique called [reverse proxy](https://en.wikipedia.org/wiki/Reverse_proxy).
+By now you should have a few web-based applications running: Portainer, Nextcloud, and possibly Home Assistant and Node Red. But, not a single one of them is configured for secure communication over HTTPS. One could argue that for a home network, encryption is not needed. But, with Nginx already running, it's really not that difficult to install a certificate on Nginx and use it provide SSL encryption for everything else using a technique called [reverse proxy](https://en.wikipedia.org/wiki/Reverse_proxy).
 
 If you skipped over the section on [Serving DNS Requests](Serving-DNS-Requests) on the Pi yet, you'll need to complete it first for this to work.
 
@@ -8,7 +8,7 @@ As an alternative to configuring a reverse proxy, you could configure each web b
 
 # Why a Reverse Proxy?
 
-The biggest advantage is ease of configuration. Rather than digging up the documentation on how to configure each individual application (and they're all different) you can simply configure Nginx with an SSL certificate and then use it as a front-end for encrypted communication with the web browser.
+The biggest advantage of SSL on Nginx with reverse proxy is ease of configuration. Rather than digging up the documentation on how to configure each individual application (and they're all different) you can simply configure Nginx with an SSL certificate and then use it as a front-end for encrypted communication with the web browser.
 
 > If you're wondering about the connection between Nginx and the web-based application (the backend), it's still unencrypted. But, with the applications are running on the same host as Nginx, that unencrypted traffic never leaves the host.
 
