@@ -29,7 +29,7 @@ The second file, `generate-cert.sh`, is a shell script that will run openssl wit
 Here are the steps:
 
 1. Rename the file with the same name as your host. For example, if the host is raspi.home, copy `template.cnf` to `raspi.home.cnf`.
-2. Edit the cnf file, looking for lines where there's nothing on the right side of the equal sign and filling in the appropriate values. (Under [dn] and [alt_names] sections.) Use the sample shown below as a guide for what's expected.
+2. Edit the .cnf file, looking for lines where there's nothing on the right side of the equal sign and filling in the appropriate values. (Under [dn] and [alt_names] sections.) Use the sample shown below as a guide for what's expected.
 3. Make `generate-cert.sh` executable with the command `chmod +x generate-cert.sh` and run it with `generate-cert.sh`
 
 There should be a new file for the SSL certificate (like `/etc/ssl/certs/raspi.home.crt`) and one for its private key (/etc/ssl/private/raspi.home.key).
