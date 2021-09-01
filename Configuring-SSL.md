@@ -20,7 +20,9 @@ The biggest advantage is ease of configuration. Rather than digging up the docum
 
 # Generating a Self-Signed Certificate
 
-In the [Cloud Pi repository](https://github.com/DavesCodeMusings/CloudPi) you will find two files for creating a self-signed certificate. The first, `template.cnf`, is a configuration file for openssl. It will need to be renamed and edited. The second, `generate-cert.sh`, is a shell script that will run openssl with all the command-line arguments needed to create a self-signed certificate.
+In the [Cloud Pi repository](https://github.com/DavesCodeMusings/CloudPi) you will find two files for creating a self-signed certificate. The first file, `template.cnf`, is a configuration file for openssl. It will need to be renamed and edited. (There's an example below.)
+
+The second file, `generate-cert.sh`, is a shell script that will run openssl with all the command-line arguments needed to create a self-signed certificate.
 
 Here are the steps:
 
@@ -30,7 +32,42 @@ Here are the steps:
 
 There should be a new file for the SSL certificate (like `/etc/ssl/certs/raspi.home.crt`) and one for its private key (/etc/ssl/private/raspi.home.key).
 
-# Configuring Nginx for SSL
+## OpenSSL .cnf file Example
+
+If you had a host with a DNS name of raspi.home, your `raspi.home.cnf` file might look something like this:
+
+```
+[req]
+default_bits = 2048
+prompt = no
+default_md = sha256
+x509_extensions = v3_req
+distinguished_name = dn
+
+[dn]
+C = US
+ST = Wisconsin
+L = Madison
+O = Home
+emailAddress = root@raspi.home
+CN = uno.home
+
+[v3_req]
+subjectAltName = @alt_names
+
+[alt_names]
+DNS.1 = raspi.home
+DNS.2 = esphome.raspi.home
+DNS.3 = homeassistant.raspi.home
+DNS.4 = nextcloud.raspi.home
+DNS.5 = nodered.raspi.home
+DNS.6 = node-red.raspi.home
+DNS.7 = portainer.raspi.home
+DNS.8 = test.raspi.home
+DNS.9 = www.raspi.home
+```
+
+# Configuring Nginx to Use the Certificate
 
 
 # Configuring Nginx as a Reverse Proxy
