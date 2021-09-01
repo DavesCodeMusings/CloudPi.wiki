@@ -34,7 +34,7 @@ There should be a new file for the SSL certificate (like `/etc/ssl/certs/raspi.h
 
 ## OpenSSL .cnf file Example
 
-If you had a host with a DNS name of raspi.home, your `raspi.home.cnf` file might look something like this:
+If you have a host with a DNS name of raspi.home, your `raspi.home.cnf` file might look something like the example below. The information within the [dn] and [alt names] sections will still need to be customized for your set-up, so you can't just copy verbatim and expect it to work.
 
 ```
 [req]
