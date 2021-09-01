@@ -52,7 +52,7 @@ ST = Wisconsin
 L = Madison
 O = Home
 emailAddress = root@raspi.home
-CN = uno.home
+CN = raspi.home
 
 [v3_req]
 subjectAltName = @alt_names
