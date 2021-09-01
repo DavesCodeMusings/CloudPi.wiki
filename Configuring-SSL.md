@@ -72,3 +72,5 @@ DNS.9 = www.raspi.home
 
 # Configuring Nginx as a Reverse Proxy
 
+
+# Configuring Clients to Trust the Certificate
