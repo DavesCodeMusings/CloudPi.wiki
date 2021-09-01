@@ -2,9 +2,19 @@
 
 By now you should have a few web-based applications running: Portainer, Nextcloud, and possibly Home Assistant and Node Red. But, not a single one of them is configured for secure communication over HTTPS. One could argue that for a home network, encryption is not needed. But, with Nginx configured as a reverse proxy, it's really not that difficult to set up.
 
-# Why a Reverse Proxy
+If you skipped over the section on [Serving DNS Requests](Serving-DNS-Requests) on the Pi yet, you'll need to complete it first for this to work.
 
-The biggest advantage is ease of configuration. Rather than digging up the documentation on how to configure each individual application (and they're all different) you can simply configure Nginx with an SSL certificate and then use its reverse proxy features to take care of encrypting traffic for everything else.
+As an alternative to configuring a reverse proxy, you could configure each web based application to use an SSL certificate. Check each application's documentation for instructions on how to do it.
+
+# Why a Reverse Proxy?
+
+The biggest advantage is ease of configuration. Rather than digging up the documentation on how to configure each individual application (and they're all different) you can simply configure Nginx with an SSL certificate and then use its reverse proxy features to take care of encrypted communication with the web browser.
+
+> If you're wondering about the connection between Nginx and the web-based application (the backend), it's still unencrypted. But, with the applications are running on the same host as Nginx, that unencrypted traffic never leaves the host.
+
+# Overview of Set-Up
+
+
 
 # Generating a Self-Signed Certificate
 
