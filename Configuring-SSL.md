@@ -20,9 +20,11 @@ The biggest advantage of SSL on Nginx with reverse proxy is ease of configuratio
 
 # Generating a Self-Signed Certificate
 
-In the [Cloud Pi repository](https://github.com/DavesCodeMusings/CloudPi) you will find two files for creating a self-signed certificate. The first file, `template.cnf`, is a configuration file for openssl. It will need to be renamed and edited. (There's an example below.)
+In the [Cloud Pi repository](https://github.com/DavesCodeMusings/CloudPi) you will find two files to help you when creating a self-signed certificate. The first file, `template.cnf`, is a configuration file for openssl. It will need to be renamed and edited. (There's an example below.)
 
 The second file, `generate-cert.sh`, is a shell script that will run openssl with all the command-line arguments needed to create a self-signed certificate.
+
+> There are also a number of tutorials on the web about how to create self-signed certificates with openssl. The trick is to find one that addresses the use of Subject Alternative Name (SAN) options in the certificate. 
 
 Here are the steps:
 
