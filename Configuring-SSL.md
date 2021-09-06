@@ -109,7 +109,9 @@ One reason for using certificates is to provide encryption. The other reason is 
 
 With Firefox, this is easy. When you go to a site with a self-signed certificate, you get a warning and the option to add an exception. If you add the exception, Firefox will trust the site and won't warn you next time you visit.
 
-With Microsoft Edge, it's a little more challenging. Edge is configured to use the Windows root certificate store. Fortunately, you are not the first person to do this and plenty of information already exists on the internet. [All you have to do is search](https://duckduckgo.com/?q=microsoft+edge+self+signed+certificate)
+With Microsoft Edge, it's a little more challenging. Edge is configured to use the Windows root certificate store. Fortunately, you are not the first person to do this and plenty of information already exists on the internet. [All you have to do is search](https://duckduckgo.com/?q=microsoft+edge+self+signed+certificate).
+
+Firefox can also be configured to use the Windows certificate store. Instruction are in their [support article](https://support.mozilla.org/en-US/kb/setting-certificate-authorities-firefox) For Windows, the key is to use about:config and set the preference "security.enterprise_roots.enabled" to true.
 
 # Configuring Nginx as a Reverse Proxy
 
