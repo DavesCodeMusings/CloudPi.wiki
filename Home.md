@@ -4,9 +4,9 @@
 
 Cloud Pi is my solution for providing private cloud services in my home without spending a lot of money to install it or a lot of time maintaining it.
 
-My primary goal is to provide file hosting and automatic synchronization, similar to Dropbox or One Drive. I also want the few Apple devices on my network to integrate as well, since they refuse to do traditional CIFS/SMB file sharing with Samba.
+My primary goal is to provide file hosting and automatic synchronization, similar to Dropbox or One Drive. I also want the few Apple devices on my network to integrate as well, since they refuse to do traditional CIFS/SMB file sharing with Samba. Secondary goals include a Home Assistant home automation system running as a Docker container, rather than as a dedicated stand-alone piece of hardware.
 
-Secondary goals include a Home Assistant home automation system running as a Docker container, rather than as a dedicated stand-alone piece of hardware. Along with Home Assistant, I want a message queuing server (MQTT) to integrate with Internet of Things (IoT) devices that support it. A containerized version of Node Red will be installed as well to enable more complex automation than Home Assistant supports out of the box.
+Along with Home Assistant, I want a message queuing server (MQTT) to integrate with Internet of Things (IoT) devices that support it. A containerized version of Node Red will be installed as well to enable more complex automation than Home Assistant supports out of the box.
 
 ## Hardware and Software
 
