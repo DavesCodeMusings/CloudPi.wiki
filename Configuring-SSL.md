@@ -13,13 +13,13 @@ The biggest advantage of SSL on Nginx with reverse proxy is ease of configuratio
 > If you're wondering about the connection between Nginx and the web-based application (the backend), it's still unencrypted. But, with the applications are running on the same host as Nginx, that unencrypted traffic never leaves the host.
 
 # How Does It Work?
-Here's a high-level overview:
+This type of setup works, because all web traffic goes to Nginx first and Nginx takes care of sending it to the correct destination. Here's a high-level overview:
 
 1. A user enters an address into their web browser. (For example https://portainer.raspi.home)
 2. The user's client is configured to use the raspi.home host for its DNS lookups, and DNS returns the address of the raspi.home itself (since everything is running on the one host.
 3. The browser will contact the raspi.home host on port 443, because it is an https address.
-4. Nginx is configured with a server directive that matches portainer.raspi.home and listens on port 443.
-5. Nginx is also configured with a proxy_pass directive that sends the request on to port 9000, where Portainer is listening.
+4. Nginx is configured with a server directive that matches portainer.raspi.home and listens on port 443, so it will get the request.
+5. Nginx is also configured with a proxy_pass directive that sends the request on to port 9000, where Portainer is listening. When Portainer answers, Nginx will send the rply back to the client's web browser.
 
 As far as the user is concerned, they went to https://portainer.raspi.home. Nginx takes care of everything on the back end. This has two advantages. 1) The user does not need to remember port 9000 to get to Portainer. 2) Traffic is encrypted without having to set up Portainer with an SSL certificate.
 
@@ -97,11 +97,58 @@ server {
 }
 ```
 
-Notice the `listen 443 ssl;` line and the `ssl_certificate` and `ssl_certificate_key` lines. These are what tell Nginx to use https and where the certificate is. Everything else in the configuration block is telling Nginx that it should serve files from /usr/share/nginx when it gets requests for www.raspi.home. This would be needed even without SSL.
+Notice the `listen 443 ssl;` line and the `ssl_certificate` and `ssl_certificate_key` lines inside the `server` definition. These are what tell Nginx to use https and where the certificate is. Everything else in the `server` block is telling Nginx that it should serve files from /usr/share/nginx when it gets requests for www.raspi.home. This would be needed even without SSL.
 
-You should be able to restart Nginx and access any web pages you have configured over http and now https. It's important to get this working before moving on configuring the revers proxy.
+With these changes in place, you should be able to restart Nginx and access any web pages you have configured over http and now https. Your browser may complain about the certificate being invalid, but that will be fixed up in the next section.
+
+It's important to get static files over https working before moving on configuring the revers proxy.
+
+# Configuring Clients to Trust the Certificate
+
 
 # Configuring Nginx as a Reverse Proxy
 
+Appended to the Nginx configuration file is another `server` definition for portainer.uno.home. It looks like this:
 
-# Configuring Clients to Trust the Certificate
+```
+server {
+    server_name portainer.raspi.home;
+    listen      443 ssl;
+    location / {
+        proxy_pass http://portainer.raspi.home:9000/;
+        proxy_set_header X-Forwarded-For $remote_addr;
+    }
+```
+
+This `server` block applies to any requests for portainer.raspi.home on port 443. Notice how it is configured to listen only on port 443 and not port 80. These means you can still get to http://portainer.raspi.home:9000 without using the Nginx reverse proxy. This configuration does not prevent http connections or automatically redirect them to https, it simply enables SSL for anyone using the https address.
+
+The reverse proxy configuration is defined in the `location /` block. The important directive here is `proxy_pass http://portainer.raspi.home:9000/;` This ensures any web browser looking for a https://portainer.raspi.home/ will have the request sent to to http://portainer.raspi.home:9000/ by Nginx. The `proxy_set_header X-Forwarded-For $remote_addr;` is just a way to let Portainer know the request actually came from the client's browser and not the host where Nginx is running. 
+
+With this `server` definition in place, you should be able to get to Portainer using an https address. It's pretty simple, but there is a small problem when it comes to websockets.
+
+# Configuring Nginx and Websockets
+If you use Portainer's console feature, you may notice that it quite often closes unexpectedly. This is due to websocket timeouts.
+
+Portainer uses websockets when creating the console connection to a container. Specifically, the console connections use Portainer's `/api/websocket/` URL. These websockets get proxied by Nginx too. But, Nginx puts a time limit on how long it will maintain the connection, and that limit is one minute. As long as data is flowing (i.e. you're typing commands) the connection stays open. However, if you pause for more than a minute, Nginx will close it.
+
+The workaround for this is to extend the timeout for any websockets using `/api/websocket/` Here's the `server` definition that will do that:
+
+```
+server {
+    server_name portainer.uno.home;
+    listen      443 ssl;
+    location / {
+        proxy_pass http://portainer.uno.home:9000/;
+        proxy_set_header X-Forwarded-For $remote_addr;
+    }
+    location /api/websocket/ {
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_pass http://portainer.uno.home:9000/api/websocket/;
+        proxy_read_timeout 600s;
+        proxy_set_header X-Forwarded-For $remote_addr;
+    }
+}
+```
+
+
