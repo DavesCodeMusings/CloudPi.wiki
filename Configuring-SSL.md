@@ -82,7 +82,7 @@ DNS.9 = www.raspi.home
 
 # Configuring Nginx to Use the Certificate
 
-Here's a typical configuration for serving static files.
+Here's a typical configuration for serving static files over https.
 ```
 server {
     server_name www.raspi.home;
