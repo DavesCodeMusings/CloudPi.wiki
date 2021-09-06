@@ -12,6 +12,17 @@ The biggest advantage of SSL on Nginx with reverse proxy is ease of configuratio
 
 > If you're wondering about the connection between Nginx and the web-based application (the backend), it's still unencrypted. But, with the applications are running on the same host as Nginx, that unencrypted traffic never leaves the host.
 
+# How Does It Work?
+Here's a high-level overview:
+
+1. A user enters an address into their web browser. (For example https://portainer.raspi.home)
+2. The user's client is configured to use the raspi.home host for its DNS lookups, and DNS returns the address of the raspi.home itself (since everything is running on the one host.
+3. The browser will contact the raspi.home host on port 443, because it is an https address.
+4. Nginx is configured with a server directive that matches portainer.raspi.home and listens on port 443.
+5. Nginx is also configured with a proxy_pass directive that sends the request on to port 9000, where Portainer is listening.
+
+As far as the user is concerned, they went to https://portainer.raspi.home. Nginx takes care of everything on the back end. This has two advantages. 1) The user does not need to remember port 9000 to get to Portainer. 2) Traffic is encrypted without having to set up Portainer with an SSL certificate.
+
 # Overview of Set-Up
 
 1. Create a self-signed certificate for the Raspberry Pi host and include [subject alternative names]() for all of the applications you want to use.
@@ -71,6 +82,24 @@ DNS.9 = www.raspi.home
 
 # Configuring Nginx to Use the Certificate
 
+Here's a typical configuration for serving static files.
+```
+server {
+    server_name www.raspi.home;
+    listen       80;
+    listen      443 ssl;
+    ssl_certificate     /etc/ssl/certs/uno.home.crt;
+    ssl_certificate_key /etc/ssl/private/uno.home.key;
+    location / {
+        root /usr/share/nginx/html;
+        index index.html index.htm;
+    }
+}
+```
+
+Notice the `listen 443 ssl;` line and the `ssl_certificate` and `ssl_certificate_key` lines. These are what tell Nginx to use https and where the certificate is. Everything else in the configuration block is telling Nginx that it should serve files from /usr/share/nginx when it gets requests for www.raspi.home. This would be needed even without SSL.
+
+You should be able to restart Nginx and access any web pages you have configured over http and now https. It's important to get this working before moving on configuring the revers proxy.
 
 # Configuring Nginx as a Reverse Proxy
 
