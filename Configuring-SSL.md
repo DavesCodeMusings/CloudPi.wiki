@@ -105,7 +105,11 @@ It's important to get static files over https working before moving on configuri
 
 # Configuring Clients to Trust the Certificate
 
-TODO:
+One reason for using certificates is to provide encryption. The other reason is for proving the site's identity. Proof of identity is not very important when using your own web server on your own Raspberry Pi, but web browsers still expect the certificate to provide this proof. The problem come when there is a self-signed certificate. The browser doesn't know that it can trust the certificate unless you specifically tell it to.
+
+With Firefox, this is easy. When you go to a site with a self-signed certificate, you get a warning and the option to add an exception. If you add the exception, Firefox will trust the site and won't warn you next time you visit.
+
+With Microsoft Edge, it's a little more challenging. Edge is configured to use the Windows root certificate store. Fortunately, you are not the first person to do this and plenty of information already exists on the internet. [All you have to do is search](https://duckduckgo.com/?q=microsoft+edge+self+signed+certificate)
 
 # Configuring Nginx as a Reverse Proxy
 
