@@ -105,6 +105,7 @@ It's important to get static files over https working before moving on configuri
 
 # Configuring Clients to Trust the Certificate
 
+TODO:
 
 # Configuring Nginx as a Reverse Proxy
 
@@ -153,4 +154,5 @@ server {
 
 Notice the new `location /api/websocket/` section and particularly the `proxy_read_timeout 600s;` directive. With this in place, you can now go 10 minutes without typing anything at the console prompt before it times out and Nginx drops the connection.
 
-
+# Next Steps
+Provided everything is working well with the Portainer, you can look into Nginx reverse proxy for the remaining web-based applications. Reverse proxy, and specifically reverse proxy with Nginx, is popular enough that most applications will feature it in their documentation.
