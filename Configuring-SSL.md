@@ -113,6 +113,8 @@ With Microsoft Edge, it's a little more challenging. Edge is configured to use t
 
 Firefox can also be configured to use the Windows certificate store. Instruction are in their [support article](https://support.mozilla.org/en-US/kb/setting-certificate-authorities-firefox). For Windows, the key is to use `about:config` and set the preference `security.enterprise_roots.enabled` to true.
 
+For other browsers and operating systems, you'll need to use your internet searching skills.
+
 # Configuring Nginx as a Reverse Proxy
 
 Appended to the Nginx configuration file is another `server` definition for portainer.uno.home. It looks like this:
