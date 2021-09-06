@@ -151,4 +151,6 @@ server {
 }
 ```
 
+Notice the new `location /api/websocket/` section and particularly the `proxy_read_timeout 600s;` directive. With this in place, you can now go 10 minutes without typing anything at the console prompt before it times out and Nginx drops the connection.
+
 
