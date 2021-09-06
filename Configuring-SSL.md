@@ -111,7 +111,7 @@ With Firefox, this is easy. When you go to a site with a self-signed certificate
 
 With Microsoft Edge, it's a little more challenging. Edge is configured to use the Windows root certificate store. Fortunately, you are not the first person to use a self-signed certificate and plenty of information already exists on the internet. [All you have to do is search](https://duckduckgo.com/?q=microsoft+edge+self+signed+certificate).
 
-Firefox can also be configured to use the Windows certificate store. Instruction are in their [support article](https://support.mozilla.org/en-US/kb/setting-certificate-authorities-firefox). For Windows, the key is to use `about:config` and set the preference `security.enterprise_roots.enabled` to true.
+>Firefox can also be configured to use the Windows certificate store. Instructions are in their [support article](https://support.mozilla.org/en-US/kb/setting-certificate-authorities-firefox). For Windows, the key is to use `about:config` and set the preference `security.enterprise_roots.enabled` to true.
 
 For other browsers and operating systems, you'll need to use your internet searching skills.
 
