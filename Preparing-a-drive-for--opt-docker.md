@@ -29,7 +29,7 @@ Partition Table: msdos
 ...
 ```
 
-There will be partition information for the microSD card as well, but it has been truncated from the sample output.
+>There will be partition information for the microSD card as well, but it has been truncated from the sample output.
 
 The important things to note are the first two lines with Model and Disk. The model name and size should match what you plugged in, otherwise something is wrong. If it's not what you expect, stop and figure out what's wrong before going any further.
 
