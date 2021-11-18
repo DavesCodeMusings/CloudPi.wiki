@@ -5,7 +5,7 @@ The purpose of adding a self-hosted git service is to provide an integration wit
 * Optional LDAP integration for authenticating users.
 
 # Why Gitea?
-Gitea fits well within the resource constrained environment that we've build on the Raspberry Pi. It's lightweight in features and its demad on hardware. It can also use a SQLite database backend, and it's available as a Docker container.
+Gitea fits well within the resource constrained environment that we've build on the Raspberry Pi. It's lightweight in features and performs well without taxing the system. It can also use a SQLite database backend, and it's available as a Docker container.
 
 # Prerequisites
 Before installing Gitea, there are a few things to consider.
