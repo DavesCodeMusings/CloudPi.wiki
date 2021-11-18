@@ -73,14 +73,46 @@ After the initial configuration is saved, Gitea will reload the web page. This w
 # Creating a Repository for Portainer Stacks
 After logging in as the admin user, you'll be able to create your first repository. For integration with Portainer, a name like `portainer-stacks` makes sense. If you've ever used a public git service like GitHub, you'll probably be able to figure it out. The big plus sign in the upper right corner is where you want to start.
 
-A couple of things to note are: you must set the branch name to `master` due to a [current limitation in Portainer](https://github.com/portainer/portainer/issues/6002).
+There are a couple of things to note before you click create. First, you must set the branch name to `master` due to a [current limitation in Portainer](https://github.com/portainer/portainer/issues/6002). Second, you will have an easier time if you check the box to initialize the repository with a README and license file. You don't strictly need these files, but it's quicker to get started when there are files in a repository than it is when it's empty.
+
+Once the repositor is created, you can start populating it with Docker Compose style stack definitions that can be pulled into container. Here's an example for Nginx:
+
+```
+services:
+    nginx:
+        ports:
+            - '8888:80'
+        restart: always
+        image: nginx
+        volumes:
+            - /srv/html:/usr/share/nginx/html:ro
+```
+
+Use Gitea's web-based editor to create a new file in your repository. Name it `nginx-stack.yml` and paste in the contents shown above. Commit the file to the repository.
 
 # Integrating Portainer Stacks with the Repository
+Open up Portainer and navigate to the Stacks menu jut like you did when you deployed Gitea. This time however, you'll want to click on Git Repository option. You'll need the following information:
+
+* Repository URL. Get this from Gitea. It's the URL used to clone a repository. For example: `http://raspi.home:3000/pi/portainer-stacks.git`
+* Compose Path. Also from Gitea. It's the file name you stored in the repository. If you used the Nginx example, it's `nginx-stack.yml`
+* Automatic Updates. This links Portainer and Gitea so when the stack file in the repository is updated, the stack is redeployed. Configuring it to use webhooks is really slick, but it requires some extra configuration.
+
+Choose the access control that matches what you have set up and deploy the stack.
 
 # Optional Configuration
 
 ## Configuring Webhooks with Portainer
+If you're logged into Gitea as the owner of a repository, you can click on the settings (wrench icon) and select webhooks below that. You'll want to add a webhook and select Gitea as the type. After that, it's a matter of filling in some details.
+
+* You'll need the URL. Get that from Portainer in the Stack Details. Just click the Copy Link button. It should look something like this: `https://raspi.home:9443/api/stacks/webhooks/640ef35f-55aa-4257-7faa-7952e6ca9d0d`, though the hex digits will be unique to your environment.
+* If you're using SSL with Portainer (as show in the example URL above, you'll need to adjust the URL to use HTTP and the non-SSL port number. For example, `https://raspi.home:9443` becomes ``http://raspi.home:9000`. If you don't do this, you'll get an untrusted certificate error.
+* The HTTP Method needs to be set to POST.
+* The POST Content Type should be `x-www-form-encoded`.
+
+Leave the rest set to their defaults and deploy the webhook. Use the Test Delivery feature of Gitea to verify everything is working.
 
 ## Configuring LDAP for Gitea Users
+TODO
 
 ## Changing the Default Branch Name
+TODO
