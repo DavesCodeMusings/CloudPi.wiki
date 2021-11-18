@@ -19,7 +19,7 @@ The first command creates a new user with the next available user and group ID. 
 
 If you choose not to create a `git` user, and stick with the built-in `pi` user, your UID and GID will be 1000.
 
-# Deploying Gitea as a Stack with Portainer
+# Deploying Gitea as a Stack in Portainer
 
 # Creating a Repository for Portainer Stacks
 
