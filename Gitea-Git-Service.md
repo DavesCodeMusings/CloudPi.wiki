@@ -109,10 +109,15 @@ If you're logged into Gitea as the owner of a repository, you can click on the s
 * The HTTP Method needs to be set to POST.
 * The POST Content Type should be `x-www-form-encoded`.
 
-Leave the rest set to their defaults and deploy the webhook. Use the Test Delivery feature of Gitea to verify everything is working.
+Leave the rest set to their defaults and deploy the webhook. Use the Test Delivery feature of Gitea to verify everything is working as configured. For a final test, make a change to the `nginx-stack.yml` file using Gitea's web editor. Commit the change. If you do something obvious, like changing the port Nginx listens on, it will be easy to verify. Otherwise, look at the Nginx container's Created date-time stamp in Portainer to see if it was deployed after you made the change.
+
+If everything is working, you can create more files in your Gitea `portainer-stacks` repository and link them with Portainer just like you did for Nginx.
 
 ## Configuring LDAP for Gitea Users
 TODO
 
 ## Changing the Default Branch Name
+TODO
+
+## Fixing the Untrusted Certificate Problem for HTTPS Webhooks
 TODO
