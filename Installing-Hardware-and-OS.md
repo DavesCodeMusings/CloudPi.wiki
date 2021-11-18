@@ -21,7 +21,7 @@ All of my Pi hardware and FTDI cable came from [Adafruit](https://www.adafruit.c
 ## Storage
 The microSD is a SanDisk 32G high-endurance. The price is not to much more than a standard class 10 card and I'm hoping the high-endurance label is more than just a marketing ploy. The hard drive is a Seagate 160G SATA salvaged from an old laptop and connected via a [Tripp Lite USB3 to SATA adapter](https://www.tripplite.com/USB-3-0-SuperSpeed-SATA-III-Adapter-Cable-UASP-2-5in-3-5in-SATA-White~U33806NSATAW). Since the Pi 4 has both USB2 and USB3 ports, it's important to plug it into one of the blue colored USB ports to get full USB3 speed.
 
-I'm using separate storage devices for a couple reasons. 1) Separating OS and data makes disaster recovery easier. 2) I believe the SD card and USB subsystem have separate, independent connections to the CPU. (Unfortunately I cannot remember where I read this.) With separate connections and the separation of OS and data, there should be less bus contention when system load gets high.
+I'm using separate storage devices for a couple reasons. 1) Separating OS and data makes disaster recovery easier. 2) I believe the SD card and USB subsystem have separate, independent connections to the CPU's PCIe bus. (Unfortunately I cannot remember where I read this.) With separate connections and the separation of OS and data, there should be less bus contention when system load gets high.
 
 > At some point, I will replace the spinning drive with a NAS-rated SSD, but for now I'm opting to keep the price down.
 
