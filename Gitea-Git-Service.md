@@ -25,7 +25,10 @@ The first command creates a new user with the next available user and group ID. 
 
 The first command also creates a home directory for the git user under the /srv hierarchy. If you plan on storing lots of things in your git repositories, you might want to use a separate storage device for /srv.
 
-# Deploying Gitea as a Stack in Portainer
+# Setting Up Gitea
+Getting Gitea up and running is a two step process. First, you must configure and run the container. Then you need to configure the application using the web interface.
+
+# Deploying as a Stack in Portainer
 Portainer has a nice [blog post on using their stacks feature](https://www.portainer.io/blog/stacks-docker-compose-the-portainer-way). Refer to this to familiarize yourself with the process. Once you understand how it works, use the web editor to input the following YAML to define the gitea stack.
 
 ```
@@ -49,7 +52,21 @@ volumes:
     gitea:
 ```
 
-Notice the environment variables used to define the UID and GID of the `git` user that was created. Also take note of the volume specification for the `/srv/git` directory. This is were repository files will be stored.
+Notice the environment variables used to define the UID and GID of the `git` user that was created. Also take note of the volume specification for the `/srv/git` directory. This is were repository files will be stored. Both can be adjusted to suit your needs.
+
+## Providing Configuration Details
+After successfully deploying the Gitea stack using Portainer, you'll need to customize the Gitea configuration. This is done with a web browser connecting to the Raspberry Pi hostname or IP address, and port 3000. For example: `http://raspi.home:3000`
+
+There are many setting you can customize, but the important ones are as follows:
+* Repository Root Path: /srv/git
+* Git LFS Root Path: (delete path to disable)
+* SSH Server Port: (delete port number to disable)
+* Gitea Base URL: http://raspi.home:3000/
+
+There's also an area for Administrator Account Settings. You should set these according to your setup.
+
+>### A note on disabling SSH
+> Enabling git over SSH when the git server is running in a container involves a fair amount of extra work. Since git over HTTP is what Portainer uses for its stacks, and almost every major git client supports it, there's really no need for git over SSH.
 
 # Creating a Repository for Portainer Stacks
 
