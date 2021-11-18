@@ -21,7 +21,9 @@ $ sudo useradd --create-home --home-dir /srv/git git
 $ id git
 ```
 
-The first command creates a new user with the next available user and group ID. The second command lets you see what that UID and GID are. On a Raspberry Pi with just the `pi` user configured so far, your `git` user will have a user ID and group ID of 1001, but it's good to double-check. Make note of the UID and GID, because you will need them later in the configuration. If you choose not to create a `git` user, and stick with the built-in `pi` user, your UID and GID will be 1000.
+The first command creates a new user with the next available user and group ID. The second command lets you see what that UID and GID are.
+
+On a Raspberry Pi with just the `pi` user configured so far, your `git` user will have a user ID and group ID of 1001, but it's good to double-check. Make note of the UID and GID, because you will need them later in the configuration. If you choose not to create a `git` user, and stick with the built-in `pi` user, your UID and GID will be 1000.
 
 The first command also creates a home directory for the git user under the /srv hierarchy. If you plan on storing lots of things in your git repositories, you might want to use a separate storage device for /srv.
 
