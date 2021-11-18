@@ -28,7 +28,7 @@ The first command also creates a home directory for the git user under the /srv 
 # Setting Up Gitea
 Getting Gitea up and running is a two step process. First, you must configure and run the container. Then you need to configure the application using the web interface.
 
-# Deploying as a Stack in Portainer
+## Deploying as a Stack in Portainer
 Portainer has a nice [blog post on using their stacks feature](https://www.portainer.io/blog/stacks-docker-compose-the-portainer-way). Refer to this to familiarize yourself with the process. Once you understand how it works, use the web editor to input the following YAML to define the gitea stack.
 
 ```
@@ -54,7 +54,7 @@ volumes:
 
 Notice the environment variables used to define the UID and GID of the `git` user that was created. Also take note of the volume specification for the `/srv/git` directory. This is were repository files will be stored. Both can be adjusted to suit your needs.
 
-## Providing Configuration Details
+## First Time Configuration
 After successfully deploying the Gitea stack using Portainer, you'll need to customize the Gitea configuration. This is done with a web browser connecting to the Raspberry Pi hostname or IP address, and port 3000. For example: `http://raspi.home:3000`
 
 There are many setting you can customize, but the important ones are as follows:
@@ -63,12 +63,17 @@ There are many setting you can customize, but the important ones are as follows:
 * SSH Server Port: (delete port number to disable)
 * Gitea Base URL: http://raspi.home:3000/
 
-There's also an area for Administrator Account Settings. You should set these according to your setup.
+There's also an area for Administrator Account Settings. You should consider creating an admin user during the installation process so you don't have to do it as a separate step during the first login. You can create it using your own name or make a generic admin account like `pi`.
+
+After the initial configuration is saved, Gitea will reload the web page. This will probably time out, forcing you to use the browser's refresh. But, once it comes back, you'll be automatically logged in as the admin user you created.
 
 >### A note on disabling SSH
 > Enabling git over SSH when the git server is running in a container involves a fair amount of extra work. Since git over HTTP is what Portainer uses for its stacks, and almost every major git client supports it, there's really no need for git over SSH.
 
 # Creating a Repository for Portainer Stacks
+After logging in as the admin user, you'll be able to create your first repository. For integration with Portainer, a name like `portainer-stacks` makes sense. If you've ever used a public git service like GitHub, you'll probably be able to figure it out. The big plus sign in the upper right corner is where you want to start.
+
+A couple of things to note are: you must set the branch name to `master` due to a [current limitation in Portainer](https://github.com/portainer/portainer/issues/6002).
 
 # Integrating Portainer Stacks with the Repository
 
