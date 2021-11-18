@@ -41,7 +41,7 @@ Setting up a serial console can also be helpful when running a headless server, 
 # Power up
 After everything's configured, insert the SD card into the Pi and power up. Use your internet router's management interface to determine the DHCP address assigned to the Raspberry Pi. If your router does not have that capability, [Angry IP Scanner](https://angryip.org/download/) is a good tool for scanning network devices.
 
-However you choose to search, the hostname will most likely appear as 'raspberrypi'. Once you find the IP, use an SSH client like [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) to log in.
+However you choose to search, the hostname will most likely appear as 'raspberrypi.local'. Once you find the IP, use an SSH client like [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) or [Windows Terminal](https://www.microsoft.com/en-us/p/windows-terminal) to log in.
 
 # Next Steps
 Once the Pi is up and running, it's ready for [Installing Ansible and system updates](Installing-Ansible-and-System-Updates).
