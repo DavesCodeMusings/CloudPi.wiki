@@ -21,7 +21,7 @@ I'm going to assume that this isn't your first Raspberry Pi project and you know
 ## Order of Steps
 1. [Installing Hardware and OS](Installing-Hardware-and-OS)
 2. [Installing Ansible and System Updates](Installing-Ansible-and-System-Updates)
-3. [Preparing an external USB-attached drive for /opt/docker](Preparing-a-drive-for--opt-docker)
+3. [Preparing an External USB-attached Drive](Preparing-an-External-Drive)
 4. [Installing Docker and Portainer](Installing-Docker-and-Portainer)
 5. [Running Nextcloud](Running-Nextcloud)
 6. [Infrastructure Enhancements](Infrastructure-Enhancements) (Not all are required. Choose which ones best fit your environment.)
