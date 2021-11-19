@@ -16,10 +16,10 @@ Since one of the containerized apps in this project is Nextcloud, a large majori
 
 Besides the large amount of space required, having separate storage can be a big advantage in disaster recovery situations. If the microSD card becomes corrupted for any reason, only the OS needs to be rebuilt. So long as the external drive was not damaged, all of the data (like user's Nextcloud files) will be intact. Having a separate storage device is not a substitute for regular backups, it just speeds the process of getting back to a running state after the failure of a microSD card.
 
-# Inserting and Identifying the External Drive
+# Attaching and Identifying the External Drive
 The first step is to plug the hard drive into the SATA side of the USB to SATA adapter cable plug the USB side into the Raspberry Pi. Be sure to plug it into one of the blue USB3 ports. This will ensure the best performance. To make things easier, don't plug in any other storage devices at this time. Only the external drive intended for /opt/docker should be plugged in.
 
-The next step is to identify the drive. For that, use the command `sudo parted -l`. You should see output like the following:
+The next step is to identify the drive. For that, use the command `sudo fdisk -l`. You should see output like the following:
 ```
 pi@raspberrypi:~ $ sudo fdisk -l
 Disk /dev/sda: 149.05 GiB, 160041885696 bytes, 312581808 sectors
@@ -42,7 +42,7 @@ Drives may come pre-formatted with a DOS/Windows style FAT32 or NTFS partition s
 
 If everything checked out with identifying the drive in the previous step, you can now use `fdisk` interactively to destroy the DOS/Windows partition. If the word 'destroy' didn't tip you off, this is an irreversible operation. All existing data on the drive will be lost. Be sure you have the correct device inserted.
 
-Use the command `sudo fdisk -uc /dev/sda` to get started with the parted partition tool. You should see a welcome message and a `Command` prompt.
+Use the command `sudo fdisk -uc /dev/sda` to get started with the parted partition tool. You should see a welcome message and a `Command:` prompt.
 
 > The `-cu` command-line options tell fdisk to ignore MS-DOS compatibility and display units in sectors.
 
