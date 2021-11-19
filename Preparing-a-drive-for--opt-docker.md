@@ -44,7 +44,7 @@ If everything checked out with identifying the drive in the previous step, you c
 
 Use the command `sudo fdisk -uc /dev/sda` to get started with the parted partition tool. You should see a welcome message and a `Command:` prompt.
 
-> The `-cu` command-line options tell fdisk to ignore MS-DOS compatibility and display units in sectors.
+> The `-cu` command-line options tell fdisk to ignore MS-DOS compatibility and display units in sectors. It's okay, the 1990s are over and we've moved on.
 
 # Creating a Linux Partition
 If there's an existing partition, you'll need to delete that first. The `d` command takes care of that, and since there's only one partition, it's automatically chosen.
