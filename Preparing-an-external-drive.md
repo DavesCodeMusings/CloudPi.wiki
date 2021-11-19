@@ -1,13 +1,12 @@
 # Summary
-This step mounts a drive with an ext4 filesystem on /opt/docker to hold persistent data for Docker containers. You'll want to take care of this task before installing Docker and Portainer. If you haven't [installed Ansible](Installing-Ansible-and-System-Updates) yet, that's okay. These steps are all manual. When it comes to destroying disk partitions, I'm not quite brave enough to do it automatically.
+This step prepares an external storage device with one or more ext4 filesystems to hold persistent data for Docker containers and for shared files. You'll want to take care of this task before installing Docker and Portainer. If you haven't [installed Ansible](Installing-Ansible-and-System-Updates) yet, that's okay. These steps are all manual. When it comes to destroying disk partitions, I'm not quite brave enough to do it automatically.
 
 The alternative to using a separate drive is to simply leave everything on the microSD card. With capacities always increasing, it's entirely possible to get about the same amount of space from a single device. Or, you can also use a USB flash drive, but they generally don't hold up well to a high number of write operations typical with a home server running 24/7. A 2.5-inch SSD or spinning disk with a SATA to USB3 adapter is a better option for longevity.
 
 By the end of this step you will have:
 1. Repartitioned the external drive, preparing it for a Linux filesystem.
-1. Understood the idea behind partition alignment and 4MB boundaries.
-1. Created an ext4 filesystem on the external drive.
-1. Mounted the external drive using its partition UUID so the extra space is available under /opt/docker.
+1. Created one or ore ext4 filesystems on the external drive.
+1. Mounted the drives partition using the partition UUID so the extra space is available to the system.
 
 # Why Separate Storage?
 The filesystems in containerized applications are separate from the Raspberry Pi filesystem. When the container shuts down, those files are lost. For most containers, this is fine. However there are some files, like configuration data or user created documents that should not get destroyed when the container stops. These are called [persistent data](https://docs.docker.com/get-started/05_persisting_data/) and are kept intact by mapping files or directories onto the Raspberry Pi's filesystem for safekeeping.
