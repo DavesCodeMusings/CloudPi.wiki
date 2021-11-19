@@ -21,58 +21,123 @@ The first step is to plug the hard drive into the SATA side of the USB to SATA a
 
 The next step is to identify the drive. For that, use the command `sudo parted -l`. You should see output like the following:
 ```
-pi@raspberrypi:~ $ sudo parted -l
-Model: ST916031 0AS (scsi)
-Disk /dev/sda: 160GB
-Sector size (logical/physical): 512B/4096B
-Partition Table: msdos
+pi@raspberrypi:~ $ sudo fdisk -l
+Disk /dev/sda: 149.05 GiB, 160041885696 bytes, 312581808 sectors
+Disk model: MHZ2160BH G2
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+Disklabel type: dos
 ...
 ```
 
 >There will be partition information for the microSD card as well, but it has been truncated from the sample output.
 
-The important things to note are the first two lines with Model and Disk. The model name and size should match what you plugged in, otherwise something is wrong. If it's not what you expect, stop and figure out what's wrong before going any further.
+The important things to note are the first two lines. The size and model name should match what you plugged in, otherwise something is wrong. If it's not what you expect, stop and figure out what's wrong before going any further.
 
-If everything is as expected, make note of the device node name on line two: `/dev/sda` This should be /dev/sda, because there are no other USB storage devices plugged into the Pi (the microSD appears as /dev/mmcblk0). If /dev/sda is not shown, stop and figure out what's wrong before going any further.
+If everything is as expected, make note of the device node name: `/dev/sda` This should be /dev/sda, because there are no other USB storage devices plugged into the Pi (the microSD appears as /dev/mmcblk0). If /dev/sda is not shown, stop and figure out what's wrong before going any further.
 
 # Destroying the Existing FAT Partition
 Drives may come pre-formatted with a DOS/Windows style FAT32 or NTFS partition scheme and filesystem. A FAT32 filesystem has no concept of file permissions and NTFS is not native to Linux, so it's not suitable for use as /opt/docker. The drive needs to be re-formatted with a more Linux-friendly setup. 
 
-If everything checked out with identifying the drive in the previous step, you can now use `parted` interactively to destroy the DOS/Windows partition. If the word 'destroy' didn't tip you off, this is an irreversible operation. All existing data on the drive will be lost. Be sure you have the correct device inserted.
+If everything checked out with identifying the drive in the previous step, you can now use `fdisk` interactively to destroy the DOS/Windows partition. If the word 'destroy' didn't tip you off, this is an irreversible operation. All existing data on the drive will be lost. Be sure you have the correct device inserted.
 
-Use the command `sudo parted /dev/sda` to get started with the parted partition tool. You should see a welcome message and a prompt like the one below.
-```
-pi@raspberrypi:~ $ sudo parted /dev/sda
-GNU Parted 3.2
-Using /dev/sda
-Welcome to GNU Parted! Type 'help' to view a list of commands.
-(parted)
-```
+Use the command `sudo fdisk -uc /dev/sda` to get started with the parted partition tool. You should see a welcome message and a `Command` prompt.
 
-Use the parted command `unit MB` followed by `print free` to show free space statistics for the drive. This provides one more chance to ensure it's the correct drive. The size of partition number 1 should match the capacity of the external drive you plugged in. The filesystem should be listed as FAT32 or exFAT. If not, stop and figure out what's wrong before going any further.
-
-If everything checks out, the parted command `rm 1` will delete the partition. It will execute the operation right away. Any data will be lost. Use the `print free` command and you should see one big empty flash drive.
+> The `-cu` command-line options tell fdisk to ignore MS-DOS compatibility and display units in sectors.
 
 # Creating a Linux Partition
-While still in parted, use the command `mkpart primary ext4 4MiB -1s` to reserve all of the now empty flash drive space for a Linux partition. Use `print free` again to verify this. The last few lines should look like the example below.
+If there's an existing partition, you'll need to delete that first. The `d` command takes care of that, and since there's only one partition, it's automatically chosen.
+
 ```
-Number  Start   End       Size      Type     File system  Flags
-        0.03MB  4.19MB    4.16MB             Free Space
- 1      4.19MB  160042MB  160038MB  primary  ext4
+Command (m for help): d
+Selected partition 1
+Partition 1 has been deleted.
 ```
 
-> You can create up to four partitions under an MSDOS partition scheme and even more under GPT partitions. If you have a high capacity drive, you may want to create multiple partitions -- perhaps one for /opt/docker and another to store movies and music.
+You can verify it's gone by using the `p` command to print the partition table. Now you can create a new partition using the `n` command. The following example shows how you can allocate the entire disk to a single partition, simply by accepting default values for the questions.
 
-If everything looks good, leave parted with the `quit` command.
+```
+Command (m for help): n
+Partition type
+   p   primary (0 primary, 0 extended, 4 free)
+   e   extended (container for logical partitions)
+Select (default p): p
+Partition number (1-4, default 1):
+First sector (2048-312581807, default 2048):
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-312581807, default 312581807):
 
-> ## A Note About Partition Alignment
-> Notice the parted command `mkpart primary ext4 4MiB -1s` and specifically the inclusion of 4MiB. This exists to ensure a 4MB partition alignment and is more important for solid-state drives than spinning drives. Search the web for [Linux partition alignment](https://duckduckgo.com/?q=Linux+partition+alignment) and you will find many discussions on the proper starting position for solid-state drives. Some recommend starting on a 1 Megabyte boundary while others suggest a 4 Megabyte boundary.
->
-> It should be noted, the 4MB alignment proponents suggest this as a way to deal with "cheap" solid-state drives, implying it may not be strictly necessary for all flash drives or SSDs. In addition, some of these discussions stem from the early days of solid-state storage and are over ten years old.
->
-> I don't know if the argument for 4MB partition alignment is still valid, but the alternative would be a 1MB alignment. With only 3MB lost by choosing a 4MB alignment, it would seem the choice of 4MB does no real harm and could potentially do good things for drive performance and longevity. It's also interesting to note the Raspberry Pi OS microSD card partitions fall on 4MB partition boundaries. So perhaps there is still some need for it, even now.
->
+Created a new partition 1 of type 'Linux' and of size 149 GiB.
+```
 
+You can also create a more complex partition scheme, setting aside a fixed amount of space for various filesystems. Here's an example:
+
+```
+Command (m for help): n
+Partition type
+   p   primary (0 primary, 0 extended, 4 free)
+   e   extended (container for logical partitions)
+Select (default p): p
+Partition number (1-4, default 1):
+First sector (2048-312581807, default 2048):
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-312581807, default 312581807): +10G
+
+Created a new partition 1 of type 'Linux' and of size 10 GiB.
+
+Command (m for help): n
+Partition type
+   p   primary (1 primary, 0 extended, 3 free)
+   e   extended (container for logical partitions)
+Select (default p): p
+Partition number (2-4, default 2):
+First sector (20973568-312581807, default 20973568):
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (20973568-312581807, default 312581807): +20G
+
+Created a new partition 2 of type 'Linux' and of size 20 GiB.
+
+Command (m for help): n
+Partition type
+   p   primary (2 primary, 0 extended, 2 free)
+   e   extended (container for logical partitions)
+Select (default p): p
+Partition number (3,4, default 3):
+First sector (62916608-312581807, default 62916608):
+Last sector, +/-sectors or +/-size{K,M,G,T,P} (62916608-312581807, default 312581807):
+
+Created a new partition 3 of type 'Linux' and of size 119 GiB.
+```
+
+The example above shows three partitions on my 160G drive. My plan is to use the first, 10G partition for `/opt/docker` to store configuration files and other persistent data for Docker containers using [bind mounts](https://docs.docker.com/storage/bind-mounts/). The second, 20G partition is where I plan to mount the `/var/lib/docker` filesystem. This is the area where Docker stores images, containers, and volumes. The third partition with the rest of the space is where I will store all the rest of the files.
+
+As it is now, the partition table has not been written to the disk yet. You can still quit fdisk without losing data. Before making the changes permanent, give the partition table one final check using the `p` command to print it. Below is what my three partition scheme looks like. Yours will look different depending on the disk size and how you chose to divide the space.
+
+```
+Command (m for help): p
+Disk /dev/sda: 149.05 GiB, 160041885696 bytes, 312581808 sectors
+Disk model: MHZ2160BH G2
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+Disklabel type: dos
+Disk identifier: 0x7d881d1a
+
+Device     Boot    Start       End   Sectors  Size Id Type
+/dev/sda1           2048  20973567  20971520   10G 83 Linux
+/dev/sda2       20973568  62916607  41943040   20G 83 Linux
+/dev/sda3       62916608 312581807 249665200  119G 83 Linux
+```
+
+If everything looks good, use the `w` command to commit the changes to disk.
+
+```
+Command (m for help): w
+The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+```
+
+Now that the disk partitions are set up, it's time to create the filesystems.
+ 
 # Creating an ext4 Filesystem
 After creating the proper partition scheme, creating a filesystem is simple. I'm using the ext4 filesystem. You may have noticed it is the same one used by the Raspberry Pi OS root partition.
 
