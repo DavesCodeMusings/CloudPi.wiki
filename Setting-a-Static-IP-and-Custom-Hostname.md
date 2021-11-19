@@ -36,7 +36,7 @@ If you like the default hostname and don't care about the domain name, just use 
 Once you have a host and domain name in mind, it needs be recorded in two files: /etc/hostname and /etc/hosts.
 
 Here are the steps:
-1. Open /etc/hostname with your favorite text editor and replace 'raspberrypi' with the name you've chosen (e.g. buster.home)
+1. Open /etc/hostname with your favorite text editor (don't forget sudo) and replace 'raspberrypi' with the name you've chosen (e.g. bullseye.home)
 1. Save and exit.
 1. Use the command `ifconfig eth0` to display the IP address of the Pi.
 1. Open /etc/hosts with a text editor.
