@@ -70,7 +70,7 @@ Last sector, +/-sectors or +/-size{K,M,G,T,P} (2048-312581807, default 312581807
 Created a new partition 1 of type 'Linux' and of size 149 GiB.
 ```
 
-You can also create a more complex partition scheme, setting aside a fixed amount of space for various filesystems. Here's an example:
+You can also create a more complex partition scheme, setting aside a fixed amount of space for various filesystems. Here's an example of that:
 
 ```
 Command (m for help): n
@@ -107,7 +107,7 @@ Last sector, +/-sectors or +/-size{K,M,G,T,P} (62916608-312581807, default 31258
 Created a new partition 3 of type 'Linux' and of size 119 GiB.
 ```
 
-The example above shows three partitions on my 160G drive. My plan is to use the first, 10G partition for `/opt/docker` to store configuration files and other persistent data for Docker containers using [bind mounts](https://docs.docker.com/storage/bind-mounts/). The second, 20G partition is where I plan to mount the `/var/lib/docker` filesystem. This is the area where Docker stores images, containers, and volumes. The third partition with the rest of the space is where I will store all the rest of the files.
+>The example above shows three partitions on my 160G drive. My plan is to use the first, 10G partition for `/opt/docker` to store configuration files and other persistent data for Docker containers using [bind mounts](https://docs.docker.com/storage/bind-mounts/). The second, 20G partition is where I plan to mount the `/var/lib/docker` filesystem. This is the area where Docker stores container images, running containers, and volumes. The third partition, with the rest of the space, will get mounted on /srv. This is where I will create sub-directories to store miscellaneous documents, media files, and everything else I want to make available over my home network.
 
 As it is now, the partition table has not been written to the disk yet. You can still quit fdisk without losing data. Before making the changes permanent, give the partition table one final check using the `p` command to print it. Below is what my three partition scheme looks like. Yours will look different depending on the disk size and how you chose to divide the space.
 
@@ -143,10 +143,12 @@ After creating the proper partition scheme, creating a filesystem is simple. I'm
 
 The command is simply `sudo mkfs.ext4 /dev/sda1` to create it. Depending on the size of the drive it can take a little while to finish.
 
-When it's done, run a filesystem check on it with the command `fsck /dev/sda1` and look for /dev/sda1: clean in the output.
+When it's done, run a filesystem check on it with the command `sudo fsck /dev/sda1` and look for /dev/sda1: clean in the output.
+
+Repeat the process for all of the partitions you've created.
 
 # Editing /etc/fstab
-To ensure the new filesystem gets mounted on the directory /opt/docker every time the system starts up, it needs to be put into /etc/fstab. looking at /etc/fstab on the Raspberry Pi, you;ll notice there is no mention of /dev/sda or /dev/mccblk0. Instead everything is referred to by PARTUUID, or partition universally unique identifier.
+To ensure the new filesystem gets mounted on the directory /opt/docker every time the system starts up, it needs to be put into /etc/fstab. looking at /etc/fstab on the Raspberry Pi, you'll notice there is no mention of /dev/sda or /dev/mccblk0. Instead everything is referred to by PARTUUID, or partition universally unique identifier.
 
 Finding the PARTUUID for a device is as easy as running the command `lsblk -dno PARTUUID /dev/sda1`
 > Yes, there is a fair amount of sarcasm in that statement. I had to search high and low to find that command, eventually discovering it on an ArchLinux discussion forum. So kudos to that project for sharing the knowledge.
@@ -156,13 +158,36 @@ Once the PARTUUID is known, creating a new entry is a matter of using the existi
 PARTUUID=1234abcd-01 /opt/docker      ext4    defaults,noatime  0       2
 ```
 
-# Mounting the new Filesystem on /opt/docker
-The hard part is over. Now all that remains is to create the /opt/docker directory with `sudo mkdir /opt/docker` and use the command `sudo mount /opt/docker` to attach the filesystem.
+Again, you'll want to repeat for all of the partitions you've created. Following the example with three partitions, it'll look more like this:
 
-Check to make sure everything went as planned by first issuing the command `df -h`. You should see a line similar to the one below. Take note of the size. It should be slightly less than the advertised capacity of the external drive. For example, my 160G drive appears as 147G with 144G available.
 ```
-/dev/sda1       147G   61M  144G   1% /opt/docker
+PARTUUID=1234abcd-01 /opt/docker      ext4    defaults,noatime  0       2
+PARTUUID=1234abcd-02 /var/lib/docker  ext4    defaults,noatime  0       2
+PARTUUID=1234abcd-01 /srv             ext4    defaults,noatime  0       2
+```
+
+# Mounting the new Filesystems
+The hard part is over. Now all that remains is to create the filesystems on their respective directories. Some of these directories do not exist yet, so you may have to create them first. Here's and example using the three partition scheme from the previous examples:
+
+```
+sudo mkdir /opt/docker
+sudo mount /opt/docker
+sudo mkdir /var/lib/docker
+sudo mount /var/lib/docker
+sudo mount /srv
+```
+
+>The `/srv` already exists, so it does not need a `mkdir`.
+
+Check to make sure everything went as planned by first issuing the command `df -t ext4`. You should see optput similar to the one below. The sizes will vary depending on the capacity of your device.
+
+```
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G  2.0G   26G   8% /
+/dev/sda1       9.8G   24K  9.3G   1% /opt/docker
+/dev/sda2        20G   24K   19G   1% /var/lib/docker
+/dev/sda3       117G   24K  111G   1% /srv
 ```
 
 # Next Steps
-Now that there's plenty of available space for Nextcloud and the persistent data of any future containers you might want to run, you can move on to the section for [installing Docker and Portainer](Installing-Docker-and-Portainer).
+Now that there's plenty of available space for Docker persistent data of any future containers you might want to run, you can move on to the section for [installing Docker and Portainer](Installing-Docker-and-Portainer).
