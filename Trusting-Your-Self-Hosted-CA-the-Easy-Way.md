@@ -29,6 +29,9 @@ intermediate.crt
 root.crt
 ```
 
+## Web Page Mark-Up
+Save the following as index.html
+
 ```
 <!DOCTYPE html>
 
