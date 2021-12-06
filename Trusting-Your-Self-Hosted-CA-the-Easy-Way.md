@@ -19,6 +19,8 @@ Here's the process:
 
 That's it.
 
+>Obviously, you'll need to customize the hostname and domain for your setup, unless you really did name it _mypi.home_.
+
 When you're done, your _/certs_ directory should look like this:
 
 ```
