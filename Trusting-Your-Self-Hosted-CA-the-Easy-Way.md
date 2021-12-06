@@ -17,9 +17,10 @@ Here's the process:
 5. Save the QR images as _root-url.gif_ and _intermediate-url.gif_ respectively.
 6. Copy the HTML below into _index.html_
 
-That's it.
-
 >Obviously, you'll need to customize the hostname and domain for your setup, unless you really did name it _mypi.home_.
+
+
+And, that's it!
 
 When you're done, your _/certs_ directory should look like this:
 
