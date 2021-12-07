@@ -1,4 +1,4 @@
-# Summary
+## Summary
 This article covers the steps for using a second Raspberry Pi to host a few network services and a storage device for backups.
 
 ## Why a Second Pi?
