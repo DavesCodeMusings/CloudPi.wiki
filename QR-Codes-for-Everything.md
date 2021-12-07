@@ -30,7 +30,7 @@ Copy and save as index.html
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="barcode.js"></script>
-  <!-- https://zingl.github.io/ -->
+  <!-- barcode.js by Alois Zingl https://zingl.github.io/ -->
   <script>
     function generateQR() {
       var text = unescape(encodeURIComponent(form.text.value));
