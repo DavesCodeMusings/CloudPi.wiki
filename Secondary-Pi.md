@@ -12,7 +12,7 @@ The instructions here assume you've already built a system on a Pi 4. The second
 
 1. [Install Hardware and OS](https://davescodemusings.github.io/CloudPi/install-hardware-os.html)
 2. [Install Ansible](https://davescodemusings.github.io/CloudPi/install-ansible-and-system-updates.html)
-3. [Configure Static Network Parameters](https://davescodemusings.github.io/CloudPi/configure-static-ip.md)
+3. [Configure Static Network Parameters](https://davescodemusings.github.io/CloudPi/configure-static-network-params.html)
 
 ## Configure Certificates
 
