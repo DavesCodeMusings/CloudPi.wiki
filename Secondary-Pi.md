@@ -16,6 +16,8 @@ The instructions here assume you've already built a system on a Pi 4. The second
 
 ## Configure Certificates
 
+TODO: copy home_CA.crt and home.crt. Issue host certificate.
+
 ## Install Cockpit
 
 ## Configure a Volume for Backups
