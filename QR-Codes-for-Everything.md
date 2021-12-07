@@ -17,6 +17,11 @@ Here's how you set it up:
 
 Now visit the web page on your Pi and start labeling everything.
 
+![QR code for Dog](https://raw.githubusercontent.com/wiki/DavesCodeMusings/CloudPi/images/dog.gif)
+&nbsp;&nbsp;
+![QR code for Cat](https://raw.githubusercontent.com/wiki/DavesCodeMusings/CloudPi/images/cat.gif)
+&nbsp;&nbsp;
+![QR code for Baby](https://raw.githubusercontent.com/wiki/DavesCodeMusings/CloudPi/images/baby.gif)
 
 ## HTML Page Markup
 Copy and save as index.html
