@@ -13,7 +13,10 @@ The instructions here assume you've already built a system on a Pi 4. The second
 1. [Install Hardware and OS](https://davescodemusings.github.io/CloudPi/install-hardware-os.html)
 2. [Install Ansible](https://davescodemusings.github.io/CloudPi/install-ansible-and-system-updates.html)
 3. [Configure Static Network Parameters](https://davescodemusings.github.io/CloudPi/configure-static-ip.md)
-4. [Install Cockpit](https://davescodemusings.github.io/CloudPi/install-cockpit.html)
+
+## Configure Certificates
+
+## Install Cockpit
 
 ## Configure a Volume for Backups
 
@@ -21,10 +24,11 @@ First, [Provision Stroage](https://davescodemusings.github.io/CloudPi/provision-
 
 TODO
 
-## Install Secondary DNS
+## Configure Secondary DNS
 
 TODO
 
-## Install LDAP Replica
+## Configure LDAP Replica
 
 TODO
+
