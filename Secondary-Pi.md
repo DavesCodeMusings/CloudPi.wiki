@@ -1,7 +1,7 @@
 # Summary
 This article covers the steps for using a second Raspberry Pi to host a few network services and a storage device for backups.
 
-## Why a second pi?
+## Why a Second Pi?
 The more you rely on your home server, the more you'll find that it's good to have another copy of the data on it in case disaster strikes. It's also good to have a second set of network services like DNS and LDAP.
 
 ## Repurposing Old Hardware
