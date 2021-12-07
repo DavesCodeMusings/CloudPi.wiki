@@ -4,7 +4,7 @@ This article demonstrates how you can make adding certificates easy for your use
 ## Why?
 Unless you have only one or two devices on your home network and everyone is comfortable adding certificates to the devices' root stores, you're going to be spending a bit of time getting things set up for trusting the certificates you issue from your self-hosted certificate authority (CA). With this web-based setup, you can simply tell people to go to http://mypi.home/certs and they can probably figure it out from there.
 
-## How it Works
+## How It Works
 The HTML shown at the end of this article presents a page with links to certificates and instructions. It also has QR codes for easy access on mobile devices. Users simply follow the link to download the certificates and install them according to the instructions provided.
 
 You need to set up a few things first, though.
