@@ -16,7 +16,7 @@ The instructions here assume you've already built a system on a Pi 4. The second
 
 ## Configure Certificates
 
-Install and trust new CA or copy the root and intermediate key pairs from the primary host???
+TODO: Install and trust new CA or copy the root and intermediate key pairs from the primary host???
 
 The following example shows how to copy the root and intermediate certificates from the primary host (neuromancer) to the secondary host (wintermute).
 ```
