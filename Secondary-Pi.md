@@ -34,13 +34,18 @@ https://davescodemusings.github.io/CloudPi/install-cockpit.html
 
 ## Configure a Volume for Backups
 
-First, [Provision Stroage](https://davescodemusings.github.io/CloudPi/provision-storage.html) Then recreate logical drives for a backup volume.
+First, [Provision Stroage](https://davescodemusings.github.io/CloudPi/provision-storage.html)
+
+Then, use cockpit to remove existing logical drives and configure for a single backup volume.
 
 TODO
 
 ## Configure Secondary DNS
 
 TODO
+
+Reference:
+https://davescodemusings.github.io/CloudPi/install-dns.html
 
 ## Configure LDAP Replica
 
