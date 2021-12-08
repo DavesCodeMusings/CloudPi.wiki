@@ -48,5 +48,9 @@ https://davescodemusings.github.io/CloudPi/install-dns.html
 
 ## Configure LDAP Replica
 
-TODO
+TODO: Replication or one time manual export/import?
+
+Reference:
+https://davescodemusings.github.io/CloudPi/install-ldap.html
+
 
