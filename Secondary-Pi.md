@@ -16,9 +16,21 @@ The instructions here assume you've already built a system on a Pi 4. The second
 
 ## Configure Certificates
 
-TODO: copy home_CA.crt and home.crt. Issue host certificate.
+Install and trust new CA or copy the root and intermediate key pairs from the primary host???
+
+The following example shows how to copy the root and intermediate certificates from the primary host (neuromancer) to the secondary host (wintermute).
+```
+pi@wintermute:/etc/ssl/certs $ sudo scp pi@neuromancer.home:/etc/ssl/certs/home_CA.crt .
+pi@wintermute:/etc/ssl/certs $ sudo scp pi@neuromancer.home:/etc/ssl/certs/home.crt .
+```
+
+TODO: Copying private keys. How? cat and copy paste in terminal???
+
+Issue a host cert for secondary host on secondary host.
 
 ## Install Cockpit
+Reference:
+https://davescodemusings.github.io/CloudPi/install-cockpit.html
 
 ## Configure a Volume for Backups
 
