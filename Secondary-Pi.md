@@ -41,8 +41,7 @@ Then, use cockpit to remove existing logical drives and configure for a single b
 TODO
 
 ## Configure Secondary DNS
-
-TODO
+TODO: zone replication or manual sync?
 
 Reference:
 https://davescodemusings.github.io/CloudPi/install-dns.html
