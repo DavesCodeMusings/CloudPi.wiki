@@ -1,6 +1,11 @@
 ## Summary ##
 This article lists some ways to backup data on your CloudPi. You should always verify your backups. Do not rely on information in here.
 
+## Understanding the Backup Procedures
+TODO: Reference, Applied.
+
+TODO: notes on setup: primary-pi, backup-pi. ssh-keys.
+
 ## Nextcloud
 
 ### Reference Procedure
@@ -41,3 +46,18 @@ sudo rsync -avz /opt/docker/homeassistant root@backup-pi:/media/backup/primary-p
 docker start homeassistant
 ```
 
+## NodeRED
+
+### Reference Procedure
+There are plenty of sites with instructions for manual export and import of flows from the NodeRED application interface, but I found no official information about automated backups at the file-system level. I decided to apply the stop container, copy data, start container method. There does not appear to be a database, only some .json files.
+
+### Applied Procedure
+1. Stop NodeRED container.
+2. Backup the data in /opt/docker/nodered
+3. Start the NodeRED container.
+
+```
+docker stop nodered
+sudo rsync -avz /opt/docker/nodered root@backup-pi:/media/backup/primary-pi/opt/docker
+docker start nodered
+```
