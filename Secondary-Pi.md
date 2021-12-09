@@ -16,29 +16,22 @@ The instructions here assume you've already built a system on a Pi 4. The second
 
 ## Configure Certificates
 
-TODO: Install and trust new CA or copy the root and intermediate key pairs from the primary host???
-
-The following example shows how to copy the root and intermediate certificates from the primary host (neuromancer) to the secondary host (wintermute).
-```
-pi@wintermute:/etc/ssl/certs $ sudo scp pi@neuromancer.home:/etc/ssl/certs/home_CA.crt .
-pi@wintermute:/etc/ssl/certs $ sudo scp pi@neuromancer.home:/etc/ssl/certs/home.crt .
-```
-
-TODO: Copying private keys. How? cat and copy paste in terminal???
-
-Issue a host cert for secondary host on secondary host.
+1. Set up a new CA
+2. Trust new certs.
+3. Issue a host cert on secondary host.
 
 ## Install Cockpit
+Mostly used to manage LVM.
+
 Reference:
 https://davescodemusings.github.io/CloudPi/install-cockpit.html
 
 ## Configure a Volume for Backups
-
 First, [Provision Stroage](https://davescodemusings.github.io/CloudPi/provision-storage.html)
 
 Then, use cockpit to remove existing logical drives and configure for a single backup volume.
 
-TODO
+TODO: rsync cron job or backup software suite? Which one?
 
 ## Configure Secondary DNS
 TODO: zone replication or manual sync?
