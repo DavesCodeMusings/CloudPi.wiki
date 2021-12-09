@@ -102,3 +102,12 @@ docker stop samba
 sudo rsync -avz /srv/shared root@backup-pi:/media/backup/primary-pi/srv
 docker start samba
 ```
+
+## Gitea
+TODO: Stop, rsync, start
+
+## Nginx
+TODO: mostly read-only. just rsync it
+
+## ESPHome
+TODO: Stop, rsync, start? Does it persist anything???
