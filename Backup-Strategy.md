@@ -51,7 +51,7 @@ docker start homeassistant
 ## Mosquitto
 
 ### Reference Procedure
-None
+I found no information for backing up Eclipse Mosquitto. I'm not really surprised. Mosquitto is an MQTT message broker. Data is mostly passing through and not sticking around. The exception is persistent data in the container's /mosquitto/data directory. And there is the configuration file and password file in /mosquitto/config. Both of these are bind mounted to directories in /opt/docker/mosquitto. Baking up the contents of this directory should be sufficient.
 
 ## Applied Procedure
 1. Stop container.
