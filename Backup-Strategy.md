@@ -12,17 +12,30 @@ TODO: notes on setup: primary-pi, backup-pi. ssh-keys.
 
 ## Nextcloud
 
+Nextcloud holds copies of files on my laptop that I don't want to lose of that I want to make available across all my devices. My primary concern is to have copies of those files. And those are stored in /srv/cloud. Nextcloud also keeps a database with metadata and configuration information. There is also configuration information stored in files. This is of secondary importance to me.
+
+If something happens Nextcloud to the primary Pi and Nextcloud and all its data go missing, my recovery procedure would probably look like this:
+1. Redeploy the Nextcloud container using the file-sharing.yml file.
+2. Reconfigure Nextcloud using the web interface.
+3. Re-sync the files from my laptop.
+
+Because I'm using LDAP user accounts for authentication, the information in the Nextcloud is not that critical to me. But, the Nextclound documentation  does give instructions on how to save and restore the database contents, so I will build that into the process... just in case.
+
 ### Reference Procedure
-The documentation on Nextcloud's web site gives a procedure for backing up data. It's at:
+The official documentation on Nextcloud backup is at:
 
 https://docs.nextcloud.com/server/20/admin_manual/maintenance/backup.html
 
 ### Applied Procedure
-1. Put Nextcloud in maintenance mode.
-2. Dump the contents of the SQLite database to a flat file.
-3. Backup the apps, configuration, and themes in /opt/docker/nextcloud
-4. Backup the database and user data in /srv/cloud
+Condensing the procedure outlined in the official documentation, I've got five basic steps. Putting in the correct paths for my Pi's setup, it looks like this:
+
+1. Put Nextcloud in maintenance mode, using the Nextcloud command-line tool, occ.
+2. Dump the contents of the SQLite3 database to a flat file.
+3. Make a copy of the apps, configuration, and themes in /opt/docker/nextcloud
+4. Make a copy of the database and user files stored in /srv/cloud
 5. Take Nextcloud out of maintenance mode.
+
+Here's what the commands look like for those steps:
 
 ```
 docker exec -u www-data nextcloud php occ maintenance:mode --on
@@ -31,6 +44,8 @@ sudo rsync -avz /opt/docker/nextcloud root@backup-pi:/media/backup/primary-pi/op
 sudo rsync -avz /srv/cloud root@backup-pi:/media/backup/primary-pi/srv
 docker exec -u www-data nextcloud php occ maintenance:mode --off 
 ```
+
+>The command `sqlite3 owncloud.db .dump >owncloud.db_`date -I`.dump` creates a file with a date code in it. Each day the command is run, it creates a new file. This can be a nuisance after a while without proper pruning. So in my case, I'm simply running `sqlite3 owncloud.db .dump >owncloud.db.dump` and overwriting the backup file each time.
 
 ## Home Assistant
 
