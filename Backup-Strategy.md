@@ -1,5 +1,7 @@
 ## Summary ##
-This article lists some ways to backup data on your CloudPi. You should always verify your backups. Do not rely on information in here.
+This article lists some ways to backup data on your CloudPi. You should always verify your backups.
+
+** Do not rely on information in here. This is a work in progress. Nothing has been tested. **
 
 ## Understanding the Backup Procedures
 TODO: Reference, Applied.
@@ -44,6 +46,22 @@ docker stop homeassistant
 sqlite3 /opt/docker/homeassistant/home-assistant_v2.db .dump >/opt/docker/homeassistant/home-assistant_v2.db.dump
 sudo rsync -avz /opt/docker/homeassistant root@backup-pi:/media/backup/primary-pi/opt/docker
 docker start homeassistant
+```
+
+## Mosquitto
+
+### Reference Procedure
+None
+
+## Applied Procedure
+1. Stop container.
+2. Backup the config and data in /opt/docker/mosquitto
+3. Start the container.  
+
+```
+docker stop mosquitto
+sudo rsync -avz /opt/docker/mosquitto root@backup-pi:/media/backup/primary-pi/opt/docker
+docker start mosquitto
 ```
 
 ## NodeRED
