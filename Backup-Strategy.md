@@ -94,3 +94,11 @@ rsync /srv/public, /srv/media
 Stop container
 rsync /srv/shared
 Start container
+
+```
+sudo rsync -avz /srv/media root@backup-pi:/media/backup/primary-pi/srv
+sudo rsync -avz /srv/public root@backup-pi:/media/backup/primary-pi/srv
+docker stop samba
+sudo rsync -avz /srv/shared root@backup-pi:/media/backup/primary-pi/srv
+docker start samba
+```
