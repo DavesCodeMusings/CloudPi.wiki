@@ -27,7 +27,7 @@ The official documentation on Nextcloud backup is at:
 https://docs.nextcloud.com/server/20/admin_manual/maintenance/backup.html
 
 ### Applied Procedure
-Condensing the procedure outlined in the official documentation, I've got five basic steps. Putting in the correct paths for my Pi's setup, it looks like this:
+Condensing the step outlined in the official documentation, I've got five basic tasks. Sustituting in the correct paths for my Pi's setup, it looks like this:
 
 1. Put Nextcloud in maintenance mode, using the Nextcloud command-line tool, occ.
 2. Dump the contents of the SQLite3 database to a flat file.
