@@ -1,7 +1,7 @@
 ## Summary ##
 This article lists some ways to backup data on your CloudPi. You should always verify your backups.
 
-** Do not rely on information in here. This is a work in progress. Nothing has been tested. **
+**Do not rely on information in here. This is a work in progress. Nothing has been tested.**
 
 ## Understanding the Backup Procedures
 TODO: Reference, Applied.
