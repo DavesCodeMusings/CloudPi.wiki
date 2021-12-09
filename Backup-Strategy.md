@@ -83,3 +83,14 @@ docker stop nodered
 sudo rsync -avz /opt/docker/nodered root@backup-pi:/media/backup/primary-pi/opt/docker
 docker start nodered
 ```
+
+## Samba
+
+### Reference Procedure
+TODO: media and public shares are read-only and don't need container to be stopped. shared is read-write and could need stopping
+
+### Applied Procedure
+rsync /srv/public, /srv/media
+Stop container
+rsync /srv/shared
+Start container
