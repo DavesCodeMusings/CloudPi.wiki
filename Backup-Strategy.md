@@ -39,13 +39,13 @@ Here's what the commands look like for those steps:
 
 ```
 docker exec -u www-data nextcloud php occ maintenance:mode --on
-sqlite3 /srv/cloud/owncloud.db .dump >/srv/cloud/owncloud.db_`date -I`.dump
+sqlite3 /srv/cloud/owncloud.db .dump >/srv/cloud/owncloud.db_\`date -I\`.dump
 sudo rsync -avz /opt/docker/nextcloud root@backup-pi:/media/backup/primary-pi/opt/docker
 sudo rsync -avz /srv/cloud root@backup-pi:/media/backup/primary-pi/srv
 docker exec -u www-data nextcloud php occ maintenance:mode --off 
 ```
 
->The command `sqlite3 owncloud.db .dump >owncloud.db_`date -I`.dump` creates a file with a date code in it. Each day the command is run, it creates a new file. This can be a nuisance after a while without proper pruning. So in my case, I'm simply running `sqlite3 owncloud.db .dump >owncloud.db.dump` and overwriting the backup file each time.
+>The _date -I_ part of the sqlite dump creates a file with a date code in its name. Each day the command is run, it creates a new file. This can be a nuisance after a while without proper pruning. So in my case, I'm simply running `sqlite3 owncloud.db .dump >owncloud.db.dump` and overwriting the backup file each time.
 
 ## Home Assistant
 
