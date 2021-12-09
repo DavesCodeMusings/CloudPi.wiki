@@ -1,5 +1,7 @@
 ## Summary ##
-This article lists some ways I'm planning to backup the data on my CloudPi. My idea is to use an older Pi as a secondary device. Rather than running Docker apps and everything else, this secondary Pi will just keep copies of the data I don't want to lose.
+This article lists some ways I'm planning to backup the data on my CloudPi. You can use this information as you see fit. If you want to do something different, that's okay. It's your data, you're responsible for it.
+
+My idea for backing up data is to use an older Pi as a secondary device. Rather than running Docker apps and everything else, this secondary Pi will just keep copies of the files I don't want to lose.
 
 **Do not rely on information in here. This is a work in progress. Nothing has been tested.**
 
