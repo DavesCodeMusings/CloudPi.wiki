@@ -1,14 +1,35 @@
 ## Summary ##
-This article lists some ways I'm planning to backup the data on my CloudPi. You can use this information as you see fit. If you want to do something different, that's okay. It's your data, you're responsible for it.
-
-My idea for backing up data is to use an older Pi as a secondary device. Rather than running Docker apps and everything else, this secondary Pi will just keep copies of the files I don't want to lose.
+This article lists some ways I'm planning to backup the data on my CloudPi. You can use this information as you see fit. If you want to do something different, that's okay. It's your data and you're responsible for it. Do what's best for you.
 
 **Do not rely on information in here. This is a work in progress. Nothing has been tested.**
 
-## Understanding the Backup Procedures
-TODO: Reference, Applied.
+My idea for backing up data is to use an older Pi as a secondary device. This is not a high-availability configuration. Rather than running Docker apps and everything else, this secondary Pi will just keep copies of the files I don't want to lose on another external hard drive.
 
-TODO: notes on setup: primary-pi, backup-pi. ssh-keys.
+## Understanding the Backup Procedures
+For my backup strategy, I'm using the sqlite3 command-line tool to dump any SQLite databases to flat files. I'm then using rsync to make copies of files. I'm using Ansible to take care of running the commands.
+
+This approach has good points and bad points.
+
+### The Good
+* The sqlite and rsync tools are already installed.
+* Ansible playbooks make it easy for me to configure and run.
+* The backup device does not need to be very powerful.
+
+### The Bad
+* The files on the secondary get overwritten each time the backup is run. If a file got corrupted last week, there's no way for me to recover.
+* To ensure files are not changing as backup is running, the applications need to be stopped.
+* If something is mis-configured or the backup job doesn't run, I won't get notified, so I need to check it periodically.
+
+## Configuring a Second Pi
+TODO
+
+## Planning the Individual Application Backups
+Each application has a certain amount of uniqueness, so there's no single backup strategy to fit them all. But, there are some common steps.
+
+1. If the application makes frequent updates to files, it should be stopped first.
+2. If there is a SQL database, it should be dumped to a flat file.
+3. Any configuration and user data should be copied to the backup device.
+4. The application can be started again.
 
 ## Nextcloud
 Nextcloud holds copies of files on my laptop that I don't want to lose of that I want to make available across all my devices. My primary concern is to have copies of those files. And those are stored in /srv/cloud. Nextcloud also keeps a database with metadata and configuration information. There is also configuration information stored in files. This is of secondary importance to me.
