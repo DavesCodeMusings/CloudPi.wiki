@@ -155,11 +155,17 @@ sudo rsync -avz /srv/shared root@backup-pi:/media/backup/primary-pi/srv
 docker start samba
 ```
 
+Here is a playbook to do it:
+
+[backup/samba.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/backup/samba.yml)
+
 ## Gitea
 TODO: Stop, rsync, start
 
 ## Nginx
 TODO: mostly read-only. just rsync it
+
+[backup/nginx.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/backup/nginx.yml)
 
 ## ESPHome
 ESPHome keeps copies of the YAML configuration files used to generate firmware in its /config directory. That seems to be the only persistent data.
