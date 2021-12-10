@@ -11,7 +11,6 @@ TODO: Reference, Applied.
 TODO: notes on setup: primary-pi, backup-pi. ssh-keys.
 
 ## Nextcloud
-
 Nextcloud holds copies of files on my laptop that I don't want to lose of that I want to make available across all my devices. My primary concern is to have copies of those files. And those are stored in /srv/cloud. Nextcloud also keeps a database with metadata and configuration information. There is also configuration information stored in files. This is of secondary importance to me.
 
 If something happens Nextcloud to the primary Pi and Nextcloud and all its data go missing, my recovery procedure would probably look like this:
@@ -118,10 +117,10 @@ docker start nodered
 TODO: media and public shares are read-only and don't need container to be stopped. shared is read-write and could need stopping
 
 ### Applied Procedure
-rsync /srv/public, /srv/media
-Stop container
-rsync /srv/shared
-Start container
+1. rsync /srv/public, /srv/media
+2. Stop container
+3. rsync /srv/shared
+4. Start container
 
 ```
 sudo rsync -avz /srv/media root@backup-pi:/media/backup/primary-pi/srv
@@ -138,4 +137,22 @@ TODO: Stop, rsync, start
 TODO: mostly read-only. just rsync it
 
 ## ESPHome
-TODO: Stop, rsync, start? Does it persist anything???
+ESPHome keeps copies of the YAML configuration files used to generate firmware in its /config directory. That seems to be the only persistent data.
+
+### Reference Procedure
+The [FAQ](https://esphome.io/guides/faq.html#can-configuration-files-be-recovered-from-the-device) only mentions that YAML files should be backed up, but not how they should be backed up.
+
+### Applied Procedure
+All the YAML files are stored in the ESPHome container's /config directory, which is bind mounted to /opt/docker/esphome/config on the Pi. Copying this directory should be sufficient for backup. Stopping the container first will ensure no one is making changes to files as they're being backed up.
+
+The steps below should look very familiar.
+
+1. Stop the container with Docker.
+2. Backup the files in /opt/docker/esphome/config and /opt/docker/esphome/data
+3. Start the container.
+
+```
+docker stop esphome
+sudo rsync -avz /opt/docker/esphome root@backup-pi:/media/backup/primary-pi/opt/docker
+docker start esphome
+```
