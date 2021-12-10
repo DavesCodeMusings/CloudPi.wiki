@@ -27,10 +27,10 @@ The official documentation on Nextcloud backup is at:
 https://docs.nextcloud.com/server/20/admin_manual/maintenance/backup.html
 
 ### Applied Procedure
-Condensing the step outlined in the official documentation, I've got five basic tasks. Sustituting in the correct paths for my Pi's setup, it looks like this:
+Condensing the step outlined in the official documentation, I've got five basic tasks. Substituting in the correct paths for my Pi's setup, it looks like this:
 
-1. Put Nextcloud in maintenance mode, using the Nextcloud command-line tool, occ.
-2. Dump the contents of the SQLite3 database to a flat file.
+1. Put Nextcloud in maintenance mode, using Nextcloud's occ command-line tool from inside the container.
+2. Dump the contents of the SQLite3 database to a flat file from the bind mounted directory /opt/docker/nextcloud.
 3. Make a copy of the apps, configuration, and themes in /opt/docker/nextcloud
 4. Make a copy of the database and user files stored in /srv/cloud
 5. Take Nextcloud out of maintenance mode.
@@ -48,15 +48,21 @@ docker exec -u www-data nextcloud php occ maintenance:mode --off
 >The _date -I_ part of the sqlite dump creates a file with a date code in its name. Each day the command is run, it creates a new file. This can be a nuisance after a while without proper pruning. So in my case, I'm simply running `sqlite3 owncloud.db .dump >owncloud.db.dump` and overwriting the backup file each time.
 
 ## Home Assistant
+Home Assistant provides a central dashboard of information gathered from other sources. As such, the only data it really holds is for configuration and historical trends gathered from attached devices. Personally, I don't care about the trend data so much that I would go through an even moderately complex recovery process. The configuration, however, would take some effort to recreate, so a backup copy is important.
 
 ### Reference Procedure
-I found no official documentation on how to backup Home Assistant running in a Docker container. Everything references supervisor, which is a feature of the Home Assistant Raspberry Pi appliance. But, taking a cue from Nextcloud, it should just be a matter of dumping the database and backing up the data directory. The big difference is, there's no maintenance mode for Home Assistant. The closest thing would probably be to stop the Docker container.
+I found no official documentation on how to backup Home Assistant running in a Docker container. Everything references supervisor, which is a feature of the Home Assistant Raspberry Pi appliance.
+
+It appears most of the configuration is stored in .yaml files. Looking at the database, most of the tables seem to be events and statistics, so I doubt there is any configuration in the db. But, it's sqlite3 and dumping the database is not difficult.
 
 ### Applied Procedure
-1. Stop Home Assistant container.
-2. Dump the contents of the SQLite database to a flat file.
+This process is nearly identical to the way I'm backing up Nextcloud.
+1. Stop Home Assistant container using a docker command.
+2. Dump the contents of the SQLite database to a flat file with sqlite3.
 3. Backup the data in /opt/docker/homeassistant
 4. Start the Home Assistant container.
+
+Here's what the command-line procedure would look like:
 
 ```
 docker stop homeassistant
@@ -66,17 +72,19 @@ docker start homeassistant
 ```
 
 ## Mosquitto
+Mosquitto is an MQTT message broker. Data is mostly passing through and not sticking around. Therefore, backing it up is mostly a matter of making sure the configuration and any username/password credentials are saved.
 
 ### Reference Procedure
-I found no information for backing up Eclipse Mosquitto. I'm not really surprised. Mosquitto is an MQTT message broker. Data is mostly passing through and not sticking around. The exception is persistent data in mosquitto.db (in the container's /mosquitto/data directory, bind mounted to /opt/docker/mosquitto/data.) This is probably where the MQTT 'retained topics' get stored.
+I found no information for backing up Eclipse Mosquitto. Realistically, the recovery process is probably just reinstalling. There are two directories of interest in /opt/docker/mosquitto.
 
-The problem with mosquitto.db is it's not a regular SQL database and it can't be dumped to a flat file for backup. The only way to ensure mosquitto.db is not changing as it's being backed up is to stop the container.
-
-And there's also the configuration file and password file in /mosquitto/config, but this is easy to backup, because it's essentially read-only information.
+* The config directory holds the configuration file and password database. But both were created by the Ansible playbook I used to install Mosquitto, so nothing is really lost unless I've customized these files.
+* The data directory probably holds the values for any persistent topics in MQTT. It's not a regular database file, so it can't be dumped like a SQLite3 db.
 
 ## Applied Procedure
-1. Stop container.
-2. Backup the config and data in /opt/docker/mosquitto
+If the data is important enough to keep (and not just reinstall Mosquitto and start over) the process would be as follows:
+
+1. Stop the container with Docker.
+2. Backup the files in /opt/docker/mosquitto/config and /opt/docker/mosquitto/data
 3. Start the container.  
 
 ```
@@ -88,12 +96,15 @@ docker start mosquitto
 ## NodeRED
 
 ### Reference Procedure
-There are plenty of sites with instructions for manual export and import of flows from the NodeRED application interface, but I found no official information about automated backups at the file-system level. I decided to apply the stop container, copy data, start container method. There does not appear to be a database, only some .json files.
+There are plenty of sites with instructions for manual export and import of flows from the NodeRED application interface, but I found no official information about automated backups at the file-system level. There does not appear to be a database, only some .json files. (You can think of this as another example of a non-SQL database.)
 
 ### Applied Procedure
+I decided to apply the stop container, copy data, start container method used with the other applications.
 1. Stop NodeRED container.
 2. Backup the data in /opt/docker/nodered
 3. Start the NodeRED container.
+
+Here are the commands to do it.
 
 ```
 docker stop nodered
