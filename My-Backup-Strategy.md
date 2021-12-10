@@ -1,4 +1,4 @@
-## Summary ##
+## Summary
 This article lists some ways I'm planning to backup the data on my CloudPi. You can use this information as you see fit. If you want to do something different, that's okay. It's your data and you're responsible for it. Do what's best for you.
 
 **Do not rely on information in here. This is a work in progress. Nothing has been tested.**
@@ -100,7 +100,7 @@ I found no information for backing up Eclipse Mosquitto. Realistically, the reco
 * The config directory holds the configuration file and password database. But both were created by the Ansible playbook I used to install Mosquitto, so nothing is really lost unless I've customized these files.
 * The data directory probably holds the values for any persistent topics in MQTT. It's not a regular database file, so it can't be dumped like a SQLite3 db.
 
-## Applied Procedure
+### Applied Procedure
 If the data is important enough to keep (and not just reinstall Mosquitto and start over) the process would be as follows:
 
 1. Stop the container with Docker.
