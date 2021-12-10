@@ -124,13 +124,17 @@ I decided to apply the stop container, copy data, start container method used wi
 2. Backup the data in /opt/docker/nodered
 3. Start the NodeRED container.
 
-Here are the commands to do it.
+Here are the commands to do it:
 
 ```
 docker stop nodered
 sudo rsync -avz /opt/docker/nodered root@backup-pi:/media/backup/primary-pi/opt/docker
 docker start nodered
 ```
+
+Here's an Ansible playbook that can be run on the secondary host:
+
+[backup/node-red.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/backup/node-red.yml)
 
 ## Samba
 
@@ -177,3 +181,7 @@ docker stop esphome
 sudo rsync -avz /opt/docker/esphome root@backup-pi:/media/backup/primary-pi/opt/docker
 docker start esphome
 ```
+
+Here's an Ansible playbook that can be run from the secondary host:
+
+[backup/esphome.yml](https://github.com/DavesCodeMusings/CloudPi/blob/main/backup/esphome.yml)
